@@ -3,6 +3,8 @@
 A hands-free voice co-pilot for driving in winter fog on North Indian highways.
 Built for AWS Winter Hacks 2026.
 
+**Live demo:** https://dhund.amplify.app (use Chrome or Edge for voice)
+
 Dhund watches the route ahead. When the car nears a toll plaza, interchange or
 flyover inside a low-visibility zone, it speaks a warning with a safe speed. The
 driver can also ask questions by voice, such as "How bad is it near Agra?" or
