@@ -49,7 +49,10 @@ def run(question: str, system: str, tools: list) -> str:
     global _client
     if _client is None:
         import boto3
-        _client = boto3.client("bedrock-runtime", region_name=REGION)
+        from botocore.config import Config
+        # Fail fast: on a throttle the driver should hear the rules' answer now, not after retries.
+        _client = boto3.client("bedrock-runtime", region_name=REGION,
+                               config=Config(retries={"max_attempts": 1, "mode": "standard"}, read_timeout=12))
     by_name = {_fn(t).__name__: _fn(t) for t in tools}
     messages = [{"role": "user", "content": [{"text": question}]}]
     for _ in range(MAX_TURNS):

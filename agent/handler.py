@@ -7,6 +7,7 @@ Response:  {"answer": "...", "pins": [...], "source": "bedrock" | "rules", "lang
 import json
 import os
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 
@@ -28,6 +29,9 @@ Answer in simple spoken Hindi, written in Devanagari. Keep place names, toll nam
 e.g. "Agra में मौसम साफ़ है। स्पीड 60 कर लीजिए।" """
 
 _model = None
+# After a quota or throttling error, skip the model for a while so answers stay instant.
+_skip_model_until = 0.0
+SKIP_AFTER_THROTTLE_S = int(os.environ.get("SKIP_AFTER_THROTTLE_S", "600"))
 
 
 def answer(question: str, car_km: float = 0.0, lang: str = "en") -> dict:
@@ -37,7 +41,8 @@ def answer(question: str, car_km: float = 0.0, lang: str = "en") -> dict:
     tools.CAR["km"] = float(car_km)
     tools.PINS.clear()
     system = SYSTEM + (HINDI if lang == "hi" else "")
-    if PROVIDER != "rules":
+    global _skip_model_until
+    if PROVIDER != "rules" and time.time() >= _skip_model_until:
         try:
             try:
                 from strands import Agent
@@ -54,6 +59,8 @@ def answer(question: str, car_km: float = 0.0, lang: str = "en") -> dict:
             return {"answer": text, "pins": list(tools.PINS), "source": PROVIDER, "lang": lang}
         except Exception as e:
             print("model failed, using rules:", repr(e))
+            if "Throttl" in repr(e) or "Too many tokens" in repr(e):
+                _skip_model_until = time.time() + SKIP_AFTER_THROTTLE_S
             tools.PINS.clear()
     # The rules speak English; the browser answers Hindi itself when it sees lang "en".
     return {"answer": router.answer(question), "pins": list(tools.PINS), "source": "rules", "lang": "en"}
