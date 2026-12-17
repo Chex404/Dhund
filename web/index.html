@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dhund · fog co-pilot</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌫️</text></svg>">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
@@ -56,7 +56,22 @@
     <button id="checkin-ok" class="talk">I'm OK</button>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./vendor/leaflet/leaflet.js"></script>
+  <script>
+    // Show load errors on the page, so a broken deploy is visible without devtools.
+    window.addEventListener('error', (e) => {
+      const li = document.createElement('li');
+      li.className = 'warn';
+      li.textContent = `Error: ${e.message || e.target?.src || e.target?.href || 'a file failed to load'}`;
+      document.getElementById('log')?.prepend(li);
+    }, true);
+    window.addEventListener('unhandledrejection', (e) => {
+      const li = document.createElement('li');
+      li.className = 'warn';
+      li.textContent = `Error: ${e.reason?.message || e.reason}`;
+      document.getElementById('log')?.prepend(li);
+    });
+  </script>
   <script src="./config.js"></script>
   <script type="module" src="./src/app.js"></script>
 </body>
