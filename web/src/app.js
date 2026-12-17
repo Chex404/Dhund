@@ -8,11 +8,14 @@ import { startCheckIn, alertFamily } from './checkin.js';
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
 const load = (p) => fetch(DATA + p).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 
+// The replay starts at 1:20 am so the car reaches Milestone 127 at about 4:30 am,
+// the hour of the 16 December 2025 pile-up there.
+const START_MIN = 80;
 const CRUISE_KMH = 80;           // normal speed on the expressway in the replay
 const TICK_MS = 200;
 
 const $ = (id) => document.getElementById(id);
-const state = { km: 0, playing: false, rate: 60, timer: null };
+const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0 };
 
 const [routeGJ, pois, manual, profile, table] = await Promise.all([
   load('scenario/route.geojson'), load('scenario/pois.json'), load('scenario/hazards_manual.json'),
@@ -23,6 +26,14 @@ const hazards = placeHazards(route, pois, manual);
 const engine = new HazardEngine({ hazards, profile, table });
 const localAnswer = makeRules({ route, hazards, profile, table });
 $('seek').max = Math.floor(route.totalKm);
+const kmhAt = (km) => Math.min(CRUISE_KMH, safeSpeed(visibilityAt(km, profile), table).speed_kmh);
+// Drive time from Delhi to a km, at the speeds Dhund advises (used when you jump).
+function secondsTo(km) { let s = 0; for (let k = 0; k < km; k += 0.1) s += Math.min(0.1, km - k) / kmhAt(k) * 3600; return s; }
+function clock() {
+  const m = Math.floor(START_MIN + state.simSec / 60) % 1440;
+  const h = Math.floor(m / 60), h12 = h % 12 || 12;
+  return `${h12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
 
 // ---- Map -------------------------------------------------------------------
 const ll = ([lon, lat]) => [lat, lon];
@@ -74,6 +85,7 @@ function render() {
   $('speed').textContent = row.speed_kmh;
   $('vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
   $('km').textContent = `${state.km.toFixed(1)} km`;
+  $('clock').textContent = clock();
   $('left').textContent = `${(route.totalKm - state.km).toFixed(0)} km`;
   $('level').textContent = row.label;
   $('level').dataset.level = row.level;
@@ -116,6 +128,7 @@ function step() {
   const vis = visibilityAt(state.km, profile);
   const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh);   // the car obeys Dhund
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
+  state.simSec += state.rate * (TICK_MS / 1000);
   for (const w of engine.tick(state.km)) {
     // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
     if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
@@ -133,7 +146,7 @@ function step() {
 }
 
 function play() {
-  if (state.km >= route.totalKm) { state.km = 0; engine.reset(); checkedZones.clear(); fogSeconds = 0; }
+  if (state.km >= route.totalKm) { state.km = 0; state.simSec = 0; engine.reset(); checkedZones.clear(); fogSeconds = 0; }
   state.playing = true;
   $('play').textContent = '❚❚ Pause';
   state.timer = setInterval(step, TICK_MS);
@@ -148,6 +161,7 @@ $('play').onclick = () => (state.playing ? stop() : play());
 $('rate').onchange = (e) => { state.rate = +e.target.value; };
 $('seek').oninput = (e) => {
   state.km = +e.target.value;
+  state.simSec = secondsTo(state.km);
   engine.reset();
   checkedZones.clear();
   fogSeconds = 0;
@@ -211,4 +225,4 @@ $('typed').onsubmit = (e) => {
 };
 
 render();
-log('dhund', 'Ready. Press Start drive, then tap Ask Dhund or press Space to talk.');
+log('dhund', 'Replaying the night of 16 December: Delhi to Agra in winter fog. Press Start drive, then tap Ask Dhund or press Space to talk.');

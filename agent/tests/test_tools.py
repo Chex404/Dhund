@@ -47,11 +47,11 @@ class ToolsTest(unittest.TestCase):
 
     def test_safe_speed(self):
         self.assertEqual(tools.safe_speed(visibility_m=50)["speed_kmh"], 20)
-        self.assertEqual(sc.visibility_at(140), 50)
+        self.assertEqual(sc.visibility_at(140), 60)
 
     def test_conditions_ahead(self):
         out = tools.get_conditions_ahead(km_ahead=30)
-        self.assertEqual(out["worst_ahead"]["visibility_m"], 50)
+        self.assertEqual(out["worst_ahead"]["visibility_m"], 60)
         self.assertEqual(out["fog_zones_ahead"][0]["place"], "Mathura")
         self.assertEqual(out["road_hazards_ahead"][0]["name"], "Mant toll plaza")
         self.assertAlmostEqual(out["road_hazards_ahead"][0]["in_km"], 20, delta=0.5)

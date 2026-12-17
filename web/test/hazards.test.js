@@ -33,9 +33,9 @@ test('safe speed table', () => {
 
 test('fog profile visibility with ramps', () => {
   assert.equal(visibilityAt(10, profile), 2000);
-  assert.equal(visibilityAt(140, profile), 50);
+  assert.equal(visibilityAt(140, profile), 60);
   const mid = visibilityAt(126.5, profile);
-  assert.ok(mid > 50 && mid < 2000, `ramp ${mid}`);
+  assert.ok(mid > 60 && mid < 2000, `ramp ${mid}`);
 });
 
 test('placeHazards merges booths, drops far ones, keeps food wider', () => {
@@ -61,8 +61,8 @@ test('engine: fog zone warned once, toll in fog warned with speed', () => {
   const out = [];
   for (let km = 0; km <= 240; km += 0.5) out.push(...eng.tick(km));
   const text = out.map((w) => w.text).join(' | ');
-  assert.match(text, /near Mathura, visibility about 50 metres\. Slow to 20\./);
-  assert.match(text, /Toll plaza in \d kilometres?\. Keep to 20\./);
+  assert.match(text, /near Mathura, visibility about 60 metres\. Slow to 30\./);
+  assert.match(text, /Toll plaza in \d kilometres?\. Keep to 30\./);
   assert.equal((text.match(/Mathura/g) || []).length, 1);
   assert.match(text, /^Fog ahead near Greater Noida/);
   console.log(text);
@@ -80,4 +80,14 @@ test('rules answer common questions on the real route', async () => {
   assert.equal(d.pins.length, 1);
   assert.match(answer('next toll?', 120).answer, /Mant toll plaza/);
   assert.equal(answer('How bad is it near Agra?', 120).answer, "Agra itself is clear, but there's fog of about 250 metres on the 15 kilometres before it, starting 65 kilometres ahead. Slow to 60 there.");
+});
+
+test('crash site: Milestone 127 has its own warning, once', () => {
+  const eng = new HazardEngine({ hazards: [], profile, table });
+  const out = [];
+  for (let km = 0; km <= 213; km += 0.5) out.push(...eng.tick(km));
+  const hits = out.filter((w) => /Milestone 127/.test(w.text));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].text, /killed 13 people\. Stay at 20/);
+  assert.equal(visibilityAt(166, profile), 30);
 });

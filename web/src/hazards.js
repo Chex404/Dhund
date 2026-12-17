@@ -122,7 +122,8 @@ export class HazardEngine {
         const row = safeSpeed(z.visibility_m, this.table);
         note(row);
         const where = carKm >= z.from_km ? 'here' : 'ahead';
-        parts.push(`${cap(row.label)} ${where} near ${z.place}, visibility about ${z.visibility_m} metres. Slow to ${row.speed_kmh}.`);
+        parts.push(z.warning ? z.warning.replace('{in}', roundKm(Math.max(0, z.from_km - carKm)))
+          : `${cap(row.label)} ${where} near ${z.place}, visibility about ${z.visibility_m} metres. Slow to ${row.speed_kmh}.`);
       }
     }
 

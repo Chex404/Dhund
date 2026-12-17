@@ -1,5 +1,5 @@
 {
- "_note": "Scripted fog for the Delhi to Agra demo, by km along the route from Delhi on data/scenario/route.geojson (213 km via the Yamuna Expressway). Mant toll plaza is at km 135, Mathura interchange at km 150, Agra toll plaza at km 190. Visibility in metres. Gaps between zones use clear_visibility_m. Zones ramp linearly over ramp_km at each edge.",
+ "_note": "Scripted fog for the Delhi to Agra demo, by km along the route from Delhi on data/scenario/route.geojson (213 km via the Yamuna Expressway). It replays the night of 16 December 2025, when a fog pile-up at Milestone 127 near Baldev, Mathura, killed 13 people at about 4:30 am. Expressway milestones count from Pari Chowk, Greater Noida, which is km 39.6 on this route, so Milestone 127 is about km 166. Mant toll plaza is at km 135, Mathura interchange at km 150, Agra toll plaza at km 190. Visibility in metres. Gaps between zones use clear_visibility_m. Zones ramp linearly over ramp_km at each edge; where zones overlap the lower visibility wins. A zone's warning, if set, replaces the standard fog line ({in} is the distance).",
  "clear_visibility_m": 2000,
  "ramp_km": 3,
  "zones": [
@@ -21,8 +21,16 @@
    "name": "Mathura dense fog",
    "place": "Mathura",
    "from_km": 128,
-   "to_km": 155,
-   "visibility_m": 50
+   "to_km": 174,
+   "visibility_m": 60
+  },
+  {
+   "name": "Milestone 127 crash site",
+   "place": "Milestone 127",
+   "from_km": 162,
+   "to_km": 170,
+   "visibility_m": 30,
+   "warning": "Fog gets even thicker in {in}, near Milestone 127, down to about 30 metres. On this night last year, a fog pile-up there killed 13 people. Stay at 20 and leave a long gap."
   },
   {
    "name": "Agra approach",
