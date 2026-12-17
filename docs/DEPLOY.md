@@ -36,6 +36,19 @@ If `sam deploy` says it can't find credentials, run this once in the same window
 aws configure export-credentials --format powershell | Invoke-Expression
 ```
 
+## Redeploying after a change
+
+From the `dhund` folder in CloudShell:
+
+```
+bash scripts/redeploy.sh
+```
+
+It pulls the latest code, then deploys with the settings the live stack already has
+(model, Bedrock region, family email), read from CloudFormation, and saves them into
+`infra/samconfig.toml`. A plain `sam deploy` uses whatever that file holds, which can be
+older than the stack: that would turn the model back to `rules` and remove the family email.
+
 ## 1. Lambdas and API from CloudShell (about 10 minutes)
 
 1. Sign in to the AWS console. In the top-right region menu, pick **Asia Pacific (Sydney)**.
