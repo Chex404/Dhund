@@ -1,0 +1,12 @@
+.env
+.env.*
+*.key
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+dist/
+.aws-sam/
+samconfig.toml
+.DS_Store
