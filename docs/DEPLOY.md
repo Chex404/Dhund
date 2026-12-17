@@ -38,10 +38,10 @@ aws configure export-credentials --format powershell | Invoke-Expression
 
 ## Redeploying after a change
 
-From the `dhund` folder in CloudShell:
+From the `dhund` folder (PowerShell on your laptop, or CloudShell):
 
 ```
-bash scripts/redeploy.sh
+python scripts/redeploy.py
 ```
 
 It pulls the latest code, then deploys with the settings the live stack already has
