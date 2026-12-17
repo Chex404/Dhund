@@ -17,10 +17,17 @@ Parameters:
     Type: String
     Default: ""
     Description: Inference profile ID for Claude Haiku 5.5, from the Bedrock console. Only used when ModelProvider is bedrock.
+  FamilyEmail:
+    Type: String
+    Default: ""
+    Description: Email that gets the "driver needs a check-in" alert. AWS sends it a confirmation link first.
   AllowedOrigin:
     Type: String
     Default: "*"
     Description: Set to the Amplify URL once it exists.
+
+Conditions:
+  HasFamilyEmail: !Not [!Equals [!Ref FamilyEmail, ""]]
 
 Globals:
   Function:
@@ -84,6 +91,42 @@ Resources:
           Properties:
             ApiId: !Ref Api
             Path: /speak
+            Method: POST
+
+  FamilyAlerts:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: dhund-family-alerts
+      DisplayName: Dhund
+
+  FamilyEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasFamilyEmail
+    Properties:
+      TopicArn: !Ref FamilyAlerts
+      Protocol: email
+      Endpoint: !Ref FamilyEmail
+
+  AlertFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: dhund-alert
+      CodeUri: ../alert/
+      Handler: handler.lambda_handler
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        Variables:
+          TOPIC_ARN: !Ref FamilyAlerts
+      Policies:
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt FamilyAlerts.TopicName
+      Events:
+        Alert:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /alert
             Method: POST
 
 Outputs:

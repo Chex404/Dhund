@@ -2,6 +2,7 @@ import { routeFromGeoJSON, positionAt } from './geo.js';
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
 import { speak, listen, ask } from './voice.js';
 import { makeRules } from './rules.js';
+import { startCheckIn, alertFamily } from './checkin.js';
 
 // Data sits in ../data when served from the repo root, ./data once deployed.
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
@@ -82,11 +83,32 @@ function render() {
   if (state.playing && !map.getBounds().pad(-0.2).contains(p)) map.panTo(p);
 }
 
+// Where the car is, for a family alert.
+function whereNow() {
+  const [lon, lat] = positionAt(route, state.km);
+  const z = profile.zones.find((z) => state.km >= z.from_km - 5 && state.km <= z.to_km + 5);
+  return { car_km: +state.km.toFixed(1), lat, lon, visibility_m: visibilityAt(state.km, profile), place: z?.place ?? '' };
+}
+
+// Check in once per zone of very thick fog (<= 100 m), a few km after entering it.
+const CHECKIN_AFTER_KM = 4;
+const checkedZones = new Set();
+function maybeCheckIn() {
+  const i = profile.zones.findIndex((z) => z.visibility_m <= 100 && state.km >= z.from_km + CHECKIN_AFTER_KM && state.km < z.to_km);
+  if (i < 0 || checkedZones.has(i)) return;
+  checkedZones.add(i);
+  runCheckIn();
+}
+function runCheckIn() {
+  startCheckIn({ seconds: window.DHUND_CONFIG?.CHECKIN_SECONDS ?? 30, ctx: whereNow, log });
+}
+
 function step() {
   const vis = visibilityAt(state.km, profile);
   const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh);   // the car obeys Dhund
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
   for (const w of engine.tick(state.km)) { log('warn', w.text); speak(w.text, { urgent: true }); }
+  maybeCheckIn();
   render();
   if (state.km >= route.totalKm) {
     stop();
@@ -96,7 +118,7 @@ function step() {
 }
 
 function play() {
-  if (state.km >= route.totalKm) { state.km = 0; engine.reset(); }
+  if (state.km >= route.totalKm) { state.km = 0; engine.reset(); checkedZones.clear(); }
   state.playing = true;
   $('play').textContent = '❚❚ Pause';
   state.timer = setInterval(step, TICK_MS);
@@ -112,6 +134,7 @@ $('rate').onchange = (e) => { state.rate = +e.target.value; };
 $('seek').oninput = (e) => {
   state.km = +e.target.value;
   engine.reset();
+  checkedZones.clear();
   // Don't replay warnings for road already driven.
   for (let k = 0; k < state.km; k += 0.5) engine.tick(k);
   render();
@@ -159,6 +182,8 @@ async function talk() {
 }
 
 $('talk').onclick = talk;
+$('sos').onclick = () => alertFamily('sos', whereNow(), log);
+$('test-checkin').onclick = runCheckIn;
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); talk(); }
 });
