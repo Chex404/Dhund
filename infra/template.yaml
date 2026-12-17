@@ -17,6 +17,10 @@ Parameters:
     Type: String
     Default: amazon.nova-micro-v1:0
     Description: Bedrock model ID. Amazon Nova Micro is served in ap-southeast-2 in-region, with no inference profile. Only used when ModelProvider is bedrock.
+  BedrockRegion:
+    Type: String
+    Default: ""
+    Description: Region to call Bedrock in. Empty means the stack's own region (ap-southeast-2).
   FamilyEmail:
     Type: String
     Default: ""
@@ -58,6 +62,7 @@ Resources:
           MODEL_PROVIDER: !Ref ModelProvider
           ANTHROPIC_API_KEY: !Ref AnthropicApiKey
           BEDROCK_MODEL_ID: !Ref BedrockModelId
+          BEDROCK_REGION: !Ref BedrockRegion
           DHUND_DATA_DIR: /var/task/data
       Policies:
         - Statement:

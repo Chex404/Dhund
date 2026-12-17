@@ -14,7 +14,8 @@ import os
 import re
 
 MODEL_ID = os.environ.get("BEDROCK_MODEL_ID") or "amazon.nova-micro-v1:0"
-REGION = os.environ.get("AWS_REGION", "ap-southeast-2")
+# BEDROCK_REGION lets the Lambda call a model in another region (e.g. us-east-1) if Sydney's quota is used up.
+REGION = os.environ.get("BEDROCK_REGION") or os.environ.get("AWS_REGION", "ap-southeast-2")
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "400"))
 MAX_TURNS = 5
 
