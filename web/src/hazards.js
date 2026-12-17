@@ -46,7 +46,7 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
     const type = classify(tags);
     const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     if (!type || lat == null) continue;
-    raw.push({ id: `${e.type}/${e.id}`, type, name: tags.name || tags['name:en'] || tags.ref || null, lat, lon });
+    raw.push({ id: `${e.type}/${e.id}`, osmType: e.type, type, name: tags.name || tags['name:en'] || tags.ref || null, lat, lon });
   }
   const labels = [];
   for (const [i, h] of (manual?.hazards ?? []).entries()) (h.label_only ? labels : raw).push({ id: `manual/${i}`, ...h });
@@ -62,7 +62,10 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
   for (const h of raw) {
     const { km, offsetKm } = projectToRoute(route, [h.lon, h.lat]);
     const limit = ROAD_HAZARDS.has(h.type) ? maxOffsetKm : foodOffsetKm;
-    if (offsetKm <= limit) placed.push({ ...h, km: +km.toFixed(2), offsetKm: +offsetKm.toFixed(2) });
+    // A toll plaza across the expressway is mapped as a way or sits on the road line;
+    // lone booth nodes a few dozen metres off are exit-ramp tolls the driver never meets.
+    const mainline = h.type !== 'toll_plaza' || h.osmType === 'way' || offsetKm < 0.015 || String(h.id).startsWith('manual/');
+    if (offsetKm <= limit) placed.push({ ...h, mainline, km: +km.toFixed(2), offsetKm: +offsetKm.toFixed(2) });
   }
   placed.sort((a, b) => a.km - b.km);
 
@@ -71,10 +74,13 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
     const prev = out.findLast((o) => o.type === h.type);
     if (ROAD_HAZARDS.has(h.type) && prev && h.km - prev.km < (mergeKm[h.type] ?? 0.5)) {
       if (!prev.name && h.name) prev.name = h.name;
+      prev.mainline ||= h.mainline;
       continue;
     }
     out.push(h);
   }
+  const kept = out.filter((h) => h.mainline);
+  out.length = 0; out.push(...kept);
   for (const l of labels) {
     const { km } = projectToRoute(route, [l.lon, l.lat]);
     const near = out.filter((o) => o.type === l.type && Math.abs(o.km - km) < 1.5)

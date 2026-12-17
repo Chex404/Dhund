@@ -3,13 +3,6 @@
  "hazards": [
   {
    "type": "toll_plaza",
-   "name": "Tappal toll plaza",
-   "lat": 27.8832,
-   "lon": 77.6661,
-   "label_only": true
-  },
-  {
-   "type": "toll_plaza",
    "name": "Mant toll plaza",
    "lat": 27.6603,
    "lon": 77.733,

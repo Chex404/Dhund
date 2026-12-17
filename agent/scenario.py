@@ -134,7 +134,7 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
         lat = e.get("lat", (e.get("center") or {}).get("lat"))
         lon = e.get("lon", (e.get("center") or {}).get("lon"))
         if kind and lat is not None:
-            raw.append({"id": f"{e['type']}/{e['id']}", "type": kind,
+            raw.append({"id": f"{e['type']}/{e['id']}", "osm_type": e["type"], "type": kind,
                         "name": tags.get("name:en") or tags.get("name") or tags.get("ref"), "lat": lat, "lon": lon})
     labels = []
     for i, h in enumerate((manual or {}).get("hazards", [])):
@@ -151,8 +151,12 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
     placed = []
     for h in raw:
         km, off = rt.project((h["lon"], h["lat"]))
+        # Mainline toll plazas are mapped as ways or sit on the road line; lone booth
+        # nodes a few dozen metres off are exit-ramp tolls the driver never meets.
+        mainline = (h["type"] != "toll_plaza" or h.get("osm_type") == "way" or off < 0.015
+                    or str(h["id"]).startswith("manual/"))
         if off <= (max_offset_km if h["type"] in ROAD_HAZARDS else food_offset_km):
-            placed.append({**h, "km": round(km, 2), "offset_km": round(off, 2)})
+            placed.append({**h, "mainline": mainline, "km": round(km, 2), "offset_km": round(off, 2)})
     placed.sort(key=lambda h: h["km"])
 
     out = []
@@ -160,8 +164,10 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
         prev = next((o for o in reversed(out) if o["type"] == h["type"]), None)
         if h["type"] in ROAD_HAZARDS and prev and h["km"] - prev["km"] < MERGE_KM.get(h["type"], 0.5):
             prev["name"] = prev["name"] or h["name"]
+            prev["mainline"] = prev["mainline"] or h["mainline"]
             continue
         out.append(h)
+    out = [h for h in out if h["mainline"]]
     for lab in labels:
         km, _ = rt.project((lab["lon"], lab["lat"]))
         near = sorted((o for o in out if o["type"] == lab["type"] and abs(o["km"] - km) < 1.5),
