@@ -3,9 +3,9 @@ frontend:
   phases:
     build:
       commands:
-        - mkdir -p web/data && cp -r data/* web/data/
+        - npm run build
   artifacts:
-    baseDirectory: web
+    baseDirectory: dist
     files:
       - '**/*'
   cache:

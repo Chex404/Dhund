@@ -1,0 +1,9 @@
+{
+  "name": "dhund",
+  "private": true,
+  "description": "Dhund - hands-free fog co-pilot. Root package for Amplify Hosting: builds the static site into dist/.",
+  "scripts": {
+    "build": "node scripts/build_site.mjs",
+    "test": "cd web && npm test"
+  }
+}

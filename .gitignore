@@ -12,3 +12,4 @@ samconfig.toml
 .DS_Store
 agent/data/
 web/data/
+dist/
