@@ -12,9 +12,9 @@ TMP = Path(tempfile.mkdtemp())
 shutil.copytree(ROOT / "data", TMP / "data")
 # Synthetic straight route due south, ~240 km, so tests don't need the real fixtures.
 coords = [[77.6, 28.6 - i * 0.009] for i in range(241)]
-(TMP / "data/scenario/route.geojson").write_text(json.dumps(
+(TMP / "data/routes/delhi-agra/route.geojson").write_text(json.dumps(
     {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "LineString", "coordinates": coords}, "properties": {}}]}))
-(TMP / "data/scenario/hazards_manual.json").write_text(json.dumps({"hazards": [
+(TMP / "data/routes/delhi-agra/hazards_manual.json").write_text(json.dumps({"hazards": [
     {"type": "toll_plaza", "name": "Mant toll plaza", "lat": 28.6 - 140 * 0.009, "lon": 77.6},
     {"type": "food", "name": "Highway Dhaba", "lat": 28.6 - 145 * 0.009, "lon": 77.605}]}))
 sys.path.insert(0, str(ROOT / "agent"))
@@ -23,7 +23,7 @@ import scenario as sc  # noqa: E402
 import tools  # noqa: E402
 
 tools._live_visibility = lambda lon, lat: {"now_m": 900, "min_next_6h_m": 300}
-CACHED = (sc.route, sc.fog_profile, sc.speed_table, sc.hazards)
+CACHED = (sc._route, sc._fog_profile, sc.speed_table, sc._hazards, sc.routes)
 
 
 def _use(data_dir):

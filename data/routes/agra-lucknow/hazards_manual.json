@@ -1,0 +1,19 @@
+{
+ "_note": "Hand-added hazards for anything OpenStreetMap misses, merged with pois.json. Entries with \"label_only\": true add no hazard; they name the nearest unnamed hazard of that type within 1.5 km.",
+ "hazards": [
+  {
+   "type": "toll_plaza",
+   "name": "Agra end toll plaza",
+   "lat": 27.0536,
+   "lon": 78.2772,
+   "label_only": true
+  },
+  {
+   "type": "toll_plaza",
+   "name": "Lucknow end toll plaza",
+   "lat": 26.8453,
+   "lon": 80.7106,
+   "label_only": true
+  }
+ ]
+}

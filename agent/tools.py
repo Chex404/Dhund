@@ -56,23 +56,23 @@ def get_conditions_ahead(km_ahead: float = 30) -> dict:
     road = [{"type": sc.LABEL[h["type"]], "name": h.get("name"), "in_km": round(h["km"] - car, 1),
              "visibility_m": sc.visibility_at(h["km"])}
             for h in sc.hazards() if h["type"] in ("toll_plaza", "interchange") and 0 < h["km"] - car <= km_ahead]
-    return {"car_km_from_delhi": round(car, 1), "km_to_destination": round(total - car, 1) if total else None,
+    return {"car_km_from_start": round(car, 1), "km_to_destination": round(total - car, 1) if total else None,
             "visibility_now_m": sc.visibility_at(car), "worst_ahead": worst,
             "fog_zones_ahead": zones, "road_hazards_ahead": road[:8]}
 
 
 @tool
 def get_visibility(place: str) -> dict:
-    """Visibility at a named town on or near the Delhi to Agra route, such as Agra, Mathura or Jewar.
+    """Visibility at a named town on or near the route, such as one of the places in the instructions.
 
     Returns the scenario (replay) visibility on the route there and the live forecast.
 
     Args:
-        place: Town name, e.g. "Agra".
+        place: Town name, e.g. "Mathura".
     """
     found = sc.find_place(place)
     if not found:
-        return {"error": f"Unknown place '{place}'. Known: {', '.join(p.title() for p in sc.PLACES)}"}
+        return {"error": f"Unknown place '{place}'. Known: {', '.join(p.title() for p in sc.places())}"}
     name, (lon, lat) = found
     out = {"place": name}
     rt = sc.route()

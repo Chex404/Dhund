@@ -17,12 +17,47 @@ ROAD_HAZARDS = {"toll_plaza", "interchange", "bridge"}
 LABEL = {"toll_plaza": "toll plaza", "interchange": "interchange", "bridge": "flyover",
          "food": "dhaba", "fuel": "fuel station"}
 
-# Places on or near the Delhi to Agra route, for questions like "near Agra".
-PLACES = {
-    "delhi": (77.2090, 28.6139), "noida": (77.3910, 28.5355), "greater noida": (77.4977, 28.4744),
-    "jewar": (77.5560, 28.1250), "tappal": (77.5870, 27.9850), "mathura": (77.6737, 27.4924),
-    "vrindavan": (77.7006, 27.5650), "agra": (78.0081, 27.1767), "aligarh": (78.0880, 27.8974),
-}
+
+# The route this request is about, and live fog zones if the browser sent them.
+# Set per request by use(); Lambda handles one request at a time.
+_current = {"id": None, "fog": None}
+
+
+@lru_cache(maxsize=1)
+def routes() -> dict:
+    return _load("routes.json") or {"default": "delhi-agra", "routes": []}
+
+
+def use(route_id: str | None = None, fog: list | None = None) -> str:
+    """Pick the route (unknown ids fall back to the default) and optional live fog zones."""
+    ids = [r["id"] for r in routes()["routes"]]
+    _current["id"] = route_id if route_id in ids else routes()["default"]
+    _current["fog"] = fog
+    return _current["id"]
+
+
+def route_id() -> str:
+    return _current["id"] or routes()["default"]
+
+
+def meta() -> dict:
+    return next((r for r in routes()["routes"] if r["id"] == route_id()),
+                {"id": route_id(), "from": {"en": "Delhi"}, "to": {"en": "Agra"},
+                 "road": {"en": "Yamuna Expressway"}, "places": []})
+
+
+def name(key: str, lang: str = "en") -> str:
+    v = meta().get(key, {})
+    return v.get(lang) or v.get("en", "")
+
+
+def places() -> dict:
+    """Places on or near the route, for questions like "near Agra": lowercase name -> (lon, lat)."""
+    return {p["name"].lower(): (p["lon"], p["lat"]) for p in meta().get("places", [])}
+
+
+def _dir() -> str:
+    return f"routes/{route_id()}/"
 
 
 def _load(name: str):
@@ -71,9 +106,13 @@ class Route:
         return tuple(self.coords[-1])
 
 
-@lru_cache(maxsize=1)
 def route() -> Route | None:
-    gj = _load("scenario/route.geojson")
+    return _route(route_id())
+
+
+@lru_cache(maxsize=4)
+def _route(rid: str) -> Route | None:
+    gj = _load(f"routes/{rid}/route.geojson")
     return Route(gj["features"][0]["geometry"]["coordinates"]) if gj else None
 
 
@@ -82,9 +121,32 @@ def speed_table():
     return _load("safe_speed.json")
 
 
-@lru_cache(maxsize=1)
 def fog_profile():
-    return _load("scenario/fog_profile.json")
+    """The replay night for this route, or the live fog the browser sent."""
+    if _current["fog"] is not None:
+        return {"live": True, "clear_visibility_m": 2000, "ramp_km": 2, "zones": _current["fog"]}
+    return _fog_profile(route_id())
+
+
+@lru_cache(maxsize=4)
+def _fog_profile(rid: str):
+    return _load(f"routes/{rid}/fog_profile.json")
+
+
+def clean_fog(zones) -> list | None:
+    """Live fog zones from a request, checked: at most 60, numbers in range, short place names."""
+    if not isinstance(zones, list) or len(zones) > 60:
+        return None
+    out = []
+    for z in zones:
+        try:
+            f, t, v = float(z["from_km"]), float(z["to_km"]), float(z["visibility_m"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        if not (0 <= f <= t <= 2000 and 0 < v <= 100000):
+            return None
+        out.append({"from_km": f, "to_km": t, "visibility_m": round(v), "place": str(z.get("place", ""))[:40]})
+    return out
 
 
 def safe_speed(visibility_m: float) -> dict:
@@ -177,17 +239,21 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
     return out
 
 
-@lru_cache(maxsize=1)
 def hazards():
-    rt = route()
+    return _hazards(route_id())
+
+
+@lru_cache(maxsize=4)
+def _hazards(rid: str):
+    rt = _route(rid)
     if not rt:
         return []
-    return place_hazards(rt, _load("scenario/pois.json"), _load("scenario/hazards_manual.json"))
+    return place_hazards(rt, _load(f"routes/{rid}/pois.json"), _load(f"routes/{rid}/hazards_manual.json"))
 
 
 def find_place(name: str):
     key = name.strip().lower()
-    for k, v in PLACES.items():
+    for k, v in places().items():
         if k in key or key in k:
             return k.title(), v
     return None

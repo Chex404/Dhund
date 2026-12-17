@@ -7,10 +7,10 @@ import { makeRules } from '../src/rules.js';
 import { setLang } from '../src/i18n.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(`../../data/${p}`, import.meta.url)));
-const route = routeFromGeoJSON(read('scenario/route.geojson'));
-const profile = read('scenario/fog_profile.json'), table = read('safe_speed.json');
-const hazards = placeHazards(route, read('scenario/pois.json'), read('scenario/hazards_manual.json'));
-const answer = makeRules({ route, hazards, profile, table });
+const route = routeFromGeoJSON(read('routes/delhi-agra/route.geojson'));
+const profile = read('routes/delhi-agra/fog_profile.json'), table = read('safe_speed.json');
+const hazards = placeHazards(route, read('routes/delhi-agra/pois.json'), read('routes/delhi-agra/hazards_manual.json'));
+const answer = makeRules({ route, hazards, profile, table, places: JSON.parse(readFileSync(new URL('../../data/routes.json', import.meta.url))).routes[0].places });
 
 test('Hindi warnings', () => {
   setLang('hi');

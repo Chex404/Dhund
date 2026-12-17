@@ -3,16 +3,15 @@ import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.j
 import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
 import { startCheckIn, alertFamily } from './checkin.js';
-import { getLang, setLang, applyUI, ui, line, levelLabel, dist } from './i18n.js';
+import { getLang, setLang, setRoute, applyUI, ui, line, levelLabel, dist } from './i18n.js';
+import { liveProfile } from './livefog.js';
 import { reportStop, clearStop, listStopped } from './stopped.js';
 
 // Data sits in ../data when served from the repo root, ./data once deployed.
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
 const load = (p) => fetch(DATA + p).then((r) => { if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.json(); });
 
-// The replay starts at 1:20 am so the car reaches Milestone 127 at about 4:30 am,
-// the hour of the 16 December 2025 pile-up there.
-const START_MIN = 80;
+
 const CRUISE_KMH = 80;           // normal speed on the expressway in the replay
 const TICK_MS = 200;
 
@@ -22,14 +21,34 @@ const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0,
   driver: 'obey',     // replay: 'obey' Dhund's advice, or a fixed km/h
   gps: null };        // { watch, lat, lon, offKm, at } while Use my GPS is on
 
-const [routeGJ, pois, manual, profile, table] = await Promise.all([
-  load('scenario/route.geojson'), load('scenario/pois.json'), load('scenario/hazards_manual.json'),
-  load('scenario/fog_profile.json'), load('safe_speed.json'),
+// Which road, and which fog: ?route=<id>&fog=live|replay, else the last choice, else the default.
+const routes = await load('routes.json');
+const params = new URLSearchParams(location.search);
+const pick = (k, ok, dflt) => [params.get(k), localStorage.getItem(`dhund-${k}`)].find(ok) ?? dflt;
+const routeId = pick('route', (v) => routes.routes.some((r) => r.id === v), routes.default);
+const meta = routes.routes.find((r) => r.id === routeId);
+let fogMode = pick('fog', (v) => v === 'live' || v === 'replay', 'replay');
+const dir = `routes/${routeId}/`;
+const [routeGJ, pois, manual, replayProfile, table] = await Promise.all([
+  load(dir + 'route.geojson'), load(dir + 'pois.json'), load(dir + 'hazards_manual.json'),
+  load(dir + 'fog_profile.json'), load('safe_speed.json'),
 ]);
 const route = routeFromGeoJSON(routeGJ);
 const hazards = placeHazards(route, pois, manual);
-const engine = new HazardEngine({ hazards, profile, table });
-const localAnswer = makeRules({ route, hazards, profile, table });
+let profile = replayProfile, liveNote = null;
+if (fogMode === 'live') {
+  try { profile = await liveProfile({ route, places: meta.places, hazards, table }); }
+  catch (e) { console.warn('live fog failed', e); fogMode = 'replay'; liveNote = 'liveFail'; }
+}
+setRoute(meta, { liveFog: fogMode === 'live' });
+// The replay clock starts at the route's start_min (Delhi to Agra: 1:20 am, so the car
+// reaches Milestone 127 at about 4:30 am, the hour of the 16 December 2025 pile-up).
+// Live fog runs on the real clock.
+const nowMin = () => new Date().getHours() * 60 + new Date().getMinutes();
+const START_MIN = fogMode === 'live' ? nowMin() : meta.start_min ?? 0;
+let engine = new HazardEngine({ hazards, profile, table });
+let localAnswer = makeRules({ route, hazards, profile, table, places: meta.places });
+const askCtx = () => ({ route: routeId, ...(profile.live ? { fog: profile.zones } : {}) });
 $('seek').max = Math.floor(route.totalKm);
 const kmhAt = (km) => Math.min(CRUISE_KMH, safeSpeed(visibilityAt(km, profile), table).speed_kmh);
 // Drive time from Delhi to a km, at the speeds Dhund advises (used when you jump).
@@ -55,11 +74,16 @@ const sliceRoute = (a, b) => {
   pts.push(positionAt(route, b));
   return pts.map(ll);
 };
-for (const z of profile.zones) {
-  const op = z.visibility_m <= 100 ? .75 : z.visibility_m <= 250 ? .55 : .35;
-  L.polyline(sliceRoute(z.from_km, z.to_km), { color: '#cbd5e1', weight: 26, opacity: op, lineCap: 'butt' })
-    .bindTooltip(`Fog near ${z.place}: ~${z.visibility_m} m`).addTo(map);
+const fogLayer = L.layerGroup().addTo(map);
+function drawFog() {
+  fogLayer.clearLayers();
+  for (const z of profile.zones) {
+    const op = z.visibility_m <= 100 ? .75 : z.visibility_m <= 250 ? .55 : .35;
+    L.polyline(sliceRoute(z.from_km, z.to_km), { color: '#cbd5e1', weight: 26, opacity: op, lineCap: 'butt' })
+      .bindTooltip(`Fog near ${z.place}: ~${z.visibility_m} m`).addTo(fogLayer);
+  }
 }
+drawFog();
 
 const ICON = { toll_plaza: '🚧', interchange: '🔀', food: '🍲', fuel: '⛽' };
 const pin = (emoji) => L.divIcon({ className: 'pin', html: emoji, iconSize: [22, 22], iconAnchor: [11, 11] });
@@ -132,7 +156,7 @@ function renderDrive(vis, row) {
   const h = hazards.find((h) => SPOKEN.has(h.type) && h.km > state.km);
   $('d-next').textContent = h ? `${ui('next')}: ${h.name || line(h.type)} · ${(h.km - state.km).toFixed(h.km - state.km < 10 ? 1 : 0)} km` : '';
   $('d-clock').textContent = clock();
-  $('d-left').textContent = `${(route.totalKm - state.km).toFixed(0)} km ${ui('toAgra')}`;
+  $('d-left').textContent = `${(route.totalKm - state.km).toFixed(0)} km ${ui('toDest')}`;
 }
 function setView(drive) {
   document.body.classList.toggle('drive', drive);
@@ -281,7 +305,7 @@ function onFix(pos) {
   const wasOff = g.offKm == null || g.offKm > OFF_ROUTE_KM;
   Object.assign(g, { lat, lon, offKm: offsetKm, at: now });
   state.speedKmh = kmh;
-  state.simSec = (new Date().getHours() * 60 + new Date().getMinutes() - START_MIN) * 60;
+  state.simSec = (nowMin() - START_MIN) * 60;
   if (offsetKm > OFF_ROUTE_KM) {
     state.km = km;
     if (!wasOff) log('dhund', line('gpsOff', { d: dist(offsetKm) }));
@@ -344,7 +368,7 @@ async function handleQuestion(q) {
   $('talk').classList.add('thinking');
   $('talk').textContent = ui('thinking');
   try {
-    const { answer, pins = [] } = await ask(q, state.km, localAnswer);
+    const { answer, pins = [] } = await ask(q, state.km, localAnswer, askCtx());
     log('dhund', answer); showSay(answer);
     speak(answer);
     if (answerPin) answerPin.remove();
@@ -451,8 +475,33 @@ function showLang() {
   $('play').textContent = ui(state.playing ? 'pause' : state.km > 0 ? 'resume' : 'start');
   $('view').textContent = ui(driveView() ? 'mapView' : 'driveView');
   $('stop').textContent = ui(iStopped ? 'moving' : 'stopped');
+  for (const o of $('route').options) { const r = routes.routes.find((r) => r.id === o.value); o.text = r.name[getLang()] ?? r.name.en; }
 }
+// ---- Route and fog pickers: reload with the choice, so everything starts clean ----
+for (const r of routes.routes) $('route').add(new Option(r.name[getLang()] ?? r.name.en, r.id, false, r.id === routeId));
+$('fog').value = fogMode;
+const reloadWith = (k, v) => { localStorage.setItem(`dhund-${k}`, v); params.set(k, v); location.search = params.toString(); };
+$('route').onchange = (e) => reloadWith('route', e.target.value);
+$('fog').onchange = (e) => reloadWith('fog', e.target.value);
+
+// Live fog: fetch again every 20 minutes. Road already driven is not announced again;
+// fog that has newly formed ahead is.
+const LIVE_REFRESH_MS = 20 * 60 * 1000;
+function refreshLive() {
+  liveProfile({ route, places: meta.places, hazards, table }).then((p) => {
+    profile = p;
+    engine = new HazardEngine({ hazards, profile, table });
+    for (let k = 0; k < state.km; k += 0.5) engine.tick(k);
+    localAnswer = makeRules({ route, hazards, profile, table, places: meta.places });
+    checkedZones.clear();
+    drawFog(); render();
+  }).catch((e) => console.warn('live fog refresh failed', e));
+}
+if (profile.live) setInterval(refreshLive, LIVE_REFRESH_MS);
+
 $('lang').onclick = () => { setLang(getLang() === 'hi' ? 'en' : 'hi'); showLang(); render(); log('dhund', line('ready')); };
 showLang();
 { const v = localStorage.getItem('dhund-view'); if (v === 'drive' || (!v && innerWidth < 700)) setView(true); }   // phones start in Drive view
 log('dhund', line('ready'));
+if (liveNote) log('warn', line(liveNote));
+if (profile.live && !profile.zones.length) log('dhund', line('liveNone', { km: Math.round(route.totalKm) }));

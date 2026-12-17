@@ -1,0 +1,44 @@
+{
+ "_note": "Scripted fog for the Agra to Lucknow demo, by km along data/routes/agra-lucknow/route.geojson (330 km, Agra city to Lucknow via the Agra–Lucknow Expressway). The zones are illustrative of a dense winter fog night, not a record of one night. The Unnao stretch is where fog piled up vehicles on this expressway on 27 December 2023 (news reports: one dead, about a dozen injured). Visibility in metres; same rules as the Delhi to Agra profile.",
+ "clear_visibility_m": 2000,
+ "ramp_km": 3,
+ "zones": [
+  {
+   "name": "Firozabad patches",
+   "place": "Firozabad",
+   "from_km": 40,
+   "to_km": 55,
+   "visibility_m": 400
+  },
+  {
+   "name": "Saifai",
+   "place": "Saifai",
+   "from_km": 105,
+   "to_km": 120,
+   "visibility_m": 180
+  },
+  {
+   "name": "Kannauj dense fog",
+   "place": "Kannauj",
+   "from_km": 195,
+   "to_km": 225,
+   "visibility_m": 80
+  },
+  {
+   "name": "Unnao stretch",
+   "place": "Bangarmau",
+   "from_km": 245,
+   "to_km": 275,
+   "visibility_m": 40,
+   "warning": "Fog gets very thick in {in}, near Bangarmau in Unnao district, down to about 40 metres. In December 2023, fog piled up vehicles on this expressway in Unnao. Stay at 20 and leave a long gap.",
+   "warning_hi": "{in} बाद, Unnao ज़िले में Bangarmau के पास कोहरा बहुत घना है, करीब 40 मीटर। दिसंबर 2023 में इसी एक्सप्रेसवे पर Unnao में कोहरे के कारण कई गाड़ियाँ टकराई थीं। 20 पर रहिए और आगे की गाड़ी से अच्छी दूरी रखिए।"
+  },
+  {
+   "name": "Lucknow approach",
+   "place": "Lucknow",
+   "from_km": 300,
+   "to_km": 318,
+   "visibility_m": 250
+  }
+ ]
+}

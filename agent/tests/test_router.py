@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "agent"))
 
 
-@unittest.skipUnless((ROOT / "data/scenario/route.geojson").exists(), "needs scenario fixtures")
+@unittest.skipUnless((ROOT / "data/routes/delhi-agra/route.geojson").exists(), "needs scenario fixtures")
 class RouterTest(unittest.TestCase):
     def setUp(self):
         global tools, router
@@ -27,6 +27,19 @@ class RouterTest(unittest.TestCase):
 
     def test_toll(self):
         self.assertIn("Mant toll plaza", router.answer("when is the next toll"))
+
+    def test_live_fog_and_route(self):
+        import scenario as sc
+        import handler
+        out = handler.answer("how bad is the fog ahead", 120, "en", "no-such-route",
+                             [{"from_km": 130, "to_km": 140, "visibility_m": 90, "place": "Kosi"}])
+        self.assertEqual(out["route"], "delhi-agra")
+        self.assertTrue(out["live_fog"])
+        self.assertIn("near Kosi", out["answer"])
+        self.assertIn("Delhi to Agra route (Yamuna Expressway)", handler.system_prompt())
+        self.assertIsNone(sc.clean_fog([{"from_km": "x"}]))
+        sc.use("delhi-agra")
+        self.assertIn("No more toll plazas before Agra", router.answer("next toll") if tools.CAR.update(km=212) is None else "")
 
     def test_unknown(self):
         self.assertIn("I can tell you", router.answer("tell me a joke"))

@@ -97,17 +97,20 @@ export function listen() {
 }
 
 // Ask the agent API; with no API configured, or if it fails, answer locally.
-export async function ask(question, carKm, localAnswer) {
+// ctx: { route: route id, fog: live fog zones } so the API answers about the same road and fog.
+export async function ask(question, carKm, localAnswer, ctx = {}) {
   if (API()) {
     try {
       const r = await fetch(`${API()}/ask`, {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question, car_km: carKm, lang: getLang() }),
+        body: JSON.stringify({ question, car_km: carKm, lang: getLang(), ...ctx }),
       });
       if (r.ok) {
         const out = await r.json();
         // The API answers in English unless its model can do Hindi; then answer here.
-        if ((out.lang ?? 'en') === getLang()) return out;
+        // An older API that doesn't know this route (or live fog) answers about Delhi to Agra: skip it.
+        const sameRoute = (out.route ?? 'delhi-agra') === (ctx.route ?? 'delhi-agra') && (!ctx.fog || out.live_fog);
+        if ((out.lang ?? 'en') === getLang() && sameRoute) return out;
       } else console.warn('ask failed', r.status);
     } catch (e) {
       console.warn('ask failed', e);

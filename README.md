@@ -15,6 +15,15 @@ near Mathura killed 13 people at about 4:30 am. Dhund speaks English or Hindi
 (Hinglish), has a glanceable Drive view for a phone on the dashboard, and warns
 cars behind a car that has stopped on the road.
 
+**Any route, real fog.** Nothing in the engine is tied to one road. Each route is
+an entry in `data/routes.json` (names in English and Hindi, places drivers ask
+about) plus its data in `data/routes/<id>/`. Two routes ship today: Delhi → Agra
+(Yamuna Expressway) and Agra → Lucknow (Agra–Lucknow Expressway, where fog piled
+up vehicles in Unnao district in December 2023). Pick **Fog: Live now** and Dhund
+fetches today's visibility every 10 km along the route from Open-Meteo, turns it
+into fog zones, and warns from those, refreshing every 20 minutes. With **Use my
+GPS** that is a real drive on real fog.
+
 ## Architecture
 
 - **web/**: browser app. Leaflet map, push-to-talk with Chrome speech recognition,
@@ -27,24 +36,29 @@ cars behind a car that has stopped on the road.
 - **stopped/**: AWS Lambda and Amazon DynamoDB table of cars that reported "I've
   stopped". Other cars poll it and get "Stopped vehicle 600 metres ahead, slow to 20".
 - **infra/**: AWS SAM template (HTTP API, the Lambdas, SNS topic, DynamoDB table). Region: ap-southeast-2.
-- **data/scenario/**: saved route, visibility and points of interest for the
-  Delhi to Agra demo on the Yamuna Expressway.
+- **data/routes.json** and **data/routes/<id>/**: the routes, with each one's road
+  line, toll plazas, interchanges and dhabas, and its scripted replay night
+  (`fog_profile.json`). The live fog mode needs none of the replay files.
 - **docs/**: write-up and architecture diagram.
 
 ## Data sources
 
 - Weather and visibility: [Open-Meteo](https://open-meteo.com/)
-- Routing: [OpenRouteService](https://openrouteservice.org/)
+- Routing: [OpenRouteService](https://openrouteservice.org/) (Delhi → Agra) and [OSRM](https://project-osrm.org/) (Agra → Lucknow)
 - Toll plazas, interchanges, bridges, dhabas: [OpenStreetMap](https://www.openstreetmap.org/copyright) via Overpass (ODbL)
 
 ## Setup
 
-1. Save the scenario data (needs an OpenRouteService key in your environment):
+1. Save a route's data (uses OpenRouteService if a key is in your environment, else OSRM):
 
    ```
-   export ORS_API_KEY=...        # PowerShell: $env:ORS_API_KEY="..."
-   python scripts/check_apis.py
+   export ORS_API_KEY=...        # optional. PowerShell: $env:ORS_API_KEY="..."
+   python scripts/check_apis.py agra-lucknow
    ```
+
+   To add a route, add an entry to `data/routes.json` (start, end, waypoints that keep
+   the router on the expressway, the expressway's OpenStreetMap name, places), run the
+   script with its id, then write its `fog_profile.json`, or use live fog only.
 
 2. Run the tests:
 
@@ -59,9 +73,11 @@ cars behind a car that has stopped on the road.
    ```
    export ANTHROPIC_API_KEY=...
    python agent/handler.py "How bad is it near Agra?" 140
+   python agent/handler.py "How far is it?" 300 en agra-lucknow
    ```
 
-   The second number is where the car is, in km from Delhi.
+   The second number is where the car is, in km from the start of the route;
+   then the language and the route id.
 
 4. Open the web app locally. From the repo root:
 

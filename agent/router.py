@@ -33,7 +33,7 @@ def _fog_ahead(_q):
 
 
 def _place(q):
-    for name in sorted(sc.PLACES, key=len, reverse=True):
+    for name in sorted(sc.places(), key=len, reverse=True):
         if name in q:
             return name
     return None
@@ -83,7 +83,7 @@ def _next_hazard(kind, label):
         c = tools.get_conditions_ahead(km_ahead=100)
         hz = [h for h in c["road_hazards_ahead"] if h["type"] == label]
         if not hz:
-            return f"No more {label}s before Agra."
+            return f"No more {label}s before {sc.name('to')}."
         h = hz[0]
         name = h["name"] or f"The next {label}"
         vis = h["visibility_m"]
@@ -103,7 +103,7 @@ def _speed_now(_q):
 def _distance_left(_q):
     c = tools.get_conditions_ahead(km_ahead=1)
     left = c["km_to_destination"]
-    return f"{KM(left)} to Agra." if left is not None else "I don't have the route loaded."
+    return f"{KM(left)} to {sc.name('to')}." if left is not None else "I don't have the route loaded."
 
 
 INTENTS = [

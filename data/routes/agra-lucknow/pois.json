@@ -1,0 +1,7446 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 4838327094,
+   "lat": 27.0124654,
+   "lon": 78.9434946,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4838327107,
+   "lat": 27.0135646,
+   "lon": 78.944605,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5378919830,
+   "lat": 27.2022182,
+   "lon": 78.1147646,
+   "tags": {
+    "barrier": "toll_booth",
+    "name": "Rahanka Toll"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5378919831,
+   "lat": 27.2022159,
+   "lon": 78.1144639,
+   "tags": {
+    "barrier": "toll_booth",
+    "name": "Rahanka Toll"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141081,
+   "lat": 26.9497376,
+   "lon": 79.0791547,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141082,
+   "lat": 26.94926,
+   "lon": 79.0778323,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141083,
+   "lat": 26.9504681,
+   "lon": 79.0770584,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141084,
+   "lat": 26.949932,
+   "lon": 79.0757302,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141494,
+   "lat": 27.0143914,
+   "lon": 78.9456739,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141495,
+   "lat": 27.0139601,
+   "lon": 78.9476708,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141499,
+   "lat": 27.0167033,
+   "lon": 78.9480865,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141500,
+   "lat": 27.0158072,
+   "lon": 78.9460775,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141501,
+   "lat": 27.0163771,
+   "lon": 78.9468151,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7994200240,
+   "lat": 27.0536311,
+   "lon": 78.277218,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7994200241,
+   "lat": 27.0537307,
+   "lon": 78.277352,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8607523869,
+   "lat": 26.850627,
+   "lon": 80.668804,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8607526990,
+   "lat": 26.8453217,
+   "lon": 80.7105655,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8607526991,
+   "lat": 26.8455464,
+   "lon": 80.7106204,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "way",
+   "id": 384416236,
+   "center": {
+    "lat": 27.0366465,
+    "lon": 78.434154
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 384416237,
+   "center": {
+    "lat": 27.0368033,
+    "lon": 78.4340859
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 414617581,
+   "center": {
+    "lat": 27.2218614,
+    "lon": 78.1210322
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra Ring road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082199,
+   "center": {
+    "lat": 26.9588683,
+    "lon": 79.391696
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082200,
+   "center": {
+    "lat": 26.9173637,
+    "lon": 79.3498463
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082201,
+   "center": {
+    "lat": 26.993135,
+    "lon": 79.4465678
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082203,
+   "center": {
+    "lat": 26.9384125,
+    "lon": 79.3712465
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082204,
+   "center": {
+    "lat": 26.9849395,
+    "lon": 79.4386273
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082205,
+   "center": {
+    "lat": 26.9533581,
+    "lon": 79.3838092
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082206,
+   "center": {
+    "lat": 26.9056783,
+    "lon": 79.2834758
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082207,
+   "center": {
+    "lat": 26.9678654,
+    "lon": 79.4115662
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082208,
+   "center": {
+    "lat": 26.9261972,
+    "lon": 80.047792
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082209,
+   "center": {
+    "lat": 26.9876005,
+    "lon": 79.4417553
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082211,
+   "center": {
+    "lat": 26.9086001,
+    "lon": 79.2607747
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082212,
+   "center": {
+    "lat": 27.0043784,
+    "lon": 79.4576312
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082214,
+   "center": {
+    "lat": 26.9569912,
+    "lon": 79.3885564
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082215,
+   "center": {
+    "lat": 26.9824411,
+    "lon": 79.4353651
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082218,
+   "center": {
+    "lat": 26.9441641,
+    "lon": 79.3763374
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082220,
+   "center": {
+    "lat": 26.9390704,
+    "lon": 79.3717994
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082222,
+   "center": {
+    "lat": 26.9046559,
+    "lon": 79.3015896
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082223,
+   "center": {
+    "lat": 26.9087984,
+    "lon": 79.249916
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082224,
+   "center": {
+    "lat": 26.9085262,
+    "lon": 79.3265359
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082225,
+   "center": {
+    "lat": 26.9060884,
+    "lon": 79.3121715
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082226,
+   "center": {
+    "lat": 26.9059251,
+    "lon": 79.3098824
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082227,
+   "center": {
+    "lat": 27.0044689,
+    "lon": 79.4574339
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082229,
+   "center": {
+    "lat": 26.906197,
+    "lon": 79.3118331
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082230,
+   "center": {
+    "lat": 26.905736,
+    "lon": 79.3097378
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082231,
+   "center": {
+    "lat": 26.9078152,
+    "lon": 79.2735491
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082233,
+   "center": {
+    "lat": 26.9068177,
+    "lon": 79.2786334
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082234,
+   "center": {
+    "lat": 26.9087296,
+    "lon": 79.2572707
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082235,
+   "center": {
+    "lat": 26.9629022,
+    "lon": 79.4008842
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082236,
+   "center": {
+    "lat": 27.0012142,
+    "lon": 79.4546095
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082237,
+   "center": {
+    "lat": 26.9532593,
+    "lon": 79.38398
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082238,
+   "center": {
+    "lat": 26.9771769,
+    "lon": 79.4270485
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082239,
+   "center": {
+    "lat": 26.9049421,
+    "lon": 79.2916931
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082240,
+   "center": {
+    "lat": 26.996135,
+    "lon": 79.4497179
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082241,
+   "center": {
+    "lat": 26.9247005,
+    "lon": 79.3583907
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082242,
+   "center": {
+    "lat": 26.9246095,
+    "lon": 79.3586111
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082243,
+   "center": {
+    "lat": 26.996187,
+    "lon": 79.4494892
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082244,
+   "center": {
+    "lat": 26.9328105,
+    "lon": 79.3666841
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082245,
+   "center": {
+    "lat": 27.0013506,
+    "lon": 79.4544394
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082246,
+   "center": {
+    "lat": 26.9822435,
+    "lon": 79.4354073
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082248,
+   "center": {
+    "lat": 26.9066039,
+    "lon": 79.2786201
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082250,
+   "center": {
+    "lat": 26.9847989,
+    "lon": 79.4387832
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082251,
+   "center": {
+    "lat": 26.9327131,
+    "lon": 79.366883
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082252,
+   "center": {
+    "lat": 26.9058525,
+    "lon": 79.2834963
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082253,
+   "center": {
+    "lat": 26.9680603,
+    "lon": 79.4114412
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082255,
+   "center": {
+    "lat": 26.9782303,
+    "lon": 79.4288535
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082256,
+   "center": {
+    "lat": 26.9389375,
+    "lon": 79.3719961
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082258,
+   "center": {
+    "lat": 26.9382744,
+    "lon": 79.3714424
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082259,
+   "center": {
+    "lat": 26.9089569,
+    "lon": 79.2499151
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082260,
+   "center": {
+    "lat": 26.9085447,
+    "lon": 79.2572615
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082262,
+   "center": {
+    "lat": 26.9631406,
+    "lon": 79.4009309
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082264,
+   "center": {
+    "lat": 26.9054974,
+    "lon": 79.3066755
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082265,
+   "center": {
+    "lat": 26.987699,
+    "lon": 79.4415737
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082266,
+   "center": {
+    "lat": 26.9084229,
+    "lon": 79.2607704
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082267,
+   "center": {
+    "lat": 26.9773495,
+    "lon": 79.4269153
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082268,
+   "center": {
+    "lat": 26.9053326,
+    "lon": 79.3067281
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082269,
+   "center": {
+    "lat": 26.9652687,
+    "lon": 79.4056891
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082270,
+   "center": {
+    "lat": 26.9783338,
+    "lon": 79.4285948
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082272,
+   "center": {
+    "lat": 26.908462,
+    "lon": 79.2637103
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082273,
+   "center": {
+    "lat": 26.9571686,
+    "lon": 79.388459
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082274,
+   "center": {
+    "lat": 26.9142516,
+    "lon": 79.3448959
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082275,
+   "center": {
+    "lat": 26.9442819,
+    "lon": 79.3761502
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082276,
+   "center": {
+    "lat": 26.9142819,
+    "lon": 79.3444947
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082278,
+   "center": {
+    "lat": 26.9047815,
+    "lon": 79.2916482
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082279,
+   "center": {
+    "lat": 26.9263231,
+    "lon": 80.0476067
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082282,
+   "center": {
+    "lat": 26.9718756,
+    "lon": 79.418204
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082286,
+   "center": {
+    "lat": 26.9652774,
+    "lon": 79.4061858
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082287,
+   "center": {
+    "lat": 26.9076314,
+    "lon": 79.2733824
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082288,
+   "center": {
+    "lat": 26.9083071,
+    "lon": 79.2636945
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082289,
+   "center": {
+    "lat": 26.908318,
+    "lon": 79.3264743
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082290,
+   "center": {
+    "lat": 26.9587536,
+    "lon": 79.3917709
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082291,
+   "center": {
+    "lat": 26.9174689,
+    "lon": 79.3496559
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082292,
+   "center": {
+    "lat": 26.9721264,
+    "lon": 79.4181938
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082293,
+   "center": {
+    "lat": 26.9048476,
+    "lon": 79.3014827
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 424082313,
+   "center": {
+    "lat": 26.993035,
+    "lon": 79.4467522
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 425507671,
+   "center": {
+    "lat": 26.9273813,
+    "lon": 80.201606
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 425507672,
+   "center": {
+    "lat": 26.9276085,
+    "lon": 80.2014734
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 444895534,
+   "center": {
+    "lat": 26.9092168,
+    "lon": 80.026811
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 444895536,
+   "center": {
+    "lat": 26.9086284,
+    "lon": 80.0256931
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 444895537,
+   "center": {
+    "lat": 26.9088088,
+    "lon": 80.0255517
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 444895538,
+   "center": {
+    "lat": 26.9094584,
+    "lon": 80.0267573
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835419,
+   "center": {
+    "lat": 26.9914388,
+    "lon": 79.8306278
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835420,
+   "center": {
+    "lat": 27.0239719,
+    "lon": 79.5232617
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835421,
+   "center": {
+    "lat": 27.0239481,
+    "lon": 79.5235379
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835422,
+   "center": {
+    "lat": 27.0397955,
+    "lon": 79.5370375
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835423,
+   "center": {
+    "lat": 27.0180007,
+    "lon": 79.4876554
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835424,
+   "center": {
+    "lat": 27.0177875,
+    "lon": 79.4877116
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835425,
+   "center": {
+    "lat": 26.9913368,
+    "lon": 79.8303739
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 448835426,
+   "center": {
+    "lat": 27.039618,
+    "lon": 79.5370623
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 457921308,
+   "center": {
+    "lat": 26.9741263,
+    "lon": 78.8053566
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 457921310,
+   "center": {
+    "lat": 26.9739342,
+    "lon": 78.8056973
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 485852508,
+   "center": {
+    "lat": 27.0698807,
+    "lon": 79.6516559
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 485852509,
+   "center": {
+    "lat": 27.0700777,
+    "lon": 79.651765
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 491744749,
+   "center": {
+    "lat": 27.0150395,
+    "lon": 78.9458531
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा-लखनऊ एक्सप्रेसवे",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 491744750,
+   "center": {
+    "lat": 27.0155261,
+    "lon": 78.9405662
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 491744751,
+   "center": {
+    "lat": 27.0151301,
+    "lon": 78.9438243
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 491744752,
+   "center": {
+    "lat": 27.015178,
+    "lon": 78.9459527
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा-लखनऊ एक्सप्रेसवे",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 491744756,
+   "center": {
+    "lat": 27.0153106,
+    "lon": 78.9402611
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 497206782,
+   "center": {
+    "lat": 26.9989918,
+    "lon": 78.5826644
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 497206785,
+   "center": {
+    "lat": 26.9988654,
+    "lon": 78.5826327
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 563675314,
+   "center": {
+    "lat": 26.9149434,
+    "lon": 79.1581579
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 563675317,
+   "center": {
+    "lat": 26.9148094,
+    "lon": 79.1580371
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230115,
+   "center": {
+    "lat": 26.9498571,
+    "lon": 79.0774275
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230116,
+   "center": {
+    "lat": 26.9499738,
+    "lon": 79.0776174
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230138,
+   "center": {
+    "lat": 26.8992178,
+    "lon": 79.994096
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230140,
+   "center": {
+    "lat": 26.8993525,
+    "lon": 79.9940498
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230144,
+   "center": {
+    "lat": 26.9094763,
+    "lon": 80.3253859
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230147,
+   "center": {
+    "lat": 26.9096593,
+    "lon": 80.3252931
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230155,
+   "center": {
+    "lat": 26.9187887,
+    "lon": 80.2583052
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230157,
+   "center": {
+    "lat": 26.9186843,
+    "lon": 80.2580177
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230159,
+   "center": {
+    "lat": 26.9268195,
+    "lon": 80.2048103
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654230161,
+   "center": {
+    "lat": 26.926943,
+    "lon": 80.2049685
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654523273,
+   "center": {
+    "lat": 27.0001745,
+    "lon": 78.9819749
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 654523275,
+   "center": {
+    "lat": 27.0004692,
+    "lon": 78.9818279
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 664364896,
+   "center": {
+    "lat": 26.9095335,
+    "lon": 79.2382356
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 664364897,
+   "center": {
+    "lat": 26.9093612,
+    "lon": 79.2382224
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 755944136,
+   "center": {
+    "lat": 26.9183454,
+    "lon": 80.0393757
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 755944145,
+   "center": {
+    "lat": 26.9182309,
+    "lon": 80.0395136
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 827669968,
+   "center": {
+    "lat": 26.9728934,
+    "lon": 78.74685
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 827669969,
+   "center": {
+    "lat": 26.9727413,
+    "lon": 78.7470393
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 845440113,
+   "center": {
+    "lat": 26.6863917,
+    "lon": 80.8216654
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 845440114,
+   "center": {
+    "lat": 26.686506,
+    "lon": 80.8220679
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "2",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 845517307,
+   "center": {
+    "lat": 26.7924796,
+    "lon": 80.8124075
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436774,
+   "center": {
+    "lat": 27.0498188,
+    "lon": 78.2818915
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436775,
+   "center": {
+    "lat": 27.0496473,
+    "lon": 78.2818411
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436780,
+   "center": {
+    "lat": 27.0392799,
+    "lon": 78.3044807
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436783,
+   "center": {
+    "lat": 27.0393999,
+    "lon": 78.3044857
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436788,
+   "center": {
+    "lat": 27.0393788,
+    "lon": 78.3340816
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436790,
+   "center": {
+    "lat": 27.0392422,
+    "lon": 78.3338241
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436810,
+   "center": {
+    "lat": 27.0293801,
+    "lon": 78.4908452
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436812,
+   "center": {
+    "lat": 27.0294058,
+    "lon": 78.4911307
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436821,
+   "center": {
+    "lat": 27.0016202,
+    "lon": 78.5729178
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436823,
+   "center": {
+    "lat": 27.0017685,
+    "lon": 78.5728779
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436826,
+   "center": {
+    "lat": 26.9917128,
+    "lon": 78.6067589
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा-लखनऊ एक्सप्रेसवे",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436828,
+   "center": {
+    "lat": 26.9918591,
+    "lon": 78.6067829
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा-लखनऊ एक्सप्रेसवे",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436850,
+   "center": {
+    "lat": 26.9745275,
+    "lon": 78.762154
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436853,
+   "center": {
+    "lat": 26.9743719,
+    "lon": 78.7621494
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436867,
+   "center": {
+    "lat": 27.0023584,
+    "lon": 78.8844007
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436870,
+   "center": {
+    "lat": 26.9039367,
+    "lon": 80.498952
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436874,
+   "center": {
+    "lat": 26.8985769,
+    "lon": 79.9856786
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436876,
+   "center": {
+    "lat": 26.9037639,
+    "lon": 80.4988838
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436904,
+   "center": {
+    "lat": 26.9541186,
+    "lon": 79.0635939
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436907,
+   "center": {
+    "lat": 26.9543374,
+    "lon": 79.0633397
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436980,
+   "center": {
+    "lat": 26.9811609,
+    "lon": 79.8324306
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857436981,
+   "center": {
+    "lat": 26.9812325,
+    "lon": 79.8326831
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437000,
+   "center": {
+    "lat": 26.8986981,
+    "lon": 79.9856104
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437001,
+   "center": {
+    "lat": 26.8971569,
+    "lon": 79.9768359
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437003,
+   "center": {
+    "lat": 26.8969801,
+    "lon": 79.9758505
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437004,
+   "center": {
+    "lat": 26.8968295,
+    "lon": 79.9758805
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437006,
+   "center": {
+    "lat": 26.8970027,
+    "lon": 79.9768803
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437054,
+   "center": {
+    "lat": 26.9034471,
+    "lon": 80.4068202
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437055,
+   "center": {
+    "lat": 26.9036029,
+    "lon": 80.4067383
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437070,
+   "center": {
+    "lat": 26.9036555,
+    "lon": 80.5018577
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 857437071,
+   "center": {
+    "lat": 26.9035039,
+    "lon": 80.5018309
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 905212278,
+   "center": {
+    "lat": 26.9612859,
+    "lon": 79.0400628
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 905212280,
+   "center": {
+    "lat": 26.9614626,
+    "lon": 79.0399798
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293871,
+   "center": {
+    "lat": 26.9779931,
+    "lon": 79.0017735
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293872,
+   "center": {
+    "lat": 26.978167,
+    "lon": 79.0017876
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293933,
+   "center": {
+    "lat": 27.015924,
+    "lon": 78.929814
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293936,
+   "center": {
+    "lat": 27.0160668,
+    "lon": 78.929755
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293944,
+   "center": {
+    "lat": 27.0150396,
+    "lon": 78.9568676
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293947,
+   "center": {
+    "lat": 27.0151737,
+    "lon": 78.9566909
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293962,
+   "center": {
+    "lat": 27.01526,
+    "lon": 78.9604253
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293963,
+   "center": {
+    "lat": 27.0153946,
+    "lon": 78.9603847
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293966,
+   "center": {
+    "lat": 27.0056352,
+    "lon": 78.9756019
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293967,
+   "center": {
+    "lat": 27.0056299,
+    "lon": 78.9754054
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 906293971,
+   "center": {
+    "lat": 27.0153583,
+    "lon": 78.9435479
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326299,
+   "center": {
+    "lat": 27.0022565,
+    "lon": 78.8844872
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326305,
+   "center": {
+    "lat": 27.0141951,
+    "lon": 78.8997366
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326308,
+   "center": {
+    "lat": 27.0142896,
+    "lon": 78.8995993
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326310,
+   "center": {
+    "lat": 27.0167292,
+    "lon": 78.915562
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326312,
+   "center": {
+    "lat": 27.0168902,
+    "lon": 78.9152428
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326314,
+   "center": {
+    "lat": 27.0169165,
+    "lon": 78.9119773
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 909326316,
+   "center": {
+    "lat": 27.0170598,
+    "lon": 78.9119995
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 962471222,
+   "center": {
+    "lat": 26.9183546,
+    "lon": 79.1498161
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 962471224,
+   "center": {
+    "lat": 26.9186847,
+    "lon": 79.1495097
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 963908947,
+   "center": {
+    "lat": 26.9382498,
+    "lon": 79.1076001
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 963908948,
+   "center": {
+    "lat": 26.9383884,
+    "lon": 79.1076283
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1080455019,
+   "center": {
+    "lat": 27.126772,
+    "lon": 78.163192
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1080455022,
+   "center": {
+    "lat": 27.1266203,
+    "lon": 78.1631421
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273255504,
+   "center": {
+    "lat": 26.7321178,
+    "lon": 80.993196
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273255506,
+   "center": {
+    "lat": 26.7320049,
+    "lon": 80.9932821
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273255510,
+   "center": {
+    "lat": 26.7288605,
+    "lon": 80.9785138
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273255511,
+   "center": {
+    "lat": 26.7287283,
+    "lon": 80.9785292
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273258616,
+   "center": {
+    "lat": 26.7251144,
+    "lon": 80.9617764
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273258617,
+   "center": {
+    "lat": 26.7249718,
+    "lon": 80.9618035
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273259502,
+   "center": {
+    "lat": 26.7258889,
+    "lon": 80.956114
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273259503,
+   "center": {
+    "lat": 26.7260225,
+    "lon": 80.956168
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273261398,
+   "center": {
+    "lat": 26.7247926,
+    "lon": 80.9423918
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273261400,
+   "center": {
+    "lat": 26.7249144,
+    "lon": 80.9424701
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273264395,
+   "center": {
+    "lat": 26.7274267,
+    "lon": 80.9192093
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273264397,
+   "center": {
+    "lat": 26.7273335,
+    "lon": 80.919111
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273264401,
+   "center": {
+    "lat": 26.7276511,
+    "lon": 80.9347914
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273264403,
+   "center": {
+    "lat": 26.7277444,
+    "lon": 80.9348422
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273310338,
+   "center": {
+    "lat": 26.7993926,
+    "lon": 80.8077415
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273310340,
+   "center": {
+    "lat": 26.7993651,
+    "lon": 80.8075501
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311459,
+   "center": {
+    "lat": 26.7923563,
+    "lon": 80.8122898
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311461,
+   "center": {
+    "lat": 26.7824083,
+    "lon": 80.8178432
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311463,
+   "center": {
+    "lat": 26.7823567,
+    "lon": 80.8177036
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311465,
+   "center": {
+    "lat": 26.7639955,
+    "lon": 80.8270073
+   },
+   "tags": {
+    "bridge": "yes",
+    "bridge:structure": "beam",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311467,
+   "center": {
+    "lat": 26.7640599,
+    "lon": 80.8271405
+   },
+   "tags": {
+    "bridge": "yes",
+    "bridge:structure": "beam",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311473,
+   "center": {
+    "lat": 26.7258564,
+    "lon": 80.8488469
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273311475,
+   "center": {
+    "lat": 26.7256681,
+    "lon": 80.8487659
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273313691,
+   "center": {
+    "lat": 26.7222279,
+    "lon": 80.9041147
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273313693,
+   "center": {
+    "lat": 26.7220954,
+    "lon": 80.9041075
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273313694,
+   "center": {
+    "lat": 26.7236881,
+    "lon": 80.9125832
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273313695,
+   "center": {
+    "lat": 26.7235911,
+    "lon": 80.9126533
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273315906,
+   "center": {
+    "lat": 26.7431016,
+    "lon": 80.83433
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273315908,
+   "center": {
+    "lat": 26.7430545,
+    "lon": 80.8344795
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273316833,
+   "center": {
+    "lat": 26.7256454,
+    "lon": 80.8521105
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273316835,
+   "center": {
+    "lat": 26.7254906,
+    "lon": 80.8521698
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273316836,
+   "center": {
+    "lat": 26.7198003,
+    "lon": 80.8718657
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273316837,
+   "center": {
+    "lat": 26.7196522,
+    "lon": 80.8719203
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273323733,
+   "center": {
+    "lat": 26.7233164,
+    "lon": 80.8917393
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1273323734,
+   "center": {
+    "lat": 26.7234237,
+    "lon": 80.8918377
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280524811,
+   "center": {
+    "lat": 26.9386274,
+    "lon": 80.0607403
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280524813,
+   "center": {
+    "lat": 26.9385123,
+    "lon": 80.0608293
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537346,
+   "center": {
+    "lat": 26.9393758,
+    "lon": 80.0770313
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537348,
+   "center": {
+    "lat": 26.9392567,
+    "lon": 80.0768867
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537350,
+   "center": {
+    "lat": 26.9379418,
+    "lon": 80.0865486
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537352,
+   "center": {
+    "lat": 26.9378081,
+    "lon": 80.0864688
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537356,
+   "center": {
+    "lat": 26.9377387,
+    "lon": 80.097066
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280537358,
+   "center": {
+    "lat": 26.9375946,
+    "lon": 80.0972388
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542076,
+   "center": {
+    "lat": 26.9378855,
+    "lon": 80.1051724
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542078,
+   "center": {
+    "lat": 26.9377515,
+    "lon": 80.1053515
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542080,
+   "center": {
+    "lat": 26.9380442,
+    "lon": 80.1123722
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542082,
+   "center": {
+    "lat": 26.9379001,
+    "lon": 80.112287
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542084,
+   "center": {
+    "lat": 26.9378965,
+    "lon": 80.122793
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280542086,
+   "center": {
+    "lat": 26.9377564,
+    "lon": 80.1227134
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280755840,
+   "center": {
+    "lat": 26.8345784,
+    "lon": 80.8154967
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280755842,
+   "center": {
+    "lat": 26.8344476,
+    "lon": 80.8155574
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280815045,
+   "center": {
+    "lat": 26.8473172,
+    "lon": 80.7013557
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280815047,
+   "center": {
+    "lat": 26.8471668,
+    "lon": 80.7013321
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280836948,
+   "center": {
+    "lat": 26.842499,
+    "lon": 80.7370922
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280836950,
+   "center": {
+    "lat": 26.8423304,
+    "lon": 80.7369829
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1287350143,
+   "center": {
+    "lat": 27.2165123,
+    "lon": 78.1219576
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra Ring Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1287351816,
+   "center": {
+    "lat": 27.2087106,
+    "lon": 78.1151902
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra Ring Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289124687,
+   "center": {
+    "lat": 27.1110038,
+    "lon": 78.1791353
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289124689,
+   "center": {
+    "lat": 27.1109074,
+    "lon": 78.1790164
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289132607,
+   "center": {
+    "lat": 27.0340233,
+    "lon": 78.4140437
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289132609,
+   "center": {
+    "lat": 27.0338692,
+    "lon": 78.4140858
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289261385,
+   "center": {
+    "lat": 26.8830706,
+    "lon": 80.5576918
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289261387,
+   "center": {
+    "lat": 26.8831632,
+    "lon": 80.5578321
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289262013,
+   "center": {
+    "lat": 26.877272,
+    "lon": 80.5655369
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289262015,
+   "center": {
+    "lat": 26.8771536,
+    "lon": 80.5654713
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289262017,
+   "center": {
+    "lat": 26.8722373,
+    "lon": 80.5731842
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289262019,
+   "center": {
+    "lat": 26.8723249,
+    "lon": 80.5732797
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289339901,
+   "center": {
+    "lat": 26.8530858,
+    "lon": 80.6417792
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289339903,
+   "center": {
+    "lat": 26.8532257,
+    "lon": 80.6418036
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341058,
+   "center": {
+    "lat": 26.8545363,
+    "lon": 80.6301967
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341060,
+   "center": {
+    "lat": 26.8546704,
+    "lon": 80.6302699
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341062,
+   "center": {
+    "lat": 26.8503084,
+    "lon": 80.6723482
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341064,
+   "center": {
+    "lat": 26.8504741,
+    "lon": 80.6723621
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341066,
+   "center": {
+    "lat": 26.852645,
+    "lon": 80.6517343
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341068,
+   "center": {
+    "lat": 26.8527771,
+    "lon": 80.6517219
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341857,
+   "center": {
+    "lat": 26.8555705,
+    "lon": 80.6201643
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341859,
+   "center": {
+    "lat": 26.8557181,
+    "lon": 80.6202187
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341862,
+   "center": {
+    "lat": 26.8571886,
+    "lon": 80.6061641
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341863,
+   "center": {
+    "lat": 26.8570292,
+    "lon": 80.606151
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341865,
+   "center": {
+    "lat": 26.8580152,
+    "lon": 80.5963145
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341867,
+   "center": {
+    "lat": 26.8581782,
+    "lon": 80.596339
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341870,
+   "center": {
+    "lat": 26.860423,
+    "lon": 80.587238
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341871,
+   "center": {
+    "lat": 26.8602812,
+    "lon": 80.5871683
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341873,
+   "center": {
+    "lat": 26.8638514,
+    "lon": 80.5816751
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289341875,
+   "center": {
+    "lat": 26.8640175,
+    "lon": 80.5818396
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289342661,
+   "center": {
+    "lat": 26.8905054,
+    "lon": 80.5473204
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289342662,
+   "center": {
+    "lat": 26.8903467,
+    "lon": 80.5473105
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289342664,
+   "center": {
+    "lat": 26.892856,
+    "lon": 80.5391494
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289342666,
+   "center": {
+    "lat": 26.8929905,
+    "lon": 80.5391997
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343253,
+   "center": {
+    "lat": 26.9066206,
+    "lon": 80.4766253
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343254,
+   "center": {
+    "lat": 26.9064786,
+    "lon": 80.4765737
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343257,
+   "center": {
+    "lat": 26.9090369,
+    "lon": 80.4591304
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343258,
+   "center": {
+    "lat": 26.9088798,
+    "lon": 80.4591571
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343260,
+   "center": {
+    "lat": 26.9087582,
+    "lon": 80.4519935
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343262,
+   "center": {
+    "lat": 26.9086022,
+    "lon": 80.4520072
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343264,
+   "center": {
+    "lat": 26.907329,
+    "lon": 80.4309827
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343266,
+   "center": {
+    "lat": 26.9071736,
+    "lon": 80.4310204
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343268,
+   "center": {
+    "lat": 26.9059235,
+    "lon": 80.4238474
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343270,
+   "center": {
+    "lat": 26.9057697,
+    "lon": 80.4238865
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343272,
+   "center": {
+    "lat": 26.9038914,
+    "lon": 80.4126186
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289343274,
+   "center": {
+    "lat": 26.9037208,
+    "lon": 80.4126453
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289610102,
+   "center": {
+    "lat": 26.8730132,
+    "lon": 80.572511
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289610104,
+   "center": {
+    "lat": 26.8728761,
+    "lon": 80.5724656
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636945,
+   "center": {
+    "lat": 27.1439862,
+    "lon": 78.1329517
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636947,
+   "center": {
+    "lat": 27.1440912,
+    "lon": 78.1330312
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636949,
+   "center": {
+    "lat": 27.1368799,
+    "lon": 78.1436784
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636951,
+   "center": {
+    "lat": 27.1369949,
+    "lon": 78.1437619
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636953,
+   "center": {
+    "lat": 27.1321798,
+    "lon": 78.1526226
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636955,
+   "center": {
+    "lat": 27.1323052,
+    "lon": 78.1527108
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636957,
+   "center": {
+    "lat": 27.1198386,
+    "lon": 78.1708826
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636959,
+   "center": {
+    "lat": 27.1199816,
+    "lon": 78.1709506
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636961,
+   "center": {
+    "lat": 27.1070832,
+    "lon": 78.1838784
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289636963,
+   "center": {
+    "lat": 27.1072048,
+    "lon": 78.1839627
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289661660,
+   "center": {
+    "lat": 27.0354322,
+    "lon": 78.3573234
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289661662,
+   "center": {
+    "lat": 27.0355859,
+    "lon": 78.3574641
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949942,
+   "center": {
+    "lat": 26.8227909,
+    "lon": 80.7997223
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949943,
+   "center": {
+    "lat": 26.8227323,
+    "lon": 80.7995326
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949946,
+   "center": {
+    "lat": 26.8263701,
+    "lon": 80.7983325
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949948,
+   "center": {
+    "lat": 26.8263818,
+    "lon": 80.7985037
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949950,
+   "center": {
+    "lat": 26.8330973,
+    "lon": 80.7969528
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289949952,
+   "center": {
+    "lat": 26.8331131,
+    "lon": 80.7971318
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "name": "Lucknow Outer Ring Road",
+    "name:hi": "लखनऊ आउटर रिंग रोड",
+    "name:ur": "لکھنؤ آؤٹر رنگ روڈ",
+    "oneway": "yes",
+    "surface": "paved"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1295694097,
+   "center": {
+    "lat": 26.9019357,
+    "lon": 80.5122786
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1295694099,
+   "center": {
+    "lat": 26.9020965,
+    "lon": 80.5122312
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1295700025,
+   "center": {
+    "lat": 26.8428626,
+    "lon": 80.7213512
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1295700027,
+   "center": {
+    "lat": 26.8429675,
+    "lon": 80.7214229
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1346599621,
+   "center": {
+    "lat": 26.9926723,
+    "lon": 78.9920117
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1346599623,
+   "center": {
+    "lat": 26.9925724,
+    "lon": 78.991869
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694043,
+   "center": {
+    "lat": 26.6499227,
+    "lon": 80.7950857
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694044,
+   "center": {
+    "lat": 26.6500258,
+    "lon": 80.7954113
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694045,
+   "center": {
+    "lat": 26.6353528,
+    "lon": 80.7770517
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694046,
+   "center": {
+    "lat": 26.6352458,
+    "lon": 80.7772652
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694049,
+   "center": {
+    "lat": 26.638008,
+    "lon": 80.7805713
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694050,
+   "center": {
+    "lat": 26.6380927,
+    "lon": 80.7803526
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694057,
+   "center": {
+    "lat": 26.6251794,
+    "lon": 80.7687112
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1455694058,
+   "center": {
+    "lat": 26.6251792,
+    "lon": 80.7689483
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1531899904,
+   "center": {
+    "lat": 26.9990609,
+    "lon": 78.8778343
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Lucknow",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1531899905,
+   "center": {
+    "lat": 26.9989169,
+    "lon": 78.8782691
+   },
+   "tags": {
+    "bridge": "yes",
+    "destination": "Agra",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Agra - Lucknow Expressway",
+    "name:hi": "आगरा लखनऊ द्रुतगामी मार्ग",
+    "name:ur": "آگرہ - لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1542992621,
+   "center": {
+    "lat": 26.6078547,
+    "lon": 80.761103
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1542992623,
+   "center": {
+    "lat": 26.6078619,
+    "lon": 80.7612998
+   },
+   "tags": {
+    "alt_name": "Awadh Expressway",
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Kanpur-Lucknow Expressway",
+    "name:hi": "कानपुर-लखनऊ एक्सप्रेसवे",
+    "name:ur": "کانپور-لکھنؤ ایکسپریس وے",
+    "oneway": "yes",
+    "ref": "NE6",
+    "smoothness": "excellent",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3958254405,
+   "lat": 26.9477549,
+   "lon": 79.0825912,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Chimara - Karri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4097885850,
+   "lat": 26.919827,
+   "lon": 79.8845601,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4244278904,
+   "lat": 26.9739912,
+   "lon": 78.7974513,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 19"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4248073053,
+   "lat": 27.0383605,
+   "lon": 78.341169,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Firozabad",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4248073064,
+   "lat": 27.0397202,
+   "lon": 78.3267887,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Firozabad",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4248073066,
+   "lat": 27.039857,
+   "lon": 78.3267516,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Firozabad",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4248073089,
+   "lat": 26.927516,
+   "lon": 80.2007216,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Bangarmau - Madhauganj SH38"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4248073099,
+   "lat": 26.9284649,
+   "lon": 80.1956146,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Bangarmau - Madhauganj SH38"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4389392937,
+   "lat": 26.9850023,
+   "lon": 79.832199,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Dibiyapur - Kannauj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4389392968,
+   "lat": 26.9927742,
+   "lon": 79.8293273,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Dibiyapur - Kannauj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4423569287,
+   "lat": 26.9127282,
+   "lon": 80.0332044,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Kanpur- Aligarh"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4423569614,
+   "lat": 26.9097912,
+   "lon": 80.0274109,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Kanpur- Aligarh"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813838,
+   "lat": 26.9902042,
+   "lon": 79.8312273,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Dibiyapur - Kannauj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813840,
+   "lat": 26.9974491,
+   "lon": 78.5874636,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "MDR77W"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813841,
+   "lat": 27.0008359,
+   "lon": 78.5764049,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "MDR77W"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813844,
+   "lat": 26.9739176,
+   "lon": 78.804768,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 19"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813846,
+   "lat": 26.9741356,
+   "lon": 78.8063639,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 19"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813847,
+   "lat": 26.9132401,
+   "lon": 79.1635679,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 234"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539813848,
+   "lat": 26.9172947,
+   "lon": 79.1522332,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 234"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539817338,
+   "lat": 27.0147976,
+   "lon": 78.951395,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "SH 83"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539817340,
+   "lat": 27.0680683,
+   "lon": 79.6466862,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Talgram - Terajaket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4539817341,
+   "lat": 27.0708912,
+   "lon": 79.6572578,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Talgram - Terajaket"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4677037113,
+   "lat": 26.9740035,
+   "lon": 78.8146147,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "NH 19"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4677041148,
+   "lat": 26.8351797,
+   "lon": 80.8110336,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4746996794,
+   "lat": 26.9953135,
+   "lon": 79.8270781,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Dibiyapur - Kannauj"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4838329411,
+   "lat": 27.0150664,
+   "lon": 78.9452702,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "SH 83"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6130614220,
+   "lat": 26.917624,
+   "lon": 80.2640986,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Bangarmau Airfield"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6130614459,
+   "lat": 26.9517032,
+   "lon": 79.0720377,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Chimara - Karri"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6130614695,
+   "lat": 26.9244619,
+   "lon": 80.2134089,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Bangarmau Airfield"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141080,
+   "lat": 27.0177746,
+   "lon": 79.482381,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141408,
+   "lat": 27.0180564,
+   "lon": 79.4943371,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6919141515,
+   "lat": 27.0151468,
+   "lon": 78.9464801,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "SH 83"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8416066442,
+   "lat": 27.0156852,
+   "lon": 78.9374192,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "SH 83"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8483683646,
+   "lat": 27.0385204,
+   "lon": 78.3411499,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Firozabad",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8772119755,
+   "lat": 26.9077567,
+   "lon": 79.8974543,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8933829486,
+   "lat": 26.9032861,
+   "lon": 80.5060607,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3792316068,
+   "lat": 26.979423,
+   "lon": 78.7984031,
+   "tags": {
+    "amenity": "fuel",
+    "name": "petrol pump"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3792316138,
+   "lat": 26.9794967,
+   "lon": 78.7989309,
+   "tags": {
+    "amenity": "fuel",
+    "name": "relience petrol pump and hotel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6130614073,
+   "lat": 26.904418,
+   "lon": 80.0136288,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "fuel",
+    "check_date": "2025-02-22",
+    "fuel:diesel": "yes",
+    "level": "0",
+    "name": "Jio BP Diesel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12609042340,
+   "lat": 26.9046399,
+   "lon": 80.0134179,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "fuel",
+    "check_date": "2025-02-22",
+    "level": "0",
+    "name": "Jio BP Petrol Diesel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12609044808,
+   "lat": 26.904395,
+   "lon": 80.0124034,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "restaurant",
+    "check_date": "2025-02-22",
+    "cuisine": "indian",
+    "level": "0",
+    "name": "SFC Dhaba"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615365840,
+   "lat": 26.9364403,
+   "lon": 80.0907011,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "Masala Gali"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615365845,
+   "lat": 26.9366491,
+   "lon": 80.0906222,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Barista",
+    "cuisine": "coffee_shop",
+    "level": "1",
+    "name": "Barista",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615372636,
+   "lat": 26.9367703,
+   "lon": 80.0894557,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "fuel",
+    "check_date": "2025-02-24",
+    "level": "0",
+    "name": "Jio BP"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615422123,
+   "lat": 26.936605,
+   "lon": 80.0904524,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "restaurant",
+    "check_date": "2025-02-24",
+    "cuisine": "indian",
+    "level": "0",
+    "name": "Jagat Dhaba"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615716916,
+   "lat": 26.9584185,
+   "lon": 79.0466543,
+   "tags": {
+    "amenity": "fuel",
+    "check_date": "2025-02-24",
+    "name": "Indian Oil"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12615716917,
+   "lat": 26.9585118,
+   "lon": 79.0462298,
+   "tags": {
+    "amenity": "fuel",
+    "check_date": "2025-02-24",
+    "name": "Torrent"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13955311180,
+   "lat": 27.00517,
+   "lon": 78.9315277,
+   "tags": {
+    "amenity": "fuel",
+    "brand": "HP"
+   }
+  }
+ ]
+}

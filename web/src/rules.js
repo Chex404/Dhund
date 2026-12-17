@@ -3,18 +3,8 @@
 // Hindi. Understands English, Hindi (Devanagari) and Hinglish (Hindi in Latin letters).
 import { projectToRoute } from './geo.js';
 import { visibilityAt, safeSpeed } from './hazards.js';
-import { dist, getLang } from './i18n.js';
+import { dist, getLang, rname } from './i18n.js';
 
-const PLACES = {
-  delhi: [77.2090, 28.6139], noida: [77.3910, 28.5355], 'greater noida': [77.4977, 28.4744],
-  jewar: [77.5560, 28.1250], tappal: [77.5870, 27.9850], mathura: [77.6737, 27.4924],
-  vrindavan: [77.7006, 27.5650], agra: [78.0081, 27.1767], aligarh: [78.0880, 27.8974],
-};
-// How the places come back from Hindi speech recognition.
-const PLACE_HI = {
-  'ग्रेटर नोएडा': 'greater noida', 'दिल्ली': 'delhi', 'नोएडा': 'noida', 'जेवर': 'jewar', 'टप्पल': 'tappal',
-  'मथुरा': 'mathura', 'वृंदावन': 'vrindavan', 'वृन्दावन': 'vrindavan', 'आगरा': 'agra', 'अलीगढ़': 'aligarh', 'अलीगढ': 'aligarh',
-};
 const title = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 
 // Intents. Latin patterns use word boundaries; Devanagari ones can't (\b is ASCII only).
@@ -40,10 +30,10 @@ const T = {
     placeClear: (p, d) => `It's clear near ${p}, ${d} ahead.`,
     noneAhead: (label) => `I can't find a ${label} ahead on this route.`,
     nearest: (label, name, d) => `The nearest ${label}${name ? `, ${name},` : ''} is ${d} ahead.`,
-    noMore: (label) => `No more ${label}s before Agra.`,
+    noMore: (label) => `No more ${label}s before ${rname('to', 'en')}.`,
     next: (name, label, d, tail) => `${name || `The next ${label}`} is ${d} ahead.${tail}`,
     tail: (vis, s) => ` Visibility there is about ${vis} metres, so keep to ${s}.`,
-    toAgra: (d) => `${d} to Agra.`,
+    toDest: (d) => `${d} to ${rname('to', 'en')}.`,
     speedClear: (s) => `It's clear here. Up to ${s} is fine, within the posted limit.`,
     speedFog: (vis, s) => `Visibility is about ${vis} metres here, so keep to ${s}.`,
     help: 'I can tell you about fog ahead, visibility near a town, the next toll plaza, the nearest dhaba or fuel, and your safe speed.',
@@ -60,10 +50,10 @@ const T = {
     placeClear: (p, d) => `${p} के पास मौसम साफ़ है, ${d} आगे।`,
     noneAhead: (label) => `इस रास्ते पर आगे कोई ${label} नहीं मिला।`,
     nearest: (label, name, d) => `सबसे पास ${label}${name ? `, ${name},` : ''} ${d} आगे है।`,
-    noMore: (label) => `आगरा से पहले अब कोई ${label} नहीं है।`,
+    noMore: (label) => `${rname('to', 'hi')} से पहले अब कोई ${label} नहीं है।`,
     next: (name, label, d, tail) => `${name || `अगला ${label}`} ${d} आगे है।${tail}`,
     tail: (vis, s) => ` वहाँ विज़िबिलिटी करीब ${vis} मीटर है, तो ${s} पर रहिए।`,
-    toAgra: (d) => `आगरा ${d} दूर है।`,
+    toDest: (d) => `${rname('to', 'hi')} ${d} दूर है।`,
     speedClear: (s) => `यहाँ मौसम साफ़ है। ${s} तक ठीक है, स्पीड लिमिट के अंदर।`,
     speedFog: (vis, s) => `यहाँ विज़िबिलिटी करीब ${vis} मीटर है, तो ${s} पर रहिए।`,
     help: 'मैं आगे के कोहरे, किसी शहर के पास विज़िबिलिटी, अगले टोल प्लाज़ा, सबसे पास के ढाबे या पेट्रोल पंप, और सही स्पीड के बारे में बता सकती हूँ।',
@@ -71,8 +61,12 @@ const T = {
   },
 };
 
-export function makeRules({ route, hazards, profile, table }) {
+// places: the route's places from data/routes.json, [{ name, hi: [...], lon, lat }].
+export function makeRules({ route, hazards, profile, table, places = [] }) {
   const speed = (v) => safeSpeed(v, table).speed_kmh;
+  const PLACES = Object.fromEntries(places.map((p) => [p.name.toLowerCase(), [p.lon, p.lat]]));
+  // How the places come back from Hindi speech recognition.
+  const PLACE_HI = Object.fromEntries(places.flatMap((p) => (p.hi ?? []).map((h) => [h, p.name.toLowerCase()])));
 
   return function answer(question, car, lang = getLang()) {
     const t = T[lang] ?? T.en;
@@ -122,7 +116,7 @@ export function makeRules({ route, hazards, profile, table }) {
     if (intent === 'fuel') return say(nearby('fuel', t.labels.fuel));
     if (intent === 'toll') return say(nextHazard('toll_plaza', t.labels.toll));
     if (intent === 'exit') return say(nextHazard('interchange', t.labels.exit));
-    if (intent === 'distance') return say(t.toAgra(D(route.totalKm - car)));
+    if (intent === 'distance') return say(t.toDest(D(route.totalKm - car)));
     if (intent === 'speed') {
       const vis = visibilityAt(car, profile);
       return say(vis >= 1000 ? t.speedClear(speed(vis)) : t.speedFog(vis, speed(vis)));

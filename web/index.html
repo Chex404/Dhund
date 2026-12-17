@@ -15,14 +15,14 @@
     <span class="logo">Dhund</span>
     <button id="lang" class="btn lang" title="हिंदी में बदलें">हिंदी</button>
     <button id="view" class="btn lang" title="Switch between the map and the driver's screen">Drive view</button>
-    <span class="tag">hands-free fog co-pilot · Delhi → Agra, Yamuna Expressway · replay of the 16 Dec fog night</span>
+    <span class="tag" data-i18n="tag">hands-free fog co-pilot</span>
   </header>
 
   <section class="hud" aria-live="polite">
     <div class="speed"><span id="speed">--</span><small data-i18n="advised">km/h advised</small></div>
     <div class="stat"><small data-i18n="vis">Visibility</small><span id="vis">--</span></div>
-    <div class="stat"><small data-i18n="from">From Delhi</small><span id="km">0</span></div>
-    <div class="stat"><small data-i18n="to">To Agra</small><span id="left">--</span></div>
+    <div class="stat"><small data-i18n="from">From</small><span id="km">0</span></div>
+    <div class="stat"><small data-i18n="to">To</small><span id="left">--</span></div>
     <div class="stat"><small data-i18n="time">Time</small><span id="clock">--</span></div>
     <div class="stat"><small data-i18n="you">Your speed</small><span id="you">--</span></div>
     <div class="level" id="level">clear</div>
@@ -55,6 +55,17 @@
       <label class="grow"><span data-i18n="jump">Jump to km</span> <input id="seek" type="range" min="0" max="213" step="1" value="0"></label>
     </div>
     <div class="controls">
+      <label title="Which expressway to drive"><span data-i18n="routeLbl">Route</span>
+        <select id="route"></select>
+      </label>
+      <label title="Replay night: a scripted fog night. Live now: today's visibility along the route from the Open-Meteo forecast"><span data-i18n="fogLbl">Fog</span>
+        <select id="fog">
+          <option value="replay" data-i18n="replay">Replay night</option>
+          <option value="live" data-i18n="liveFog">Live now</option>
+        </select>
+      </label>
+    </div>
+    <div class="controls">
       <label title="Let the replay driver ignore Dhund, to hear the overspeed warning"><span data-i18n="driver">Driver</span>
         <select id="driver">
           <option value="obey" data-i18n="obey">obeys Dhund</option>
@@ -68,7 +79,7 @@
 
     <div class="ask">
       <button id="talk" class="talk" title="Hold Space or tap to talk" data-i18n="ask">🎙 Ask Dhund</button>
-      <form id="typed"><input id="q" data-i18n-placeholder="placeholder" placeholder="or type: How bad is it near Agra?" autocomplete="off"><button class="btn" data-i18n="askBtn">Ask</button></form>
+      <form id="typed"><input id="q" data-i18n-placeholder="placeholder" placeholder="or type a question" autocomplete="off"><button class="btn" data-i18n="askBtn">Ask</button></form>
     </div>
 
     <div class="row">

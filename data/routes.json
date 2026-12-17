@@ -1,0 +1,251 @@
+{
+ "_note": "The routes Dhund knows. Each route's files are in data/routes/<id>/: route.geojson, pois.json, hazards_manual.json, fog_profile.json (the replay night). Names come in English (en) and Hindi (hi); places are what drivers can ask about (hi lists how Hindi speech recognition spells them). start_min is the replay clock at km 0, in minutes after midnight. fetch is what scripts/check_apis.py needs to rebuild the files. Add a route: add an entry here, run python scripts/check_apis.py <id>, then write its fog_profile.json.",
+ "default": "delhi-agra",
+ "routes": [
+  {
+   "id": "delhi-agra",
+   "name": {
+    "en": "Delhi → Agra",
+    "hi": "दिल्ली → आगरा"
+   },
+   "road": {
+    "en": "Yamuna Expressway",
+    "hi": "यमुना एक्सप्रेसवे"
+   },
+   "from": {
+    "en": "Delhi",
+    "hi": "दिल्ली"
+   },
+   "to": {
+    "en": "Agra",
+    "hi": "आगरा"
+   },
+   "start_min": 80,
+   "story": {
+    "en": "Replaying the night of 16 December: Delhi to Agra in winter fog.",
+    "hi": "16 दिसंबर की रात का रीप्ले: कोहरे में दिल्ली से आगरा।"
+   },
+   "tag": {
+    "en": "replay of the 16 Dec fog night",
+    "hi": "16 दिसंबर की कोहरे वाली रात का रीप्ले"
+   },
+   "places": [
+    {
+     "name": "Delhi",
+     "hi": [
+      "दिल्ली"
+     ],
+     "lon": 77.209,
+     "lat": 28.6139
+    },
+    {
+     "name": "Noida",
+     "hi": [
+      "नोएडा"
+     ],
+     "lon": 77.391,
+     "lat": 28.5355
+    },
+    {
+     "name": "Greater Noida",
+     "hi": [
+      "ग्रेटर नोएडा"
+     ],
+     "lon": 77.4977,
+     "lat": 28.4744
+    },
+    {
+     "name": "Jewar",
+     "hi": [
+      "जेवर"
+     ],
+     "lon": 77.556,
+     "lat": 28.125
+    },
+    {
+     "name": "Tappal",
+     "hi": [
+      "टप्पल"
+     ],
+     "lon": 77.587,
+     "lat": 27.985
+    },
+    {
+     "name": "Aligarh",
+     "hi": [
+      "अलीगढ़",
+      "अलीगढ"
+     ],
+     "lon": 78.088,
+     "lat": 27.8974
+    },
+    {
+     "name": "Mathura",
+     "hi": [
+      "मथुरा"
+     ],
+     "lon": 77.6737,
+     "lat": 27.4924
+    },
+    {
+     "name": "Vrindavan",
+     "hi": [
+      "वृंदावन",
+      "वृन्दावन"
+     ],
+     "lon": 77.7006,
+     "lat": 27.565
+    },
+    {
+     "name": "Agra",
+     "hi": [
+      "आगरा"
+     ],
+     "lon": 78.0081,
+     "lat": 27.1767
+    }
+   ],
+   "fetch": {
+    "from": [
+     77.209,
+     28.6139
+    ],
+    "to": [
+     78.0081,
+     27.1767
+    ],
+    "via": [
+     [
+      77.5747,
+      28.1147
+     ],
+     [
+      77.733,
+      27.6603
+     ]
+    ],
+    "motorway": "Yamuna|Taj|Noida",
+    "bbox": [
+     27.1,
+     77.4,
+     28.6,
+     78.1
+    ]
+   }
+  },
+  {
+   "id": "agra-lucknow",
+   "name": {
+    "en": "Agra → Lucknow",
+    "hi": "आगरा → लखनऊ"
+   },
+   "road": {
+    "en": "Agra–Lucknow Expressway",
+    "hi": "आगरा-लखनऊ एक्सप्रेसवे"
+   },
+   "from": {
+    "en": "Agra",
+    "hi": "आगरा"
+   },
+   "to": {
+    "en": "Lucknow",
+    "hi": "लखनऊ"
+   },
+   "start_min": 60,
+   "story": {
+    "en": "Replaying a dense winter fog night: Agra to Lucknow, on the expressway where fog piled up vehicles in Unnao district in December 2023.",
+    "hi": "घने कोहरे वाली सर्दियों की रात का रीप्ले: आगरा से लखनऊ, उसी एक्सप्रेसवे पर जहाँ दिसंबर 2023 में Unnao ज़िले में कोहरे के कारण कई गाड़ियाँ टकराई थीं।"
+   },
+   "tag": {
+    "en": "replay of a dense fog night",
+    "hi": "घने कोहरे वाली रात का रीप्ले"
+   },
+   "places": [
+    {
+     "name": "Agra",
+     "hi": [
+      "आगरा"
+     ],
+     "lon": 78.0081,
+     "lat": 27.1767
+    },
+    {
+     "name": "Firozabad",
+     "hi": [
+      "फ़िरोज़ाबाद",
+      "फिरोजाबाद"
+     ],
+     "lon": 78.395,
+     "lat": 27.1592
+    },
+    {
+     "name": "Shikohabad",
+     "hi": [
+      "शिकोहाबाद"
+     ],
+     "lon": 78.587,
+     "lat": 27.108
+    },
+    {
+     "name": "Etawah",
+     "hi": [
+      "इटावा"
+     ],
+     "lon": 79.023,
+     "lat": 26.7856
+    },
+    {
+     "name": "Saifai",
+     "hi": [
+      "सैफई"
+     ],
+     "lon": 78.958,
+     "lat": 26.958
+    },
+    {
+     "name": "Kannauj",
+     "hi": [
+      "कन्नौज"
+     ],
+     "lon": 79.918,
+     "lat": 27.055
+    },
+    {
+     "name": "Bangarmau",
+     "hi": [
+      "बांगरमऊ",
+      "बांगरमउ"
+     ],
+     "lon": 80.21,
+     "lat": 26.89
+    },
+    {
+     "name": "Lucknow",
+     "hi": [
+      "लखनऊ"
+     ],
+     "lon": 80.9462,
+     "lat": 26.8467
+    }
+   ],
+   "fetch": {
+    "from": [
+     78.0081,
+     27.1767
+    ],
+    "to": [
+     80.9462,
+     26.8467
+    ],
+    "via": [],
+    "motorway": "Agra.{0,3}Lucknow",
+    "bbox": [
+     26.6,
+     77.9,
+     27.4,
+     81.0
+    ]
+   }
+  }
+ ]
+}

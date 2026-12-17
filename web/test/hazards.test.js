@@ -6,7 +6,7 @@ import { safeSpeed, visibilityAt, placeHazards, HazardEngine } from '../src/haza
 
 const load = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const table = load('../../data/safe_speed.json');
-const profile = load('../../data/scenario/fog_profile.json');
+const profile = load('../../data/routes/delhi-agra/fog_profile.json');
 
 // Straight synthetic route due south, ~240 km, vertex every ~1 km.
 const coords = Array.from({ length: 241 }, (_, i) => [77.6, 28.6 - i * 0.009]);
@@ -71,9 +71,9 @@ test('engine: fog zone warned once, toll in fog warned with speed', () => {
 test('rules answer common questions on the real route', async () => {
   const { routeFromGeoJSON } = await import('../src/geo.js');
   const { makeRules } = await import('../src/rules.js');
-  const route = routeFromGeoJSON(load('../../data/scenario/route.geojson'));
-  const hazards = placeHazards(route, load('../../data/scenario/pois.json'), load('../../data/scenario/hazards_manual.json'));
-  const answer = makeRules({ route, hazards, profile, table });
+  const route = routeFromGeoJSON(load('../../data/routes/delhi-agra/route.geojson'));
+  const hazards = placeHazards(route, load('../../data/routes/delhi-agra/pois.json'), load('../../data/routes/delhi-agra/hazards_manual.json'));
+  const answer = makeRules({ route, hazards, profile, table, places: JSON.parse(readFileSync(new URL('../../data/routes.json', import.meta.url))).routes[0].places });
   assert.match(answer('How bad is the fog ahead?', 120).answer, /near Mathura/);
   const d = answer('Nearest dhaba?', 120);
   assert.match(d.answer, /Magic Foodzone/);
