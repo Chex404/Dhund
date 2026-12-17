@@ -11,9 +11,13 @@ One-time setup, in PowerShell:
 1. Install the AWS CLI: `winget install -e --id Amazon.AWSCLI`
 2. Install the SAM CLI: `winget install -e --id Amazon.SAM-CLI`
 3. Close PowerShell, open a new one, and check: `aws --version` (needs 2.32 or newer) and `sam --version`.
-4. Sign in with your console login, no access keys: `aws login --region ap-southeast-2`
-   A browser tab opens; pick your AWS account and approve. The sign-in lasts up to 12 hours; run it again when it expires.
-5. Check it worked: `aws sts get-caller-identity` prints your account number.
+4. Sign in with your console login, no access keys: `aws login --remote`
+   It prints a long URL. Copy it into the browser where you are already signed in to the AWS console.
+   Choose **Continue to sign in**, sign in the same way you sign in to the console (not "Root user"),
+   pick your project (e.g. "New Project") on the **AWS sign-ins** page, and copy the code it shows
+   back into PowerShell. Credentials refresh by themselves; run it again if they ever expire.
+5. Set the project's region and check: `aws configure set region ap-southeast-2`, then
+   `aws sts get-caller-identity` prints your project's account number.
 
 Deploy, from the `dhund` folder:
 
