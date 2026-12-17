@@ -98,6 +98,7 @@ const QUIET_MS = 4000;
 const checkedZones = new Set();
 let fogSeconds = 0;
 let lastSpokeAt = 0;
+const recent = new Map();   // warning text -> when it was last spoken
 function maybeCheckIn(simSeconds) {
   const i = profile.zones.findIndex((z) => z.visibility_m <= 100 && state.km >= z.from_km && state.km < z.to_km);
   if (i < 0) { fogSeconds = 0; return; }
@@ -115,7 +116,12 @@ function step() {
   const vis = visibilityAt(state.km, profile);
   const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh);   // the car obeys Dhund
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
-  for (const w of engine.tick(state.km)) { log('warn', w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now(); }
+  for (const w of engine.tick(state.km)) {
+    // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
+    if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
+    recent.set(w.text, Date.now());
+    log('warn', w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now();
+  }
   if (isSpeaking()) lastSpokeAt = Date.now();
   maybeCheckIn(state.rate * (TICK_MS / 1000));
   render();
