@@ -1,4 +1,4 @@
-import { routeFromGeoJSON, positionAt } from './geo.js';
+import { routeFromGeoJSON, positionAt, projectToRoute, haversineKm } from './geo.js';
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
 import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
@@ -17,7 +17,10 @@ const CRUISE_KMH = 80;           // normal speed on the expressway in the replay
 const TICK_MS = 200;
 
 const $ = (id) => document.getElementById(id);
-const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0 };
+const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0,
+  speedKmh: 0,        // how fast the car is going: the replay's choice, or GPS
+  driver: 'obey',     // replay: 'obey' Dhund's advice, or a fixed km/h
+  gps: null };        // { watch, lat, lon, offKm, at } while Use my GPS is on
 
 const [routeGJ, pois, manual, profile, table] = await Promise.all([
   load('scenario/route.geojson'), load('scenario/pois.json'), load('scenario/hazards_manual.json'),
@@ -32,7 +35,7 @@ const kmhAt = (km) => Math.min(CRUISE_KMH, safeSpeed(visibilityAt(km, profile), 
 // Drive time from Delhi to a km, at the speeds Dhund advises (used when you jump).
 function secondsTo(km) { let s = 0; for (let k = 0; k < km; k += 0.1) s += Math.min(0.1, km - k) / kmhAt(k) * 3600; return s; }
 function clock() {
-  const m = Math.floor(START_MIN + state.simSec / 60) % 1440;
+  const m = ((Math.floor(START_MIN + state.simSec / 60) % 1440) + 1440) % 1440;
   const h = Math.floor(m / 60), h12 = h % 12 || 12;
   return `${h12}:${String(m % 60).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
 }
@@ -87,6 +90,11 @@ function render() {
   // A stopped car just ahead caps the speed too.
   const row = stopCap() < fogRow.speed_kmh ? { ...fogRow, speed_kmh: stopCap(), level: 'severe' } : fogRow;
   $('speed').textContent = row.speed_kmh;
+  const over = state.speedKmh > row.speed_kmh + OVER_KMH;
+  for (const id of ['you', 'd-you']) {
+    $(id).textContent = state.playing || state.gps ? `${Math.round(state.speedKmh)} km/h` : '--';
+    $(id).classList.toggle('over', over && (state.playing || !!state.gps));
+  }
   $('vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
   $('km').textContent = `${state.km.toFixed(1)} km`;
   $('clock').textContent = clock();
@@ -95,10 +103,10 @@ function render() {
   $('level').textContent = levelLabel(row.label);
   $('level').dataset.level = row.level;
   $('seek').value = state.km;
-  const p = ll(positionAt(route, state.km));
+  const p = state.gps?.lat != null ? [state.gps.lat, state.gps.lon] : ll(positionAt(route, state.km));
   car.setLatLng(p);
   if (driveView()) map.setView(p, Math.max(map.getZoom(), 12), { animate: false });
-  else if (state.playing && !map.getBounds().pad(-0.2).contains(p)) map.panTo(p);
+  else if ((state.playing || state.gps) && !map.getBounds().pad(-0.2).contains(p)) map.panTo(p);
 }
 
 // ---- Driver's screen --------------------------------------------------------
@@ -137,7 +145,7 @@ $('view').onclick = () => setView(!driveView());
 
 // Where the car is, for a family alert.
 function whereNow() {
-  const [lon, lat] = positionAt(route, state.km);
+  const [lon, lat] = state.gps?.lat != null ? [state.gps.lon, state.gps.lat] : positionAt(route, state.km);
   const z = profile.zones.find((z) => state.km >= z.from_km - 5 && state.km <= z.to_km + 5);
   return { car_km: +state.km.toFixed(1), lat, lon, visibility_m: visibilityAt(state.km, profile), place: z?.place ?? '' };
 }
@@ -164,11 +172,34 @@ function runCheckIn(lead = '') {
   startCheckIn({ seconds: window.DHUND_CONFIG?.CHECKIN_SECONDS ?? 30, ctx: whereNow, log, lead });
 }
 
+const advisedKmh = () => Math.min(safeSpeed(visibilityAt(state.km, profile), table).speed_kmh, stopCap());
+
+// Replay: move the car one tick, at Dhund's advice or at the speed the driver picked.
 function step() {
-  const vis = visibilityAt(state.km, profile);
-  const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh, stopCap());   // the car obeys Dhund
+  const kmh = state.driver === 'obey' ? Math.min(CRUISE_KMH, advisedKmh()) : +state.driver;
+  state.speedKmh = kmh;
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
   state.simSec += state.rate * (TICK_MS / 1000);
+  onMoved(state.rate * (TICK_MS / 1000));
+}
+
+// "You're at 70. Slow to 30." when the car is well over the advised speed.
+const OVER_KMH = 5, OVER_EVERY_MS = 20000;
+let lastOverAt = -Infinity, lastOverAdv = Infinity;
+function checkOverspeed() {
+  const adv = advisedKmh();
+  if (state.speedKmh <= adv + OVER_KMH) { lastOverAdv = Infinity; return; }
+  // Repeat every 20 s while still too fast, or at once when the advice drops further.
+  if (Date.now() - lastOverAt < OVER_EVERY_MS && adv >= lastOverAdv) return;
+  lastOverAt = Date.now(); lastOverAdv = adv;
+  const text = line('overspeed', { you: Math.round(state.speedKmh), speed: adv });
+  log('warn', text); showSay(text);
+  speak(text, { priority: 'warning', maxAgeMs: 8000, stale: () => state.speedKmh <= advisedKmh() + OVER_KMH });
+  lastSpokeAt = Date.now();
+}
+
+// After the car moves (replay tick or GPS fix): warnings, check-in, screen.
+function onMoved(simSeconds) {
   for (const w of engine.tick(state.km)) {
     // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
     if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
@@ -176,10 +207,11 @@ function step() {
     log('warn', w.text); showSay(w.text);
     speak(w.text, { priority: 'warning', stale: () => state.km >= w.untilKm }); lastSpokeAt = Date.now();
   }
+  checkOverspeed();
   if (isSpeaking()) lastSpokeAt = Date.now();
-  maybeCheckIn(state.rate * (TICK_MS / 1000));
+  maybeCheckIn(simSeconds);
   render();
-  if (state.km >= route.totalKm) {
+  if (!state.gps && state.km >= route.totalKm) {
     stop();
     log('dhund', line('arrived'));
     speak(line('arrived'));
@@ -187,6 +219,7 @@ function step() {
 }
 
 function play() {
+  if (state.gps) return;
   if (state.km >= route.totalKm) { state.km = 0; state.simSec = 0; engine.reset(); checkedZones.clear(); fogSeconds = 0; }
   state.playing = true;
   $('play').textContent = ui('pause');
@@ -200,6 +233,69 @@ function stop() {
 
 $('play').onclick = () => (state.playing ? stop() : play());
 $('rate').onchange = (e) => { state.rate = +e.target.value; };
+$('driver').onchange = (e) => { state.driver = e.target.value; lastOverAt = -Infinity; };
+
+// ---- Use my GPS: a real drive instead of the replay ---------------------------
+// The phone's position is snapped onto the route to get km from Delhi; its speed
+// is what the overspeed warning compares. Off the route, Dhund stays quiet.
+const OFF_ROUTE_KM = 1.5;
+function onFix(pos) {
+  const { latitude: lat, longitude: lon, speed } = pos.coords;
+  const now = pos.timestamp || Date.now();
+  const g = state.gps;
+  const { km, offsetKm } = projectToRoute(route, [lon, lat]);
+  const dt = g.at ? (now - g.at) / 1000 : 0;
+  // Speed from the fix if the device gives one, else from the distance moved.
+  let kmh = speed != null && speed >= 0 ? speed * 3.6
+    : dt > 0.5 && g.lat != null ? haversineKm([g.lon, g.lat], [lon, lat]) / dt * 3600 : state.speedKmh;
+  if (!(kmh >= 0 && kmh < 250)) kmh = state.speedKmh;       // a GPS jump, not a real speed
+  const wasOff = g.offKm == null || g.offKm > OFF_ROUTE_KM;
+  Object.assign(g, { lat, lon, offKm: offsetKm, at: now });
+  state.speedKmh = kmh;
+  state.simSec = (new Date().getHours() * 60 + new Date().getMinutes() - START_MIN) * 60;
+  if (offsetKm > OFF_ROUTE_KM) {
+    state.km = km;
+    if (!wasOff) log('dhund', line('gpsOff', { d: dist(offsetKm) }));
+    else if (g.first) { log('dhund', line('gpsOff', { d: dist(offsetKm) })); g.first = false; }
+    state.km = km;
+    render();
+    return;
+  }
+  state.km = km;
+  if (wasOff) {
+    // Joining the route: road already behind you is not announced.
+    engine.reset();
+    for (let k = 0; k < km; k += 0.5) engine.tick(k);
+    log('dhund', line('gpsOn', { km: Math.round(km) }));
+    g.first = false;
+  }
+  onMoved(dt);
+}
+function toggleGps() {
+  if (state.gps) {
+    navigator.geolocation.clearWatch(state.gps.watch);
+    state.gps = null;
+    state.speedKmh = 0;
+    document.body.classList.remove('gps');
+    $('gps').textContent = ui('gps');
+    render();
+    return;
+  }
+  if (!('geolocation' in navigator)) { log('dhund', line('gpsNone')); return; }
+  if (state.playing) stop();
+  state.gps = { first: true };
+  document.body.classList.add('gps');
+  $('gps').textContent = ui('gpsStop');
+  log('dhund', line('gpsWait'));
+  state.gps.watch = navigator.geolocation.watchPosition(onFix, (e) => {
+    if (e.code === 3) return;           // no new fix yet; keep waiting
+    if (e.code !== 1 && Date.now() - (state.gps?.errAt ?? 0) < 60000) return;   // one note a minute
+    if (state.gps) state.gps.errAt = Date.now();
+    log('dhund', line('gpsError', { msg: e.message || ui('gpsLost') }));
+    if (e.code === 1) toggleGps();      // permission denied
+  }, { enableHighAccuracy: true, maximumAge: 1000, timeout: 15000 });
+}
+$('gps').onclick = toggleGps;
 $('seek').oninput = (e) => {
   state.km = +e.target.value;
   state.simSec = secondsTo(state.km);
@@ -301,6 +397,7 @@ $('stop').onclick = async () => {
     }
   } catch (e) { log('dhund', line('sorry', { msg: e.message })); }
   $('stop').textContent = ui(iStopped ? 'moving' : 'stopped');
+  $('gps').textContent = ui(state.gps ? 'gpsStop' : 'gps');
   $('stop').classList.toggle('on', iStopped);
 };
 addEventListener('pagehide', () => { if (iStopped) clearStop(); });

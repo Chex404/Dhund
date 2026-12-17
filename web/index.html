@@ -24,12 +24,14 @@
     <div class="stat"><small data-i18n="from">From Delhi</small><span id="km">0</span></div>
     <div class="stat"><small data-i18n="to">To Agra</small><span id="left">--</span></div>
     <div class="stat"><small data-i18n="time">Time</small><span id="clock">--</span></div>
+    <div class="stat"><small data-i18n="you">Your speed</small><span id="you">--</span></div>
     <div class="level" id="level">clear</div>
   </section>
 
   <!-- Driver's screen: readable at a glance from a phone on the dashboard. -->
   <section id="drive" class="driver" aria-live="polite">
     <div class="d-sign"><span id="d-speed">--</span><small data-i18n="advised">km/h advised</small></div>
+    <div class="d-you"><span data-i18n="you">Your speed</span> <b id="d-you">--</b></div>
     <div class="d-level" id="d-level">clear</div>
     <div class="d-vis">
       <div class="d-bar"><div id="d-fill"></div></div>
@@ -43,7 +45,7 @@
   <section class="panel">
     <div class="controls">
       <button id="play" class="btn">▶ Start drive</button>
-      <label><span data-i18n="speed">Speed</span>
+      <label><span data-i18n="rate">Replay</span>
         <select id="rate">
           <option value="60" selected>60×</option>
           <option value="120">120×</option>
@@ -51,6 +53,17 @@
         </select>
       </label>
       <label class="grow"><span data-i18n="jump">Jump to km</span> <input id="seek" type="range" min="0" max="213" step="1" value="0"></label>
+    </div>
+    <div class="controls">
+      <label title="Let the replay driver ignore Dhund, to hear the overspeed warning"><span data-i18n="driver">Driver</span>
+        <select id="driver">
+          <option value="obey" data-i18n="obey">obeys Dhund</option>
+          <option value="50">50 km/h</option>
+          <option value="70">70 km/h</option>
+          <option value="90">90 km/h</option>
+        </select>
+      </label>
+      <button id="gps" class="btn" title="Drive for real: use this phone's position and speed">📍 Use my GPS</button>
     </div>
 
     <div class="ask">

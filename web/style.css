@@ -82,3 +82,9 @@ body.drive .panel { width: min(420px, calc(100% - 24px)); }
 .d-foot { display: flex; gap: 24px; color: var(--mute); font-size: min(2.4vh, 4vw); }
 @media (max-width: 700px) { body.drive #map { display: none; } body.drive .brand { top: 8px; } body.drive .driver { padding-top: 66px; } }
 .stop.on { background: var(--moderate); color: #111; }
+/* Your speed, red when well over the advised speed. */
+#you.over, #d-you.over { color: var(--severe); }
+.d-you { color: var(--mute); font-size: min(2.6vh, 4.4vw); }
+.d-you b { color: var(--ink); font-size: min(3.4vh, 5.6vw); margin-left: 6px; }
+/* With GPS on, the replay controls do nothing: hide them. */
+body.gps #play, body.gps label:has(#rate), body.gps .controls .grow, body.gps label:has(#driver) { display: none; }
