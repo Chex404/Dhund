@@ -1,0 +1,33 @@
+{
+ "_note": "Hand-added hazards for anything OpenStreetMap misses, merged with pois.json. Entries with \"label_only\": true add no hazard; they name the nearest unnamed hazard of that type within 1.5 km.",
+ "hazards": [
+  {
+   "type": "toll_plaza",
+   "name": "Tappal toll plaza",
+   "lat": 27.8832,
+   "lon": 77.6661,
+   "label_only": true
+  },
+  {
+   "type": "toll_plaza",
+   "name": "Mant toll plaza",
+   "lat": 27.6603,
+   "lon": 77.733,
+   "label_only": true
+  },
+  {
+   "type": "interchange",
+   "name": "Mathura interchange",
+   "lat": 27.5293,
+   "lon": 77.7638,
+   "label_only": true
+  },
+  {
+   "type": "toll_plaza",
+   "name": "Agra toll plaza",
+   "lat": 27.3032,
+   "lon": 78.0039,
+   "label_only": true
+  }
+ ]
+}

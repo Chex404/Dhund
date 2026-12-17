@@ -35,6 +35,36 @@ driver can also ask questions by voice, such as "How bad is it near Agra?" or
    python scripts/check_apis.py
    ```
 
+2. Run the tests:
+
+   ```
+   cd web && npm test                                   # hazard engine (Node 20+)
+   pip install -r agent/requirements.txt
+   python -m unittest discover -s agent/tests           # agent tools
+   ```
+
+3. Ask the agent from the command line (Anthropic API for now):
+
+   ```
+   export ANTHROPIC_API_KEY=...
+   python agent/handler.py "How bad is it near Agra?" 140
+   ```
+
+   The second number is where the car is, in km from Delhi.
+
+## Model switch
+
+`MODEL_PROVIDER=anthropic` (default) runs the agent on the Anthropic API with
+Claude Haiku 5.5. `MODEL_PROVIDER=bedrock` plus `BEDROCK_MODEL_ID` runs the same
+agent on Amazon Bedrock. Bedrock is the target host; nothing else changes.
+
+## Deploy
+
+```
+python scripts/prepare_build.py
+cd infra && sam build && sam deploy --guided --region ap-southeast-2
+```
+
 API keys live only in environment variables and Lambda configuration, never in this repo.
 
 ## Safety note

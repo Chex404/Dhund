@@ -1,0 +1,11 @@
+{
+ "_note": "Advisory speeds by visibility for Dhund. Guidance only, not a legal limit. Rows are checked top to bottom; the first row whose max_visibility_m is >= the current visibility wins.",
+ "rows": [
+  {"max_visibility_m": 50,    "speed_kmh": 20, "level": "severe",   "label": "very dense fog"},
+  {"max_visibility_m": 100,   "speed_kmh": 30, "level": "severe",   "label": "dense fog"},
+  {"max_visibility_m": 200,   "speed_kmh": 40, "level": "high",     "label": "thick fog"},
+  {"max_visibility_m": 500,   "speed_kmh": 60, "level": "moderate", "label": "fog"},
+  {"max_visibility_m": 1000,  "speed_kmh": 80, "level": "low",      "label": "mist"},
+  {"max_visibility_m": 1e12,  "speed_kmh": 100, "level": "clear",   "label": "clear"}
+ ]
+}

@@ -39,6 +39,21 @@ def km(a, b):
     return 12742 * math.asin(math.sqrt(h))
 
 
+def unloop(c, near_km=0.06, min_loop_km=1.0, max_loop_km=60):
+    """Cut U-turn detours: a waypoint snapped to the far carriageway makes ORS
+    drive past it, turn at the next interchange and come back."""
+    cum = [0.0]
+    for a, b in zip(c, c[1:]):
+        cum.append(cum[-1] + km(a, b))
+    out, i = [], 0
+    while i < len(c):
+        out.append(c[i])
+        jump = next((j for j in range(len(c) - 1, i, -1)
+                     if min_loop_km < cum[j] - cum[i] < max_loop_km and km(c[i], c[j]) < near_km), None)
+        i = jump if jump else i + 1
+    return out
+
+
 def sample(coords, every_km=20):
     pts, run = [coords[0]], 0.0
     for a, b in zip(coords, coords[1:]):
@@ -66,9 +81,10 @@ else:
         route = fetch("https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson",
                       data=body, headers={"Authorization": key, "Content-Type": "application/json"})
         feat = route["features"][0]
-        coords = feat["geometry"]["coordinates"]
+        coords = unloop(feat["geometry"]["coordinates"])
+        feat["geometry"]["coordinates"] = coords
         s = feat["properties"]["summary"]
-        print(f"   OK: {s['distance']/1000:.0f} km, {s['duration']/3600:.1f} h, {len(coords)} points")
+        print(f"   OK: {sum(km(a, b) for a, b in zip(coords, coords[1:])):.0f} km after removing U-turns, ORS said {s['distance']/1000:.0f} km, {s['duration']/3600:.1f} h, {len(coords)} points")
         save("route.geojson", route)
         results["ors"] = "ok"
     except Exception as e:
