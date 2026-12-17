@@ -190,19 +190,21 @@ function step() {
 // advice has held for SETTLE_MS (so a fog ramp of 80, 60, 40 gives one line, not three).
 // While still over, it repeats only every REPEAT_MS. Only the latest advice is ever spoken.
 const OVER_KMH = 5, SETTLE_MS = 800, REPEAT_MS = 45000;
-const over = { saidAt: -Infinity, saidAdv: Infinity, adv: null, since: 0 };
+const over = { saidAt: -Infinity, saidAdv: Infinity, validToKm: -Infinity, adv: null, since: 0 };
+// The advice last spoken holds until the car leaves the stretch it was about; after that, start fresh.
+function overFresh() { if (state.km > over.validToKm + (profile.ramp_km ?? 0)) {   // past the fog's fade-out too
+   over.saidAdv = Infinity; over.saidAt = -Infinity; } }
+const stretchEnd = () => profile.zones.filter((z) => state.km >= z.from_km - (profile.ramp_km ?? 0) && state.km <= z.to_km)
+  .reduce((m, z) => Math.max(m, z.to_km), state.km + 1);
 function checkOverspeed() {
   const adv = advisedKmh();
-  if (state.speedKmh <= adv + OVER_KMH) {
-    over.adv = null;
-    if (Date.now() - over.saidAt > REPEAT_MS) over.saidAdv = Infinity;   // a new episode later starts fresh
-    return;
-  }
+  overFresh();
+  if (state.speedKmh <= adv + OVER_KMH) { over.adv = null; return; }
   if (adv !== over.adv) { over.adv = adv; over.since = Date.now(); }     // advice changed: let it settle
   if (Date.now() - over.since < SETTLE_MS) return;
   const dropped = adv < over.saidAdv;
   if (!dropped && Date.now() - over.saidAt < REPEAT_MS) return;
-  over.saidAt = Date.now(); over.saidAdv = adv;
+  over.saidAt = Date.now(); over.saidAdv = adv; over.validToKm = stretchEnd();
   const text = line('overspeed', { you: Math.round(state.speedKmh), speed: adv });
   log('warn', text); showSay(text);
   speak(text, { priority: 'warning', key: 'overspeed', maxAgeMs: 8000,
@@ -219,10 +221,11 @@ function onMoved(simSeconds) {
     let text = w.text;
     // Too fast for this advice? Say so in the same line, and count it as the overspeed warning.
     // (A replay driver who obeys Dhund is about to slow down, so not for them.)
+    overFresh();
     if (w.speedKmh != null && (state.gps || state.driver !== 'obey') && state.speedKmh > w.speedKmh + OVER_KMH
         && (w.speedKmh < over.saidAdv || Date.now() - over.saidAt > REPEAT_MS)) {
       text += ` ${line('youAre', { you: Math.round(state.speedKmh) })}`;
-      over.saidAt = Date.now(); over.saidAdv = w.speedKmh;
+      over.saidAt = Date.now(); over.saidAdv = w.speedKmh; over.validToKm = w.untilKm;
     }
     log('warn', text); showSay(text);
     // Dropped if the car is already well past it by the time its turn comes.
@@ -256,7 +259,7 @@ $('play').onclick = () => (state.playing ? stop() : play());
 $('rate').onchange = (e) => { state.rate = +e.target.value; };
 $('driver').onchange = (e) => {
   state.driver = e.target.value;
-  over.saidAt = -Infinity; over.saidAdv = Infinity;
+  over.saidAt = -Infinity; over.saidAdv = Infinity; over.validToKm = -Infinity;
   if (state.driver !== 'obey') state.speedKmh = +state.driver;
   render();
 };
