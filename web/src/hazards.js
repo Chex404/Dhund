@@ -1,6 +1,7 @@
 // Rule-based hazard engine. Runs in the browser on every scenario tick, so
 // proactive warnings never wait on the model.
 import { projectToRoute } from './geo.js';
+import { line, dist, levelLabel, getLang } from './i18n.js';
 
 export function safeSpeed(visibilityM, table) {
   for (const row of table.rows) if (visibilityM <= row.max_visibility_m) return row;
@@ -24,7 +25,6 @@ export function visibilityAt(km, profile) {
 }
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const LABEL = { toll_plaza: 'Toll plaza', interchange: 'Interchange', bridge: 'Flyover', food: 'Dhaba', fuel: 'Fuel station' };
 export const ROAD_HAZARDS = new Set(['toll_plaza', 'interchange', 'bridge']);
 
 function classify(tags) {
@@ -90,7 +90,6 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
   return out;
 }
 
-const roundKm = (d) => (d < 1 ? `${Math.round(d * 10) * 100} metres` : `${Math.round(d)} kilometre${Math.round(d) === 1 ? '' : 's'}`);
 
 // Stateful engine: call tick(carKm) on every scenario step; it returns new
 // warnings once each, as { id, text, speedKmh, level }.
@@ -121,9 +120,9 @@ export class HazardEngine {
         this.warned.add(id);
         const row = safeSpeed(z.visibility_m, this.table);
         note(row);
-        const where = carKm >= z.from_km ? 'here' : 'ahead';
-        parts.push(z.warning ? z.warning.replace('{in}', roundKm(Math.max(0, z.from_km - carKm)))
-          : `${cap(row.label)} ${where} near ${z.place}, visibility about ${z.visibility_m} metres. Slow to ${row.speed_kmh}.`);
+        const custom = getLang() === 'hi' ? z.warning_hi ?? z.warning : z.warning;
+        parts.push(custom ? custom.replace('{in}', dist(Math.max(0, z.from_km - carKm)))
+          : line('fogZone', { label: levelLabel(row.label), here: carKm >= z.from_km, place: z.place, vis: z.visibility_m, speed: row.speed_kmh }));
       }
     }
 
@@ -139,11 +138,10 @@ export class HazardEngine {
       this.warned.add(h.id);
       const row = safeSpeed(vis, this.table);
       note(row);
-      const name = h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : LABEL[h.type];
+      const name = h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : line(h.type);
       // Inside a fog zone already announced, the driver knows the visibility: keep it short.
       const sameFog = Math.abs(visibilityAt(carKm, this.profile) - vis) < 20;
-      parts.push(sameFog ? `${name} in ${roundKm(d)}. Keep to ${row.speed_kmh}.`
-        : `${name} in ${roundKm(d)}, visibility ${vis} metres. Keep to ${row.speed_kmh}.`);
+      parts.push(line(sameFog ? 'hazardShort' : 'hazardLong', { name, d: dist(d), vis, speed: row.speed_kmh }));
       break; // one road hazard per warning
     }
 
@@ -152,4 +150,3 @@ export class HazardEngine {
     return [{ id: `w/${carKm.toFixed(1)}`, text: parts.join(' '), speedKmh: speed, level }];
   }
 }
-const cap = (s) => s[0].toUpperCase() + s.slice(1);

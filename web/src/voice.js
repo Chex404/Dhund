@@ -1,33 +1,36 @@
 // Speaking (Polly through the /speak Lambda, or the browser voice as fallback)
 // and listening (Chrome's Web Speech API, en-IN).
 
+import { getLang, speechLang } from './i18n.js';
+
 const API = () => (window.DHUND_CONFIG?.API_URL || '').replace(/\/$/, '');
 const queue = [];
 let playing = false;
 
 export const isSpeaking = () => playing || queue.length > 0;
 
-export function speak(text, { urgent = false } = {}) {
-  if (urgent) queue.unshift(text); else queue.push(text);
+export function speak(text, { urgent = false, lang = speechLang() } = {}) {
+  const item = { text, lang };
+  if (urgent) queue.unshift(item); else queue.push(item);
   if (!playing) next();
 }
 
 async function next() {
-  const text = queue.shift();
-  if (!text) { playing = false; return; }
+  const item = queue.shift();
+  if (!item) { playing = false; return; }
   playing = true;
   try {
-    if (API()) await playPolly(text); else await playBrowser(text);
+    if (API()) await playPolly(item); else await playBrowser(item);
   } catch (e) {
     console.warn('speak failed, using browser voice', e);
-    try { await playBrowser(text); } catch {}
+    try { await playBrowser(item); } catch {}
   }
   next();
 }
 
-async function playPolly(text) {
+async function playPolly({ text, lang }) {
   const r = await fetch(`${API()}/speak`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text }),
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
   });
   if (!r.ok) throw new Error(`speak ${r.status}`);
   const { audio } = await r.json();
@@ -35,11 +38,11 @@ async function playPolly(text) {
   await new Promise((res, rej) => { el.onended = res; el.onerror = rej; el.play().catch(rej); });
 }
 
-function playBrowser(text) {
+function playBrowser({ text, lang }) {
   return new Promise((res) => {
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-IN';
-    const v = speechSynthesis.getVoices().find((v) => v.lang === 'en-IN');
+    u.lang = lang;
+    const v = speechSynthesis.getVoices().find((v) => v.lang === lang);
     if (v) u.voice = v;
     u.onend = res; u.onerror = res;
     speechSynthesis.speak(u);
@@ -52,7 +55,7 @@ export function listen() {
   if (!SR) return Promise.reject(new Error('Voice input needs Chrome or Edge. Type your question instead.'));
   return new Promise((resolve, reject) => {
     const rec = new SR();
-    rec.lang = 'en-IN';
+    rec.lang = speechLang();
     rec.interimResults = false;
     rec.maxAlternatives = 1;
     let said = '';
@@ -69,10 +72,13 @@ export async function ask(question, carKm, localAnswer) {
     try {
       const r = await fetch(`${API()}/ask`, {
         method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ question, car_km: carKm }),
+        body: JSON.stringify({ question, car_km: carKm, lang: getLang() }),
       });
-      if (r.ok) return await r.json();
-      console.warn('ask failed', r.status);
+      if (r.ok) {
+        const out = await r.json();
+        // The API answers in English unless its model can do Hindi; then answer here.
+        if ((out.lang ?? 'en') === getLang()) return out;
+      } else console.warn('ask failed', r.status);
     } catch (e) {
       console.warn('ask failed', e);
     }

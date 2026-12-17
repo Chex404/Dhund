@@ -1,0 +1,86 @@
+// English and Hindi (Hinglish) text. Place and toll names stay in English inside
+// Hindi sentences, which is how drivers say them and how Polly Kajal reads them.
+
+const store = typeof localStorage === 'undefined' ? null : localStorage;
+let lang = store?.getItem('dhund-lang') === 'hi' ? 'hi' : 'en';
+export const getLang = () => lang;
+export const setLang = (l) => { lang = l === 'hi' ? 'hi' : 'en'; store?.setItem('dhund-lang', lang); };
+// BCP 47 tag for speech in and out.
+export const speechLang = (l = lang) => (l === 'hi' ? 'hi-IN' : 'en-IN');
+
+const LEVEL_HI = {
+  'very dense fog': 'बहुत घना कोहरा', 'dense fog': 'घना कोहरा', 'thick fog': 'काफ़ी कोहरा',
+  fog: 'कोहरा', mist: 'हल्की धुंध', clear: 'साफ़',
+};
+export const levelLabel = (label, l = lang) => (l === 'hi' ? LEVEL_HI[label] ?? label : label);
+
+export function dist(d, l = lang) {
+  if (l === 'hi') return d < 1 ? `${Math.max(100, Math.round(d * 10) * 100)} मीटर` : `${Math.round(d)} किलोमीटर`;
+  return d < 1 ? `${Math.max(100, Math.round(d * 10) * 100)} metres` : `${Math.round(d)} kilometre${Math.round(d) === 1 ? '' : 's'}`;
+}
+
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+// Spoken lines. Each takes one params object.
+const LINES = {
+  en: {
+    fogZone: ({ label, here, place, vis, speed }) => `${cap(label)} ${here ? 'here' : 'ahead'} near ${place}, visibility about ${vis} metres. Slow to ${speed}.`,
+    hazardShort: ({ name, d, speed }) => `${name} in ${d}. Keep to ${speed}.`,
+    hazardLong: ({ name, d, vis, speed }) => `${name} in ${d}, visibility ${vis} metres. Keep to ${speed}.`,
+    toll_plaza: 'Toll plaza', interchange: 'Interchange', bridge: 'Flyover',
+    arrived: 'You have reached Agra. Drive safe.',
+    ready: 'Replaying the night of 16 December: Delhi to Agra in winter fog. Press Start drive, then tap Ask Dhund or press Space to talk.',
+    checkLead: ({ min }) => `You've been in dense fog for ${min} minutes.`,
+    checkQ: 'Are you okay? Say yes if you are fine.',
+    checkOk: 'Good. Stay slow and keep your fog lights on.',
+    alerted: "I've emailed your family your location. Pull over safely if you can.",
+    alertFailed: "I couldn't reach your family. If you need help, call 112.",
+    alertDemo: '(Demo, no API) Your family would get an email with your location now.',
+    sorry: ({ msg }) => `Sorry, I could not answer: ${msg}`,
+  },
+  hi: {
+    fogZone: ({ label, here, place, vis, speed }) => `${here ? 'यहाँ' : 'आगे'} ${place} के पास ${label} है, विज़िबिलिटी करीब ${vis} मीटर। स्पीड ${speed} कर लीजिए।`,
+    hazardShort: ({ name, d, speed }) => `${d} में ${name}। ${speed} पर रहिए।`,
+    hazardLong: ({ name, d, vis, speed }) => `${d} में ${name}, विज़िबिलिटी ${vis} मीटर। ${speed} पर रहिए।`,
+    toll_plaza: 'टोल प्लाज़ा', interchange: 'इंटरचेंज', bridge: 'फ़्लाईओवर',
+    arrived: 'आप आगरा पहुँच गए। ध्यान से चलाइए।',
+    ready: '16 दिसंबर की रात का रीप्ले: कोहरे में दिल्ली से आगरा। “ड्राइव शुरू” दबाइए, फिर “Dhund से पूछें” या Space दबाकर बोलिए।',
+    checkLead: ({ min }) => `आप ${min} मिनट से घने कोहरे में हैं।`,
+    checkQ: 'क्या आप ठीक हैं? ठीक हैं तो हाँ बोलिए।',
+    checkOk: 'बढ़िया। धीरे चलिए और फ़ॉग लाइट जलाए रखिए।',
+    alerted: 'मैंने आपके परिवार को आपकी लोकेशन ईमेल कर दी है। हो सके तो गाड़ी सुरक्षित जगह रोक लीजिए।',
+    alertFailed: 'आपके परिवार तक संदेश नहीं पहुँचा। मदद चाहिए तो 112 पर कॉल कीजिए।',
+    alertDemo: '(डेमो, API नहीं) अभी आपके परिवार को आपकी लोकेशन का ईमेल जाता।',
+    sorry: ({ msg }) => `माफ़ कीजिए, जवाब नहीं दे पाई: ${msg}`,
+  },
+};
+
+export function line(key, params = {}, l = lang) {
+  const v = LINES[l][key] ?? LINES.en[key];
+  return typeof v === 'function' ? v(params) : v;
+}
+
+// Screen labels: elements with data-i18n="key" get their text swapped.
+const UI = {
+  en: {
+    advised: 'km/h advised', vis: 'Visibility', from: 'From Delhi', to: 'To Agra', time: 'Time',
+    start: '▶ Start drive', pause: '❚❚ Pause', resume: '▶ Resume drive', speed: 'Speed', jump: 'Jump to km',
+    ask: '🎙 Ask Dhund', listening: '● Listening…', thinking: '… thinking', askBtn: 'Ask',
+    placeholder: 'or type: How bad is it near Agra?', sos: 'SOS', checkNow: 'Check in now',
+    okQ: 'Are you okay?', okHint: 'Say “yes”, or tap the button. Otherwise your family gets an email in', okBtn: "I'm OK",
+  },
+  hi: {
+    advised: 'km/h सलाह', vis: 'विज़िबिलिटी', from: 'दिल्ली से', to: 'आगरा तक', time: 'समय',
+    start: '▶ ड्राइव शुरू', pause: '❚❚ रोकें', resume: '▶ फिर चलें', speed: 'स्पीड', jump: 'km पर जाएँ',
+    ask: '🎙 Dhund से पूछें', listening: '● सुन रही हूँ…', thinking: '… सोच रही हूँ', askBtn: 'पूछें',
+    placeholder: 'या लिखें: आगरा के पास कोहरा कैसा है?', sos: 'SOS', checkNow: 'अभी पूछें',
+    okQ: 'क्या आप ठीक हैं?', okHint: '“हाँ” बोलिए या बटन दबाइए। नहीं तो आपके परिवार को ईमेल जाएगा,', okBtn: 'मैं ठीक हूँ',
+  },
+};
+export const ui = (key) => UI[lang][key] ?? UI.en[key];
+
+export function applyUI(doc = document) {
+  doc.documentElement.lang = lang;
+  for (const el of doc.querySelectorAll('[data-i18n]')) el.textContent = ui(el.dataset.i18n);
+  for (const el of doc.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = ui(el.dataset.i18nPlaceholder);
+}

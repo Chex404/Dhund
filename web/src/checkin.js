@@ -1,10 +1,14 @@
 // "Are you okay?" check-in. If the driver doesn't answer in time, alert the
 // family through the /alert Lambda (Amazon SNS email).
 import { speak, listen } from './voice.js';
+import { line } from './i18n.js';
 
 const API = () => (window.DHUND_CONFIG?.API_URL || '').replace(/\/$/, '');
-const YES = /\b(yes|yeah|yep|ok|okay|fine|good|i'?m (ok|okay|fine|good)|haan|ha|theek|thik|all good)\b/i;
-const NEED_HELP = /\b(help|no|not ok|not okay|emergency|sos|bachao)\b/i;
+const YES = /\b(yes|yeah|yep|ok|okay|fine|good|i'?m (ok|okay|fine|good)|haan|ha|han|theek|thik|all good)\b|हाँ|हां|ठीक|बढ़िया|सब ठीक/i;
+const NEED_HELP = /\b(help|no|not ok|not okay|emergency|sos|bachao|madad|nahi|nahin)\b|मदद|बचाओ|नहीं|नही|ठीक नहीं|इमरजेंसी/i;
+
+// "Not okay" contains "okay": check it first.
+const NOT_OK = /\bnot (ok|okay|fine)\b|\b(theek|thik) nahi|ठीक नहीं|ठीक नही/i;
 
 let active = null;
 
@@ -33,7 +37,7 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
     onDone?.(kind);
   };
 
-  okBtn.onclick = () => finish('Good. Stay slow and keep your fog lights on.', 'ok');
+  okBtn.onclick = () => finish(line('checkOk'), 'ok');
   const timer = setInterval(async () => {
     left -= 1;
     count.textContent = left;
@@ -47,7 +51,7 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
     }
   }, 1000);
 
-  const q = `${lead ? `${lead} ` : ''}Are you okay? Say yes if you are fine.`;
+  const q = `${lead ? `${lead} ` : ''}${line('checkQ')}`;
   log('warn', q);
   speak(q, { urgent: true });
   // Keep listening until answered or the countdown ends. Wait for the question to be spoken first.
@@ -56,14 +60,14 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
     let said = '';
     try { said = await listen(); } catch { break; }      // no mic or no permission: the button still works
     if (resolved) break;
-    if (said && NEED_HELP.test(said) && !YES.test(said)) {
+    if (said && (NOT_OK.test(said) || (NEED_HELP.test(said) && !YES.test(said)))) {
       resolved = true; clearInterval(timer); card.hidden = true; active = null;
       log('you', said);
       await alertFamily('sos', ctx(), log);
       onDone?.('alerted');
       break;
     }
-    if (said && YES.test(said)) { log('you', said); finish('Good. Stay slow and keep your fog lights on.', 'ok'); }
+    if (said && YES.test(said)) { log('you', said); finish(line('checkOk'), 'ok'); }
   }
 }
 
@@ -79,10 +83,7 @@ export async function alertFamily(reason, where, log) {
       if (!ok) console.warn('alert failed', r.status, await r.text());
     } catch (e) { console.warn('alert failed', e); }
   }
-  const text = ok
-    ? "I've emailed your family your location. Pull over safely if you can."
-    : API() ? "I couldn't reach your family. If you need help, call 112."
-      : '(Demo, no API) Your family would get an email with your location now.';
+  const text = line(ok ? 'alerted' : API() ? 'alertFailed' : 'alertDemo');
   log('warn', text);
   speak(text, { urgent: true });
   return ok;

@@ -3,6 +3,7 @@ import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.j
 import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
 import { startCheckIn, alertFamily } from './checkin.js';
+import { getLang, setLang, applyUI, ui, line, levelLabel } from './i18n.js';
 
 // Data sits in ../data when served from the repo root, ./data once deployed.
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
@@ -87,7 +88,7 @@ function render() {
   $('km').textContent = `${state.km.toFixed(1)} km`;
   $('clock').textContent = clock();
   $('left').textContent = `${(route.totalKm - state.km).toFixed(0)} km`;
-  $('level').textContent = row.label;
+  $('level').textContent = levelLabel(row.label);
   $('level').dataset.level = row.level;
   $('seek').value = state.km;
   const p = ll(positionAt(route, state.km));
@@ -118,7 +119,7 @@ function maybeCheckIn(simSeconds) {
   if (checkedZones.has(i) || fogSeconds < CHECKIN_AFTER_MIN * 60) return;
   if (isSpeaking() || Date.now() - lastSpokeAt < QUIET_MS) return;
   checkedZones.add(i);
-  runCheckIn(`You've been in dense fog for ${Math.round(fogSeconds / 60)} minutes.`);
+  runCheckIn(line('checkLead', { min: Math.round(fogSeconds / 60) }));
 }
 function runCheckIn(lead = '') {
   startCheckIn({ seconds: window.DHUND_CONFIG?.CHECKIN_SECONDS ?? 30, ctx: whereNow, log, lead });
@@ -140,20 +141,20 @@ function step() {
   render();
   if (state.km >= route.totalKm) {
     stop();
-    log('dhund', 'You have reached Agra. Drive safe.');
-    speak('You have reached Agra. Drive safe.');
+    log('dhund', line('arrived'));
+    speak(line('arrived'));
   }
 }
 
 function play() {
   if (state.km >= route.totalKm) { state.km = 0; state.simSec = 0; engine.reset(); checkedZones.clear(); fogSeconds = 0; }
   state.playing = true;
-  $('play').textContent = '❚❚ Pause';
+  $('play').textContent = ui('pause');
   state.timer = setInterval(step, TICK_MS);
 }
 function stop() {
   state.playing = false;
-  $('play').textContent = '▶ Resume drive';
+  $('play').textContent = ui('resume');
   clearInterval(state.timer);
 }
 
@@ -175,7 +176,7 @@ async function handleQuestion(q) {
   if (!q) return;
   log('you', q);
   $('talk').classList.add('thinking');
-  $('talk').textContent = '… thinking';
+  $('talk').textContent = ui('thinking');
   try {
     const { answer, pins = [] } = await ask(q, state.km, localAnswer);
     log('dhund', answer);
@@ -187,10 +188,10 @@ async function handleQuestion(q) {
         .bindTooltip(`${p.name} · ${p.in_km} km ahead`, { permanent: true }).addTo(map);
     }
   } catch (e) {
-    log('dhund', `Sorry, I could not answer: ${e.message}`);
+    log('dhund', line('sorry', { msg: e.message }));
   } finally {
     $('talk').classList.remove('thinking');
-    $('talk').textContent = '🎙 Ask Dhund';
+    $('talk').textContent = ui('ask');
   }
 }
 
@@ -198,15 +199,15 @@ async function talk() {
   const btn = $('talk');
   if (btn.classList.contains('listening')) return;
   btn.classList.add('listening');
-  btn.textContent = '● Listening…';
+  btn.textContent = ui('listening');
   try {
     const said = await listen();
     btn.classList.remove('listening');
-    btn.textContent = '🎙 Ask Dhund';
+    btn.textContent = ui('ask');
     if (said) await handleQuestion(said);
   } catch (e) {
     btn.classList.remove('listening');
-    btn.textContent = '🎙 Ask Dhund';
+    btn.textContent = ui('ask');
     log('dhund', e.message);
   }
 }
@@ -225,4 +226,13 @@ $('typed').onsubmit = (e) => {
 };
 
 render();
-log('dhund', 'Replaying the night of 16 December: Delhi to Agra in winter fog. Press Start drive, then tap Ask Dhund or press Space to talk.');
+// ---- Language ----------------------------------------------------------------
+function showLang() {
+  applyUI();
+  $('lang').textContent = getLang() === 'hi' ? 'EN' : 'हिंदी';
+  $('lang').title = getLang() === 'hi' ? 'Switch to English' : 'हिंदी में बदलें';
+  $('play').textContent = ui(state.playing ? 'pause' : state.km > 0 ? 'resume' : 'start');
+}
+$('lang').onclick = () => { setLang(getLang() === 'hi' ? 'en' : 'hi'); showLang(); render(); log('dhund', line('ready')); };
+showLang();
+log('dhund', line('ready'));
