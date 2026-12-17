@@ -52,6 +52,16 @@ driver can also ask questions by voice, such as "How bad is it near Agra?" or
 
    The second number is where the car is, in km from Delhi.
 
+4. Open the web app locally. From the repo root:
+
+   ```
+   python -m http.server 8000
+   ```
+
+   then open http://localhost:8000/web/ in Chrome. Press **Start drive**; tap
+   **Ask Dhund** (or press Space) to talk. Without `API_URL` in `web/config.js`,
+   warnings use the browser's voice and questions are not answered.
+
 ## Model switch
 
 `MODEL_PROVIDER=anthropic` (default) runs the agent on the Anthropic API with
@@ -64,6 +74,9 @@ agent on Amazon Bedrock. Bedrock is the target host; nothing else changes.
 python scripts/prepare_build.py
 cd infra && sam build && sam deploy --guided --region ap-southeast-2
 ```
+
+Put the `ApiUrl` output into `web/config.js`. The frontend deploys on AWS Amplify
+Hosting from this repo using `amplify.yml`.
 
 API keys live only in environment variables and Lambda configuration, never in this repo.
 
