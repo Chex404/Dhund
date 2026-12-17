@@ -42,8 +42,19 @@
       <form id="typed"><input id="q" placeholder="or type: How bad is it near Agra?" autocomplete="off"><button class="btn">Ask</button></form>
     </div>
 
+    <div class="row">
+      <button id="sos" class="btn sos" title="Email your family your location now">SOS</button>
+      <button id="test-checkin" class="btn" title="Ask the driver &quot;Are you okay?&quot; now">Check in now</button>
+    </div>
+
     <ol id="log" class="log"></ol>
   </section>
+
+  <div id="checkin" class="checkin" hidden role="alertdialog" aria-labelledby="checkin-q">
+    <div class="q" id="checkin-q">Are you okay?</div>
+    <div class="hint">Say “yes”, or tap the button. Otherwise your family gets an email in <b id="checkin-count">30</b> s.</div>
+    <button id="checkin-ok" class="talk">I'm OK</button>
+  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="./config.js"></script>

@@ -3,4 +3,6 @@
 // questions show a "not connected" note.
 window.DHUND_CONFIG = {
   API_URL: '',
+  // Seconds the driver has to answer "Are you okay?" before the family is emailed.
+  CHECKIN_SECONDS: 30,
 };

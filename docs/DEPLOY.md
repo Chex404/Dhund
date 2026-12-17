@@ -27,6 +27,7 @@ already has the AWS and SAM command-line tools and your login.
    | Parameter ModelProvider | `rules` (press Enter) |
    | Parameter AnthropicApiKey | press Enter (empty) |
    | Parameter BedrockModelId | press Enter (empty) |
+   | Parameter FamilyEmail | press Enter (empty) for now, see step 4 |
    | Parameter AllowedOrigin | `*` (press Enter) |
    | Confirm changes before deploy | `y` |
    | Allow SAM CLI IAM role creation | `y` |
@@ -75,7 +76,34 @@ Every push to `main` redeploys the site automatically.
 Optional: lock the API to the site. Run `sam deploy` again in CloudShell (from `dhund/infra`)
 with `--parameter-overrides AllowedOrigin=https://main.d1abc.amplifyapp.com`.
 
-## 4. Later: switch to Bedrock
+## 4. Family check-in alerts (Amazon SNS)
+
+In very thick fog Dhund asks "Are you okay?". If nobody answers in 30 seconds
+(or the driver says "help", or taps SOS), it emails a family contact the
+location through Amazon SNS.
+
+1. In CloudShell, from `dhund`:
+
+   ```
+   git pull
+   cd infra
+   sam deploy --parameter-overrides FamilyEmail=PERSON@EXAMPLE.COM
+   ```
+
+   Use an email you can open for the demo (your own is fine). Type `y` to deploy.
+2. AWS emails that address a message titled **AWS Notification - Subscription Confirmation**.
+   Click **Confirm subscription**. Until you do, alerts are not delivered.
+3. Test from CloudShell:
+
+   ```
+   curl -s -X POST $API/alert -H 'content-type: application/json' -d '{"reason":"test","car_km":140,"lat":27.66,"lon":77.733,"visibility_m":50,"place":"Mathura"}'
+   ```
+
+   You should get `{"sent": true}` and an email within a minute.
+
+For the demo video, set `CHECKIN_SECONDS` in `web/config.js` to 10 so the wait is short.
+
+## 5. Later: switch to Bedrock
 
 When Bedrock stops saying "Operation not allowed":
 
@@ -87,7 +115,7 @@ When Bedrock stops saying "Operation not allowed":
    pip install -r agent/requirements.txt -t agent/ --platform manylinux2014_aarch64 --only-binary=:all: --python-version 3.13
    python3 scripts/prepare_build.py
    cd infra
-   sam deploy --parameter-overrides ModelProvider=bedrock BedrockModelId=PASTE-PROFILE-ID
+   sam deploy --parameter-overrides ModelProvider=bedrock BedrockModelId=PASTE-PROFILE-ID FamilyEmail=SAME-EMAIL-AS-BEFORE
    ```
 
 3. Ask a question in the app. If the model fails for any reason, Dhund still answers from the rules.

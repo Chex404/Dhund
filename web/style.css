@@ -42,3 +42,11 @@ select { background: #2b3a4a; color: var(--ink); border: 0; border-radius: 6px; 
 .car { font-size: 26px; filter: drop-shadow(0 0 4px #000); }
 .pin { font-size: 20px; }
 @media (max-width: 700px) { .tag { display: none; } .hud { min-width: 0; } }
+.row { display: flex; gap: 8px; } .row .btn { flex: 1; }
+.sos { background: var(--severe); color: #fff; }
+.checkin { position: fixed; inset: 0; margin: auto; width: min(420px, 90vw); height: fit-content; z-index: 2000;
+           background: #111827; border: 3px solid var(--severe); border-radius: 16px; padding: 20px; text-align: center;
+           box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); display: flex; flex-direction: column; gap: 12px; }
+.checkin[hidden] { display: none; }
+.checkin .q { font-size: 30px; font-weight: 800; }
+.checkin .hint { color: var(--mute); } .checkin b { color: var(--ink); font-size: 20px; }

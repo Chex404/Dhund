@@ -15,6 +15,8 @@ driver can also ask questions by voice, such as "How bad is it near Agra?" or
 - **agent/**: AWS Lambda running a Strands agent with route, visibility, hazard and
   nearby-place tools. The model host is set by `MODEL_PROVIDER` (`bedrock` or `anthropic`).
 - **speak/**: AWS Lambda that turns text into speech with Amazon Polly (Kajal, en-IN).
+- **alert/**: AWS Lambda that emails a family contact through Amazon SNS when the
+  driver doesn't answer the "Are you okay?" check-in in thick fog, or taps SOS.
 - **infra/**: AWS SAM template (HTTP API, both Lambdas). Region: ap-southeast-2.
 - **data/scenario/**: saved route, visibility and points of interest for the
   Delhi to Agra demo on the Yamuna Expressway.
