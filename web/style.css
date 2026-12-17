@@ -43,7 +43,7 @@ select { background: #2b3a4a; color: var(--ink); border: 0; border-radius: 6px; 
 .log li.dhund { border-left: 4px solid var(--clear); }
 .car { font-size: 26px; filter: drop-shadow(0 0 4px #000); }
 .pin { font-size: 20px; }
-@media (max-width: 700px) { .tag { display: none; } .hud { min-width: 0; } }
+@media (max-width: 700px) { .tag { display: none; } .hud { min-width: 0; top: 70px; } }
 .row { display: flex; gap: 8px; } .row .btn { flex: 1; }
 .sos { background: var(--severe); color: #fff; }
 .checkin { position: fixed; inset: 0; margin: auto; width: min(420px, 90vw); height: fit-content; z-index: 2000;
@@ -52,3 +52,32 @@ select { background: #2b3a4a; color: var(--ink); border: 0; border-radius: 6px; 
 .checkin[hidden] { display: none; }
 .checkin .q { font-size: 30px; font-weight: 800; }
 .checkin .hint { color: var(--mute); } .checkin b { color: var(--ink); font-size: 20px; }
+
+/* ---- Driver's screen (Drive view) ------------------------------------------ */
+.driver { display: none; }
+body.drive .hud, body.drive .log, body.drive #typed, body.drive .controls .grow, body.drive #test-checkin, body.drive .tag { display: none; }
+body.drive .driver { position: fixed; inset: 0; z-index: 900; background: #05080c; display: flex; flex-direction: column;
+                    align-items: center; justify-content: flex-start; gap: 1.8vh; padding: 76px 16px 0; text-align: center; }
+body.drive #map { inset: auto 12px 12px auto; width: min(30vw, 340px); height: min(30vh, 260px); z-index: 950;
+                  border-radius: 14px; border: 2px solid #1f2b38; filter: invert(.92) hue-rotate(180deg) brightness(.9) contrast(.9); }
+body.drive .panel { width: min(420px, calc(100% - 24px)); }
+.d-sign { width: min(36vh, 62vw); aspect-ratio: 1; border-radius: 50%; background: #fff; color: #0b0b0b;
+          border: min(3.2vh, 5vw) solid var(--severe); display: flex; flex-direction: column; align-items: center; justify-content: center;
+          transition: border-color .4s; }
+.d-sign span { font-size: min(17vh, 30vw); font-weight: 900; line-height: .9; font-variant-numeric: tabular-nums; }
+.d-sign small { font-size: min(2.4vh, 4vw); color: #444; font-weight: 600; }
+.d-level { font-size: min(3.6vh, 6vw); font-weight: 900; letter-spacing: 2px; text-transform: uppercase; padding: .2em .8em;
+           border-radius: 10px; background: var(--clear); color: #08110c; }
+.d-level[data-level=low] { background: var(--low); } .d-level[data-level=moderate] { background: var(--moderate); }
+.d-level[data-level=high] { background: var(--high); } .d-level[data-level=severe] { background: var(--severe); color: #fff; }
+.d-vis { width: min(60vh, 86vw); }
+.d-bar { height: 14px; border-radius: 7px; background: #1b2633; overflow: hidden; }
+#d-fill { height: 100%; width: 100%; background: var(--clear); transition: width .4s, background .4s; }
+.d-vis-row { display: flex; justify-content: space-between; color: var(--mute); font-size: min(2.4vh, 4vw); margin-top: 4px; }
+.d-vis-row b { color: var(--ink); font-size: min(3.2vh, 5.4vw); }
+.d-say { font-size: min(2.8vh, 4.6vw); font-weight: 700; max-width: min(560px, 92vw); min-height: 4.2em; color: #ffd9d9;
+         display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.d-say:empty { visibility: hidden; }
+.d-next { color: var(--mute); font-size: min(2.6vh, 4.4vw); }
+.d-foot { display: flex; gap: 24px; color: var(--mute); font-size: min(2.4vh, 4vw); }
+@media (max-width: 700px) { body.drive #map { display: none; } body.drive .brand { top: 8px; } body.drive .driver { padding-top: 66px; } }

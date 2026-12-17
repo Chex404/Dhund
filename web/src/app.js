@@ -87,14 +87,50 @@ function render() {
   $('vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
   $('km').textContent = `${state.km.toFixed(1)} km`;
   $('clock').textContent = clock();
+  renderDrive(vis, row);
   $('left').textContent = `${(route.totalKm - state.km).toFixed(0)} km`;
   $('level').textContent = levelLabel(row.label);
   $('level').dataset.level = row.level;
   $('seek').value = state.km;
   const p = ll(positionAt(route, state.km));
   car.setLatLng(p);
-  if (state.playing && !map.getBounds().pad(-0.2).contains(p)) map.panTo(p);
+  if (driveView()) map.setView(p, Math.max(map.getZoom(), 12), { animate: false });
+  else if (state.playing && !map.getBounds().pad(-0.2).contains(p)) map.panTo(p);
 }
+
+// ---- Driver's screen --------------------------------------------------------
+const driveView = () => document.body.classList.contains('drive');
+const SPOKEN = new Set(['toll_plaza', 'interchange']);
+let sayTimer = null;
+function showSay(text) {
+  $('d-say').textContent = text;
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => { $('d-say').textContent = ''; }, 20000);
+}
+function renderDrive(vis, row) {
+  $('d-speed').textContent = row.speed_kmh;
+  $('d-level').textContent = levelLabel(row.label);
+  $('d-level').dataset.level = row.level;
+  $('d-vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
+  // Log scale: 20 m is an empty bar, 2 km a full one.
+  const frac = Math.min(1, Math.max(0.03, (Math.log10(vis) - Math.log10(20)) / 2));
+  $('d-fill').style.width = `${(frac * 100).toFixed(1)}%`;
+  $('d-fill').style.background = `var(--${row.level === 'clear' ? 'clear' : row.level})`;
+  document.querySelector('.d-sign').style.borderColor = row.level === 'clear' ? '#c9d2db' : `var(--${row.level})`;
+  const h = hazards.find((h) => SPOKEN.has(h.type) && h.km > state.km);
+  $('d-next').textContent = h ? `${ui('next')}: ${h.name || line(h.type)} · ${(h.km - state.km).toFixed(h.km - state.km < 10 ? 1 : 0)} km` : '';
+  $('d-clock').textContent = clock();
+  $('d-left').textContent = `${(route.totalKm - state.km).toFixed(0)} km ${ui('toAgra')}`;
+}
+function setView(drive) {
+  document.body.classList.toggle('drive', drive);
+  localStorage.setItem('dhund-view', drive ? 'drive' : 'map');
+  $('view').textContent = ui(drive ? 'mapView' : 'driveView');
+  map.invalidateSize();
+  if (!drive) map.fitBounds(route.coords.map(ll), { padding: [40, 40] });
+  render();
+}
+$('view').onclick = () => setView(!driveView());
 
 // Where the car is, for a family alert.
 function whereNow() {
@@ -134,7 +170,7 @@ function step() {
     // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
     if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
     recent.set(w.text, Date.now());
-    log('warn', w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now();
+    log('warn', w.text); showSay(w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now();
   }
   if (isSpeaking()) lastSpokeAt = Date.now();
   maybeCheckIn(state.rate * (TICK_MS / 1000));
@@ -179,7 +215,7 @@ async function handleQuestion(q) {
   $('talk').textContent = ui('thinking');
   try {
     const { answer, pins = [] } = await ask(q, state.km, localAnswer);
-    log('dhund', answer);
+    log('dhund', answer); showSay(answer);
     speak(answer);
     if (answerPin) answerPin.remove();
     if (pins[0]) {
@@ -232,7 +268,9 @@ function showLang() {
   $('lang').textContent = getLang() === 'hi' ? 'EN' : 'हिंदी';
   $('lang').title = getLang() === 'hi' ? 'Switch to English' : 'हिंदी में बदलें';
   $('play').textContent = ui(state.playing ? 'pause' : state.km > 0 ? 'resume' : 'start');
+  $('view').textContent = ui(driveView() ? 'mapView' : 'driveView');
 }
 $('lang').onclick = () => { setLang(getLang() === 'hi' ? 'en' : 'hi'); showLang(); render(); log('dhund', line('ready')); };
 showLang();
+{ const v = localStorage.getItem('dhund-view'); if (v === 'drive' || (!v && innerWidth < 700)) setView(true); }   // phones start in Drive view
 log('dhund', line('ready'));

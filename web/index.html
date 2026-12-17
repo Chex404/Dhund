@@ -14,6 +14,7 @@
   <header class="brand">
     <span class="logo">Dhund</span>
     <button id="lang" class="btn lang" title="हिंदी में बदलें">हिंदी</button>
+    <button id="view" class="btn lang" title="Switch between the map and the driver's screen">Drive view</button>
     <span class="tag">hands-free fog co-pilot · Delhi → Agra, Yamuna Expressway · replay of the 16 Dec fog night</span>
   </header>
 
@@ -24,6 +25,19 @@
     <div class="stat"><small data-i18n="to">To Agra</small><span id="left">--</span></div>
     <div class="stat"><small data-i18n="time">Time</small><span id="clock">--</span></div>
     <div class="level" id="level">clear</div>
+  </section>
+
+  <!-- Driver's screen: readable at a glance from a phone on the dashboard. -->
+  <section id="drive" class="driver" aria-live="polite">
+    <div class="d-sign"><span id="d-speed">--</span><small data-i18n="advised">km/h advised</small></div>
+    <div class="d-level" id="d-level">clear</div>
+    <div class="d-vis">
+      <div class="d-bar"><div id="d-fill"></div></div>
+      <div class="d-vis-row"><span data-i18n="vis">Visibility</span><b id="d-vis">--</b></div>
+    </div>
+    <div class="d-say" id="d-say"></div>
+    <div class="d-next" id="d-next"></div>
+    <div class="d-foot"><span id="d-clock">--</span><span id="d-left">--</span></div>
   </section>
 
   <section class="panel">

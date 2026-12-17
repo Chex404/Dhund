@@ -67,6 +67,7 @@ const UI = {
     start: '▶ Start drive', pause: '❚❚ Pause', resume: '▶ Resume drive', speed: 'Speed', jump: 'Jump to km',
     ask: '🎙 Ask Dhund', listening: '● Listening…', thinking: '… thinking', askBtn: 'Ask',
     placeholder: 'or type: How bad is it near Agra?', sos: 'SOS', checkNow: 'Check in now',
+    driveView: 'Drive view', mapView: 'Map view', next: 'Next', toAgra: 'to Agra',
     okQ: 'Are you okay?', okHint: 'Say “yes”, or tap the button. Otherwise your family gets an email in', okBtn: "I'm OK",
   },
   hi: {
@@ -74,6 +75,7 @@ const UI = {
     start: '▶ ड्राइव शुरू', pause: '❚❚ रोकें', resume: '▶ फिर चलें', speed: 'स्पीड', jump: 'km पर जाएँ',
     ask: '🎙 Dhund से पूछें', listening: '● सुन रही हूँ…', thinking: '… सोच रही हूँ', askBtn: 'पूछें',
     placeholder: 'या लिखें: आगरा के पास कोहरा कैसा है?', sos: 'SOS', checkNow: 'अभी पूछें',
+    driveView: 'ड्राइव व्यू', mapView: 'मैप व्यू', next: 'आगे', toAgra: 'आगरा तक',
     okQ: 'क्या आप ठीक हैं?', okHint: '“हाँ” बोलिए या बटन दबाइए। नहीं तो आपके परिवार को ईमेल जाएगा,', okBtn: 'मैं ठीक हूँ',
   },
 };
