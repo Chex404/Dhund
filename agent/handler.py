@@ -1,7 +1,8 @@
 """Lambda entry point for the Dhund agent.
 
-POST body: {"question": "How bad is it near Agra?", "car_km": 140}
-Response:  {"answer": "...", "pins": [...]}  (pins: places the answer mentions, for the map)
+POST body: {"question": "How bad is it near Agra?", "car_km": 140, "lang": "en" | "hi"}
+Response:  {"answer": "...", "pins": [...], "source": "bedrock" | "rules", "lang": "en" | "hi"}
+           (pins: places the answer mentions, for the map; lang: the language of the answer)
 """
 import json
 import os
@@ -22,27 +23,40 @@ Your words are spoken aloud while the driver is driving.
 - If asked something unrelated to the drive, say briefly you can only help with the road.
 Place names the driver may say: Delhi, Noida, Greater Noida, Jewar, Tappal, Mathura, Vrindavan, Agra."""
 
+HINDI = """
+Answer in simple spoken Hindi, written in Devanagari. Keep place names, toll names and numbers as they are,
+e.g. "Agra में मौसम साफ़ है। स्पीड 60 कर लीजिए।" """
+
 _model = None
 
 
-def answer(question: str, car_km: float = 0.0) -> dict:
+def answer(question: str, car_km: float = 0.0, lang: str = "en") -> dict:
     """Answer with the model when one is configured; otherwise, or if the model
     call fails, answer from the rule-based router so the driver always hears something."""
     global _model
     tools.CAR["km"] = float(car_km)
     tools.PINS.clear()
+    system = SYSTEM + (HINDI if lang == "hi" else "")
     if PROVIDER != "rules":
         try:
-            from strands import Agent
-
-            _model = _model or make_model()
-            agent = Agent(model=_model, tools=tools.ALL_TOOLS, system_prompt=SYSTEM, callback_handler=None)
-            result = agent(question)
-            return {"answer": str(result).strip(), "pins": list(tools.PINS), "source": PROVIDER}
+            try:
+                from strands import Agent
+            except ImportError:
+                Agent = None
+            if Agent is None and PROVIDER == "bedrock":
+                # Lambda without a build step: the boto3 Converse loop, same model and tools.
+                import converse
+                text = converse.run(question, system, tools.ALL_TOOLS)
+            else:
+                _model = _model or make_model()
+                agent = Agent(model=_model, tools=tools.ALL_TOOLS, system_prompt=system, callback_handler=None)
+                text = str(agent(question)).strip()
+            return {"answer": text, "pins": list(tools.PINS), "source": PROVIDER, "lang": lang}
         except Exception as e:
             print("model failed, using rules:", repr(e))
             tools.PINS.clear()
-    return {"answer": router.answer(question), "pins": list(tools.PINS), "source": "rules"}
+    # The rules speak English; the browser answers Hindi itself when it sees lang "en".
+    return {"answer": router.answer(question), "pins": list(tools.PINS), "source": "rules", "lang": "en"}
 
 
 def lambda_handler(event, context):
@@ -51,7 +65,8 @@ def lambda_handler(event, context):
         q = (body.get("question") or "").strip()
         if not q:
             return _resp(400, {"error": "question is required"})
-        return _resp(200, answer(q[:500], float(body.get("car_km", 0))))
+        lang = "hi" if body.get("lang") == "hi" else "en"
+        return _resp(200, answer(q[:500], float(body.get("car_km", 0)), lang))
     except Exception as e:  # keep the demo talking even on errors
         print("agent error:", repr(e))
         return _resp(500, {"answer": "Sorry, I couldn't check that right now. Drive slowly and keep your fog lights on.",
@@ -66,4 +81,5 @@ if __name__ == "__main__":
     # Local test:  python agent/handler.py "How bad is it near Agra?" 140
     q = sys.argv[1] if len(sys.argv) > 1 else "How bad is it near Agra?"
     km = float(sys.argv[2]) if len(sys.argv) > 2 else 140
-    print(json.dumps(answer(q, km), indent=1))
+    lang = sys.argv[3] if len(sys.argv) > 3 else "en"
+    print(json.dumps(answer(q, km, lang), indent=1, ensure_ascii=False))

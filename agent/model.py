@@ -2,8 +2,10 @@
 
 rules answers the common questions from route data with no model at all.
 
-Bedrock is the target host. Until the account's Bedrock access clears, the
-same agent runs on the Anthropic API. Nothing else in the code changes.
+bedrock runs Amazon Nova Micro (amazon.nova-micro-v1:0) by default, which Sydney
+serves in-region with no cross-region inference profile. Set BEDROCK_MODEL_ID to
+use another Bedrock model. In Lambda, without the Strands package, handler.py
+uses converse.py (boto3 only) for the same thing.
 """
 import os
 
@@ -15,10 +17,8 @@ def make_model():
     if PROVIDER == "bedrock":
         from strands.models.bedrock import BedrockModel
 
-        # Use the inference profile ID shown in the Bedrock console for
-        # Claude Haiku 5.5 in ap-southeast-2 (Model catalog > the model > "Inference profile ID").
         return BedrockModel(
-            model_id=os.environ["BEDROCK_MODEL_ID"],
+            model_id=os.environ.get("BEDROCK_MODEL_ID") or "amazon.nova-micro-v1:0",
             region_name=os.environ.get("AWS_REGION", "ap-southeast-2"),
             max_tokens=MAX_TOKENS,
         )

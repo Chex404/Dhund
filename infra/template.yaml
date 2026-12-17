@@ -7,7 +7,7 @@ Parameters:
     Type: String
     AllowedValues: [rules, anthropic, bedrock]
     Default: rules
-    Description: rules needs no model; switch to bedrock once Bedrock access is enabled.
+    Description: rules needs no model; bedrock runs Amazon Nova through the Converse API.
   AnthropicApiKey:
     Type: String
     NoEcho: true
@@ -15,8 +15,8 @@ Parameters:
     Description: Only used when ModelProvider is anthropic.
   BedrockModelId:
     Type: String
-    Default: ""
-    Description: Inference profile ID for Claude Haiku 5.5, from the Bedrock console. Only used when ModelProvider is bedrock.
+    Default: amazon.nova-micro-v1:0
+    Description: Bedrock model ID. Amazon Nova Micro is served in ap-southeast-2 in-region, with no inference profile. Only used when ModelProvider is bedrock.
   FamilyEmail:
     Type: String
     Default: ""

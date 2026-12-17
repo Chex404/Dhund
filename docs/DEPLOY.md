@@ -135,22 +135,35 @@ location through Amazon SNS.
 
 For the demo video, set `CHECKIN_SECONDS` in `web/config.js` to 10 so the wait is short.
 
-## 5. Later: switch to Bedrock
+## 5. Switch the agent to Amazon Nova on Bedrock
 
-When Bedrock stops saying "Operation not allowed":
+Amazon Nova Micro runs in Sydney by its plain model ID (`amazon.nova-micro-v1:0`), with
+no cross-region inference profile, and the Lambda calls it with boto3, so nothing has to
+be packaged.
 
-1. In the Bedrock console, open Claude Haiku 5.5 and copy its **inference profile ID**.
-2. In CloudShell, the agent's Strands library has to be packaged with it. From `dhund`:
+1. Check that the account can call it. From `dhund`:
 
    ```
    git pull
-   pip install -r agent/requirements.txt -t agent/ --platform manylinux2014_aarch64 --only-binary=:all: --python-version 3.13
-   python3 scripts/prepare_build.py
-   cd infra
-   sam deploy --parameter-overrides ModelProvider=bedrock BedrockModelId=PASTE-PROFILE-ID FamilyEmail=SAME-EMAIL-AS-BEFORE
+   aws bedrock-runtime converse --model-id amazon.nova-micro-v1:0 --messages file://scripts/bedrock_hello.json --region ap-southeast-2
    ```
 
-3. Ask a question in the app. If the model fails for any reason, Dhund still answers from the rules.
+   A reply with `"text": ...` in it means it works. An `AccessDeniedException` or
+   "Operation not allowed" means Bedrock is still blocked: stop here, Dhund keeps using the rules.
+   To try Nova Lite instead, use `amazon.nova-lite-v1:0`.
+
+2. Switch the agent over (add `FamilyEmail=...` too if you set one in step 4, or it is dropped):
+
+   ```
+   python scripts/prepare_build.py
+   cd infra
+   sam deploy --parameter-overrides ModelProvider=bedrock
+   ```
+
+3. Ask a question in the app. The answer's `source` is `bedrock` in the browser's network tab.
+   In Hindi mode Nova answers in Hindi. If the model fails for any reason, Dhund still answers from the rules.
+
+To go back: `sam deploy --parameter-overrides ModelProvider=rules`.
 
 ## Clean up after the hackathon
 

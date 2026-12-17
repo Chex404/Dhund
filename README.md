@@ -20,7 +20,7 @@ cars behind a car that has stopped on the road.
 - **web/**: browser app. Leaflet map, push-to-talk with Chrome speech recognition,
   scenario player, and a rule-based hazard engine that runs on every tick.
 - **agent/**: AWS Lambda running a Strands agent with route, visibility, hazard and
-  nearby-place tools. The model host is set by `MODEL_PROVIDER` (`bedrock` or `anthropic`).
+  nearby-place tools. The model host is set by `MODEL_PROVIDER` (`rules`, `bedrock` for Amazon Nova, or `anthropic`).
 - **speak/**: AWS Lambda that turns text into speech with Amazon Polly (Kajal, en-IN and hi-IN).
 - **alert/**: AWS Lambda that emails a family contact through Amazon SNS when the
   driver doesn't answer the "Are you okay?" check-in in thick fog, or taps SOS.
