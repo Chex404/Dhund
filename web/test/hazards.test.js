@@ -62,7 +62,7 @@ test('engine: fog zone warned once, toll in fog warned with speed', () => {
   for (let km = 0; km <= 240; km += 0.5) out.push(...eng.tick(km));
   const text = out.map((w) => w.text).join(' | ');
   assert.match(text, /near Mathura, visibility about 50 metres\. Slow to 20\./);
-  assert.match(text, /Toll plaza in \d kilometres?, visibility 50 metres\. Keep to 20\./);
+  assert.match(text, /Toll plaza in \d kilometres?\. Keep to 20\./);
   assert.equal((text.match(/Mathura/g) || []).length, 1);
   assert.match(text, /^Fog ahead near Greater Noida/);
   console.log(text);
@@ -79,5 +79,5 @@ test('rules answer common questions on the real route', async () => {
   assert.match(d.answer, /Magic Foodzone/);
   assert.equal(d.pins.length, 1);
   assert.match(answer('next toll?', 120).answer, /Mant toll plaza/);
-  assert.match(answer('How bad is it near Agra?', 120).answer, /Near Agra, 93 kilometres ahead, it is clear\. Expect fog of about 250/);
+  assert.equal(answer('How bad is it near Agra?', 120).answer, "Agra itself is clear, but there's fog of about 250 metres on the 15 kilometres before it, starting 65 kilometres ahead. Slow to 60 there.");
 });

@@ -5,6 +5,8 @@ const API = () => (window.DHUND_CONFIG?.API_URL || '').replace(/\/$/, '');
 const queue = [];
 let playing = false;
 
+export const isSpeaking = () => playing || queue.length > 0;
+
 export function speak(text, { urgent = false } = {}) {
   if (urgent) queue.unshift(text); else queue.push(text);
   if (!playing) next();

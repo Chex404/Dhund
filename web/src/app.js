@@ -1,6 +1,6 @@
 import { routeFromGeoJSON, positionAt } from './geo.js';
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
-import { speak, listen, ask } from './voice.js';
+import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
 import { startCheckIn, alertFamily } from './checkin.js';
 
@@ -90,25 +90,34 @@ function whereNow() {
   return { car_km: +state.km.toFixed(1), lat, lon, visibility_m: visibilityAt(state.km, profile), place: z?.place ?? '' };
 }
 
-// Check in once per zone of very thick fog (<= 100 m), a few km after entering it.
-const CHECKIN_AFTER_KM = 4;
+// Check in once per zone of very dense fog (<= 100 m), after the driver has been
+// in it for CHECKIN_AFTER_MIN minutes of drive time, and only when Dhund is quiet,
+// so it never lands on top of another warning.
+const CHECKIN_AFTER_MIN = 15;
+const QUIET_MS = 4000;
 const checkedZones = new Set();
-function maybeCheckIn() {
-  const i = profile.zones.findIndex((z) => z.visibility_m <= 100 && state.km >= z.from_km + CHECKIN_AFTER_KM && state.km < z.to_km);
-  if (i < 0 || checkedZones.has(i)) return;
+let fogSeconds = 0;
+let lastSpokeAt = 0;
+function maybeCheckIn(simSeconds) {
+  const i = profile.zones.findIndex((z) => z.visibility_m <= 100 && state.km >= z.from_km && state.km < z.to_km);
+  if (i < 0) { fogSeconds = 0; return; }
+  fogSeconds += simSeconds;
+  if (checkedZones.has(i) || fogSeconds < CHECKIN_AFTER_MIN * 60) return;
+  if (isSpeaking() || Date.now() - lastSpokeAt < QUIET_MS) return;
   checkedZones.add(i);
-  runCheckIn();
+  runCheckIn(`You've been in dense fog for ${Math.round(fogSeconds / 60)} minutes.`);
 }
-function runCheckIn() {
-  startCheckIn({ seconds: window.DHUND_CONFIG?.CHECKIN_SECONDS ?? 30, ctx: whereNow, log });
+function runCheckIn(lead = '') {
+  startCheckIn({ seconds: window.DHUND_CONFIG?.CHECKIN_SECONDS ?? 30, ctx: whereNow, log, lead });
 }
 
 function step() {
   const vis = visibilityAt(state.km, profile);
   const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh);   // the car obeys Dhund
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
-  for (const w of engine.tick(state.km)) { log('warn', w.text); speak(w.text, { urgent: true }); }
-  maybeCheckIn();
+  for (const w of engine.tick(state.km)) { log('warn', w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now(); }
+  if (isSpeaking()) lastSpokeAt = Date.now();
+  maybeCheckIn(state.rate * (TICK_MS / 1000));
   render();
   if (state.km >= route.totalKm) {
     stop();
@@ -118,7 +127,7 @@ function step() {
 }
 
 function play() {
-  if (state.km >= route.totalKm) { state.km = 0; engine.reset(); checkedZones.clear(); }
+  if (state.km >= route.totalKm) { state.km = 0; engine.reset(); checkedZones.clear(); fogSeconds = 0; }
   state.playing = true;
   $('play').textContent = '❚❚ Pause';
   state.timer = setInterval(step, TICK_MS);
@@ -135,6 +144,7 @@ $('seek').oninput = (e) => {
   state.km = +e.target.value;
   engine.reset();
   checkedZones.clear();
+  fogSeconds = 0;
   // Don't replay warnings for road already driven.
   for (let k = 0; k < state.km; k += 0.5) engine.tick(k);
   render();
@@ -183,7 +193,7 @@ async function talk() {
 
 $('talk').onclick = talk;
 $('sos').onclick = () => alertFamily('sos', whereNow(), log);
-$('test-checkin').onclick = runCheckIn;
+$('test-checkin').onclick = () => runCheckIn();
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); talk(); }
 });

@@ -11,7 +11,7 @@ let active = null;
 export function checkInActive() { return !!active; }
 
 // ctx(): returns { car_km, lat, lon, visibility_m, place } at alert time.
-export async function startCheckIn({ seconds, ctx, log, onDone }) {
+export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
   if (active) return;
   const card = document.getElementById('checkin');
   const count = document.getElementById('checkin-count');
@@ -47,11 +47,11 @@ export async function startCheckIn({ seconds, ctx, log, onDone }) {
     }
   }, 1000);
 
-  const q = 'Are you okay? Say yes if you are fine.';
+  const q = `${lead ? `${lead} ` : ''}Are you okay? Say yes if you are fine.`;
   log('warn', q);
   speak(q, { urgent: true });
   // Keep listening until answered or the countdown ends. Wait for the question to be spoken first.
-  await new Promise((r) => setTimeout(r, 2500));
+  await new Promise((r) => setTimeout(r, 2500 + lead.length * 60));
   while (!resolved) {
     let said = '';
     try { said = await listen(); } catch { break; }      // no mic or no permission: the button still works

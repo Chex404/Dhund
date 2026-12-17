@@ -32,13 +32,20 @@ export function makeRules({ route, hazards, profile, table }) {
     const { km, offsetKm } = projectToRoute(route, PLACES[name]);
     if (offsetKm > 15) return fogAhead(car);
     const d = km - car;
-    if (d < -1) return `You have already passed ${title(name)}.`;
+    const place = title(name);
+    if (d < -1) return `You have already passed ${place}.`;
     const vis = visibilityAt(km, profile);
-    const parts = [`Near ${title(name)}, ${KM(d)} ahead, ${vis >= 1000 ? 'it is clear' : `visibility is about ${vis} metres`}.`];
     const z = profile.zones.find((z) => z.place.toLowerCase() === name && z.to_km > car);
-    if (vis < 1000) parts.push(`Slow to ${speed(vis)} there.`);
-    else if (z) parts.push(`Expect fog of about ${z.visibility_m} metres on the approach. Slow to ${speed(z.visibility_m)}.`);
-    return parts.join(' ');
+    if (vis < 1000) return `Near ${place}, ${KM(d)} ahead, visibility is about ${vis} metres. Slow to ${speed(vis)} there.`;
+    if (z && car >= z.from_km) {
+      return `${place} itself is clear. You're in its approach fog now, about ${z.visibility_m} metres, `
+        + `for another ${KM(z.to_km - car)}. Keep to ${speed(z.visibility_m)}.`;
+    }
+    if (z) {
+      return `${place} itself is clear, but there's fog of about ${z.visibility_m} metres on the ${KM(z.to_km - z.from_km)} before it, `
+        + `starting ${KM(z.from_km - car)} ahead. Slow to ${speed(z.visibility_m)} there.`;
+    }
+    return `It's clear near ${place}, ${KM(d)} ahead.`;
   }
 
   function nearby(car, type, label, pins) {

@@ -99,8 +99,8 @@ const roundKm = (d) => (d < 1 ? `${Math.round(d * 10) * 100} metres` : `${Math.r
 // driver is not talked at constantly; fog-zone warnings always go through.
 export class HazardEngine {
   constructor({ hazards, profile, table, lookaheadKm = 3, fogLeadKm = 5, warnBelowM = 500,
-                minGapKm = 2, spokenTypes = ['toll_plaza', 'interchange'] }) {
-    Object.assign(this, { hazards, profile, table, lookaheadKm, fogLeadKm, warnBelowM, minGapKm });
+                minGapKm = 2, spokenTypes = ['toll_plaza', 'interchange'], interchangeBelowM = 200 }) {
+    Object.assign(this, { hazards, profile, table, lookaheadKm, fogLeadKm, warnBelowM, minGapKm, interchangeBelowM });
     this.spoken = new Set(spokenTypes);
     this.reset();
   }
@@ -134,10 +134,15 @@ export class HazardEngine {
       if (d <= 0 || d > this.lookaheadKm) continue;
       const vis = visibilityAt(h.km, this.profile);
       if (vis > this.warnBelowM) continue;
+      if (h.type === 'interchange' && vis > this.interchangeBelowM) continue;   // only worth a word in thick fog
       this.warned.add(h.id);
       const row = safeSpeed(vis, this.table);
       note(row);
-      parts.push(`${h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : LABEL[h.type]} in ${roundKm(d)}, visibility ${vis} metres. Keep to ${row.speed_kmh}.`);
+      const name = h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : LABEL[h.type];
+      // Inside a fog zone already announced, the driver knows the visibility: keep it short.
+      const sameFog = Math.abs(visibilityAt(carKm, this.profile) - vis) < 20;
+      parts.push(sameFog ? `${name} in ${roundKm(d)}. Keep to ${row.speed_kmh}.`
+        : `${name} in ${roundKm(d)}, visibility ${vis} metres. Keep to ${row.speed_kmh}.`);
       break; // one road hazard per warning
     }
 

@@ -42,30 +42,29 @@ def _place(q):
 def _visibility_at(q):
     name = _place(q)
     v = tools.get_visibility(place=name)
-    if "error" in v:
+    if "error" in v or "scenario_visibility_m" not in v:
         return _fog_ahead(q)
-    parts = []
-    if "scenario_visibility_m" in v:
-        vis = v["scenario_visibility_m"]
-        d = v["route_km_from_car"]
-        if d < -1:
-            return f"You have already passed {v['place']}."
-        state = "it is clear" if vis >= 1000 else f"visibility is about {vis} metres"
-        parts.append(f"Near {v['place']}, {KM(d)} ahead, {state}.")
-        # The fog zone just before a place matters too (e.g. the Agra approach).
-        car = tools.CAR["km"]
-        zones = [z for z in sc.fog_profile()["zones"] if z["place"].lower() == name and z["to_km"] > car]
-        if zones and vis >= 1000:
-            z = zones[0]
-            parts.append(f"Expect fog of about {z['visibility_m']} metres on the approach. Slow to {_speed(z['visibility_m'])}.")
-        elif vis < 1000:
-            parts.append(f"Slow to {_speed(vis)} there.")
+    vis, d = v["scenario_visibility_m"], v["route_km_from_car"]
+    if d < -1:
+        return f"You have already passed {v['place']}."
+    car = tools.CAR["km"]
+    zone = next((z for z in sc.fog_profile()["zones"] if z["place"].lower() == name and z["to_km"] > car), None)
+    if vis < 1000:
+        text = f"Near {v['place']}, {KM(d)} ahead, visibility is about {vis} metres. Slow to {_speed(vis)} there."
+    elif zone:
+        if car >= zone["from_km"]:
+            text = (f"{v['place']} itself is clear. You're in its approach fog now, about {zone['visibility_m']} metres, "
+                    f"for another {KM(zone['to_km'] - car)}. Keep to {_speed(zone['visibility_m'])}.")
+        else:
+            text = (f"{v['place']} itself is clear, but there's fog of about {zone['visibility_m']} metres on the "
+                    f"{KM(zone['to_km'] - zone['from_km'])} before it, starting {KM(zone['from_km'] - car)} ahead. "
+                    f"Slow to {_speed(zone['visibility_m'])} there.")
+    else:
+        text = f"It's clear near {v['place']}, {KM(d)} ahead."
     live = v.get("live_forecast")
-    if isinstance(live, dict):
-        worst = live["min_next_6h_m"]
-        parts.append("The live forecast there is clear for the next few hours." if worst >= 1000
-                     else f"The live forecast there drops to about {worst} metres.")
-    return " ".join(parts) or _fog_ahead(q)
+    if isinstance(live, dict) and live["min_next_6h_m"] < 1000:
+        text += f" The live forecast there also shows fog, down to about {live['min_next_6h_m']} metres."
+    return text
 
 
 def _nearby(kind, label):
