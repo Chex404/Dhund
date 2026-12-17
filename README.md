@@ -10,16 +10,23 @@ flyover inside a low-visibility zone, it speaks a warning with a safe speed. The
 driver can also ask questions by voice, such as "How bad is it near Agra?" or
 "Nearest dhaba?", and an agent answers using live route, weather and map data.
 
+The demo replays the night of 16 December 2025, when a fog pile-up at Milestone 127
+near Mathura killed 13 people at about 4:30 am. Dhund speaks English or Hindi
+(Hinglish), has a glanceable Drive view for a phone on the dashboard, and warns
+cars behind a car that has stopped on the road.
+
 ## Architecture
 
 - **web/**: browser app. Leaflet map, push-to-talk with Chrome speech recognition,
   scenario player, and a rule-based hazard engine that runs on every tick.
 - **agent/**: AWS Lambda running a Strands agent with route, visibility, hazard and
   nearby-place tools. The model host is set by `MODEL_PROVIDER` (`bedrock` or `anthropic`).
-- **speak/**: AWS Lambda that turns text into speech with Amazon Polly (Kajal, en-IN).
+- **speak/**: AWS Lambda that turns text into speech with Amazon Polly (Kajal, en-IN and hi-IN).
 - **alert/**: AWS Lambda that emails a family contact through Amazon SNS when the
   driver doesn't answer the "Are you okay?" check-in in thick fog, or taps SOS.
-- **infra/**: AWS SAM template (HTTP API, both Lambdas). Region: ap-southeast-2.
+- **stopped/**: AWS Lambda and Amazon DynamoDB table of cars that reported "I've
+  stopped". Other cars poll it and get "Stopped vehicle 600 metres ahead, slow to 20".
+- **infra/**: AWS SAM template (HTTP API, the Lambdas, SNS topic, DynamoDB table). Region: ap-southeast-2.
 - **data/scenario/**: saved route, visibility and points of interest for the
   Delhi to Agra demo on the Yamuna Expressway.
 - **docs/**: write-up and architecture diagram.

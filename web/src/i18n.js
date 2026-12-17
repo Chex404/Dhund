@@ -37,6 +37,9 @@ const LINES = {
     alertFailed: "I couldn't reach your family. If you need help, call 112.",
     alertDemo: '(Demo, no API) Your family would get an email with your location now.',
     sorry: ({ msg }) => `Sorry, I could not answer: ${msg}`,
+    stoppedAhead: ({ d, speed }) => `Stopped vehicle ${d} ahead. Slow to ${speed}, and move to the other lane if it's clear.`,
+    stopReported: "I've told the cars behind you that you've stopped. Keep your hazard lights on.",
+    stopCleared: 'Good. Cars behind you will no longer be warned.',
   },
   hi: {
     fogZone: ({ label, here, place, vis, speed }) => `${here ? 'यहाँ' : 'आगे'} ${place} के पास ${label} है, विज़िबिलिटी करीब ${vis} मीटर। स्पीड ${speed} कर लीजिए।`,
@@ -52,6 +55,9 @@ const LINES = {
     alertFailed: 'आपके परिवार तक संदेश नहीं पहुँचा। मदद चाहिए तो 112 पर कॉल कीजिए।',
     alertDemo: '(डेमो, API नहीं) अभी आपके परिवार को आपकी लोकेशन का ईमेल जाता।',
     sorry: ({ msg }) => `माफ़ कीजिए, जवाब नहीं दे पाई: ${msg}`,
+    stoppedAhead: ({ d, speed }) => `${d} आगे एक गाड़ी रुकी हुई है। ${speed} पर आइए, और लेन खाली हो तो दूसरी लेन में चलिए।`,
+    stopReported: 'पीछे वाली गाड़ियों को बता दिया है कि आप रुके हैं। हैज़र्ड लाइट जलाए रखिए।',
+    stopCleared: 'ठीक है। अब पीछे वाली गाड़ियों को चेतावनी नहीं जाएगी।',
   },
 };
 
@@ -67,6 +73,7 @@ const UI = {
     start: '▶ Start drive', pause: '❚❚ Pause', resume: '▶ Resume drive', speed: 'Speed', jump: 'Jump to km',
     ask: '🎙 Ask Dhund', listening: '● Listening…', thinking: '… thinking', askBtn: 'Ask',
     placeholder: 'or type: How bad is it near Agra?', sos: 'SOS', checkNow: 'Check in now',
+    stopped: "⚠ I've stopped", moving: '▶ Moving again',
     driveView: 'Drive view', mapView: 'Map view', next: 'Next', toAgra: 'to Agra',
     okQ: 'Are you okay?', okHint: 'Say “yes”, or tap the button. Otherwise your family gets an email in', okBtn: "I'm OK",
   },
@@ -75,6 +82,7 @@ const UI = {
     start: '▶ ड्राइव शुरू', pause: '❚❚ रोकें', resume: '▶ फिर चलें', speed: 'स्पीड', jump: 'km पर जाएँ',
     ask: '🎙 Dhund से पूछें', listening: '● सुन रही हूँ…', thinking: '… सोच रही हूँ', askBtn: 'पूछें',
     placeholder: 'या लिखें: आगरा के पास कोहरा कैसा है?', sos: 'SOS', checkNow: 'अभी पूछें',
+    stopped: '⚠ गाड़ी रुकी है', moving: '▶ फिर चल रहे हैं',
     driveView: 'ड्राइव व्यू', mapView: 'मैप व्यू', next: 'आगे', toAgra: 'आगरा तक',
     okQ: 'क्या आप ठीक हैं?', okHint: '“हाँ” बोलिए या बटन दबाइए। नहीं तो आपके परिवार को ईमेल जाएगा,', okBtn: 'मैं ठीक हूँ',
   },

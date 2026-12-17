@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Dhund - fog co-pilot. Two Lambdas behind one HTTP API, region ap-southeast-2.
+Description: Dhund - fog co-pilot. Lambdas behind one HTTP API, plus SNS and DynamoDB, region ap-southeast-2.
 
 Parameters:
   ModelProvider:
@@ -42,7 +42,7 @@ Resources:
     Properties:
       CorsConfiguration:
         AllowOrigins: [!Ref AllowedOrigin]
-        AllowMethods: [POST, OPTIONS]
+        AllowMethods: [GET, POST, OPTIONS]
         AllowHeaders: [content-type]
 
   AgentFunction:
@@ -128,6 +128,50 @@ Resources:
             ApiId: !Ref Api
             Path: /alert
             Method: POST
+
+  # Cars that report "I've stopped", so the cars behind them get warned.
+  StoppedTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: dhund-stopped
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+
+  StoppedFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: dhund-stopped
+      CodeUri: ../stopped/
+      Handler: handler.lambda_handler
+      MemorySize: 128
+      Timeout: 10
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref StoppedTable
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StoppedTable
+      Events:
+        Report:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /stopped
+            Method: POST
+        List:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /stopped
+            Method: GET
 
 Outputs:
   ApiUrl:

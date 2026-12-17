@@ -81,3 +81,4 @@ body.drive .panel { width: min(420px, calc(100% - 24px)); }
 .d-next { color: var(--mute); font-size: min(2.6vh, 4.4vw); }
 .d-foot { display: flex; gap: 24px; color: var(--mute); font-size: min(2.4vh, 4vw); }
 @media (max-width: 700px) { body.drive #map { display: none; } body.drive .brand { top: 8px; } body.drive .driver { padding-top: 66px; } }
+.stop.on { background: var(--moderate); color: #111; }

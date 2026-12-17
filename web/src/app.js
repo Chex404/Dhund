@@ -3,7 +3,8 @@ import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.j
 import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
 import { startCheckIn, alertFamily } from './checkin.js';
-import { getLang, setLang, applyUI, ui, line, levelLabel } from './i18n.js';
+import { getLang, setLang, applyUI, ui, line, levelLabel, dist } from './i18n.js';
+import { reportStop, clearStop, listStopped } from './stopped.js';
 
 // Data sits in ../data when served from the repo root, ./data once deployed.
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
@@ -82,7 +83,9 @@ function log(kind, text) {
 // ---- Replay ----------------------------------------------------------------
 function render() {
   const vis = visibilityAt(state.km, profile);
-  const row = safeSpeed(vis, table);
+  const fogRow = safeSpeed(vis, table);
+  // A stopped car just ahead caps the speed too.
+  const row = stopCap() < fogRow.speed_kmh ? { ...fogRow, speed_kmh: stopCap(), level: 'severe' } : fogRow;
   $('speed').textContent = row.speed_kmh;
   $('vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
   $('km').textContent = `${state.km.toFixed(1)} km`;
@@ -163,7 +166,7 @@ function runCheckIn(lead = '') {
 
 function step() {
   const vis = visibilityAt(state.km, profile);
-  const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh);   // the car obeys Dhund
+  const kmh = Math.min(CRUISE_KMH, safeSpeed(vis, table).speed_kmh, stopCap());   // the car obeys Dhund
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
   state.simSec += state.rate * (TICK_MS / 1000);
   for (const w of engine.tick(state.km)) {
@@ -250,6 +253,55 @@ async function talk() {
 
 $('talk').onclick = talk;
 $('sos').onclick = () => alertFamily('sos', whereNow(), log);
+
+// ---- Stopped vehicles ahead (shared through DynamoDB) -------------------------
+const STOP_WARN_KM = 2, STOP_CAP_KM = 1, STOP_KMH = 20;
+let others = [];                 // other cars' stops, from the last poll
+const stopPins = new Map();
+const warnedStops = new Set();
+let iStopped = false;
+function stopCap() {
+  return others.some((o) => o.car_km - state.km > -0.05 && o.car_km - state.km <= STOP_CAP_KM) ? STOP_KMH : Infinity;
+}
+async function pollStopped() {
+  try { others = await listStopped(); } catch (e) { console.warn('stopped list failed', e); return; }
+  const ids = new Set(others.map((o) => o.id));
+  for (const [id, m] of stopPins) if (!ids.has(id)) { m.remove(); stopPins.delete(id); warnedStops.delete(id); }
+  for (const o of others) {
+    if (!stopPins.has(o.id)) {
+      stopPins.set(o.id, L.marker([o.lat, o.lon], { icon: pin('⚠️'), zIndexOffset: 950 })
+        .bindTooltip(`Stopped vehicle · km ${Math.round(o.car_km)}`).addTo(map));
+    }
+    const d = o.car_km - state.km;
+    if (d > 0 && d <= STOP_WARN_KM && !warnedStops.has(o.id)) {
+      warnedStops.add(o.id);
+      const text = line('stoppedAhead', { d: dist(d), speed: STOP_KMH });
+      log('warn', text); showSay(text); speak(text, { urgent: true }); lastSpokeAt = Date.now();
+    }
+  }
+  render();
+}
+setInterval(pollStopped, 3000);
+pollStopped();
+
+$('stop').onclick = async () => {
+  try {
+    if (!iStopped) {
+      if (state.playing) stop();
+      const w = whereNow();
+      await reportStop({ car_km: w.car_km, lat: w.lat, lon: w.lon });
+      iStopped = true;
+      log('dhund', line('stopReported')); speak(line('stopReported'));
+    } else {
+      await clearStop();
+      iStopped = false;
+      log('dhund', line('stopCleared'));
+    }
+  } catch (e) { log('dhund', line('sorry', { msg: e.message })); }
+  $('stop').textContent = ui(iStopped ? 'moving' : 'stopped');
+  $('stop').classList.toggle('on', iStopped);
+};
+addEventListener('pagehide', () => { if (iStopped) clearStop(); });
 $('test-checkin').onclick = () => runCheckIn();
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); talk(); }
@@ -269,6 +321,7 @@ function showLang() {
   $('lang').title = getLang() === 'hi' ? 'Switch to English' : 'हिंदी में बदलें';
   $('play').textContent = ui(state.playing ? 'pause' : state.km > 0 ? 'resume' : 'start');
   $('view').textContent = ui(driveView() ? 'mapView' : 'driveView');
+  $('stop').textContent = ui(iStopped ? 'moving' : 'stopped');
 }
 $('lang').onclick = () => { setLang(getLang() === 'hi' ? 'en' : 'hi'); showLang(); render(); log('dhund', line('ready')); };
 showLang();
