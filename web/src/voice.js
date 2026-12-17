@@ -61,13 +61,19 @@ export function listen() {
   });
 }
 
-export async function ask(question, carKm) {
-  if (!API()) {
-    return { answer: 'I am not connected to my brain yet. Set API_URL in config.js.', pins: [] };
+// Ask the agent API; with no API configured, or if it fails, answer locally.
+export async function ask(question, carKm, localAnswer) {
+  if (API()) {
+    try {
+      const r = await fetch(`${API()}/ask`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ question, car_km: carKm }),
+      });
+      if (r.ok) return await r.json();
+      console.warn('ask failed', r.status);
+    } catch (e) {
+      console.warn('ask failed', e);
+    }
   }
-  const r = await fetch(`${API()}/ask`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ question, car_km: carKm }),
-  });
-  return r.json();
+  return localAnswer(question, carKm);
 }

@@ -64,16 +64,19 @@ driver can also ask questions by voice, such as "How bad is it near Agra?" or
 
 ## Model switch
 
-`MODEL_PROVIDER=anthropic` (default) runs the agent on the Anthropic API with
-Claude Haiku 5.5. `MODEL_PROVIDER=bedrock` plus `BEDROCK_MODEL_ID` runs the same
-agent on Amazon Bedrock. Bedrock is the target host; nothing else changes.
+- `MODEL_PROVIDER=bedrock` plus `BEDROCK_MODEL_ID`: the Strands agent on Amazon Bedrock (the target host).
+- `MODEL_PROVIDER=anthropic` plus `ANTHROPIC_API_KEY`: the same agent on the Anthropic API.
+- `MODEL_PROVIDER=rules` (default): no model. The common questions (fog ahead,
+  visibility near a town, next toll, nearest dhaba or fuel, safe speed, distance
+  left) are answered from route data by `agent/router.py`.
+
+If a model call fails, the agent answers from the rules, and the web app has
+its own copy (`web/src/rules.js`) for when the API can't be reached, so the
+driver always hears an answer.
 
 ## Deploy
 
-```
-python scripts/prepare_build.py
-cd infra && sam build && sam deploy --guided --region ap-southeast-2
-```
+Step by step, from AWS CloudShell: [docs/DEPLOY.md](docs/DEPLOY.md).
 
 Put the `ApiUrl` output into `web/config.js`. The frontend deploys on AWS Amplify
 Hosting from this repo using `amplify.yml`.

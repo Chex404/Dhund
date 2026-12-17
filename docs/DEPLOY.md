@@ -1,0 +1,97 @@
+# Deploying Dhund to AWS
+
+Region: **Asia Pacific (Sydney) ap-southeast-2**. Everything here is on the AWS Free plan.
+You need no tools on your laptop: CloudShell, a terminal inside the AWS console,
+already has the AWS and SAM command-line tools and your login.
+
+## 1. Lambdas and API (about 10 minutes)
+
+1. Sign in to the AWS console. In the top-right region menu, pick **Asia Pacific (Sydney)**.
+2. Click the CloudShell icon (a `>_` box) in the top bar. Wait for the prompt.
+3. Paste these lines:
+
+   ```
+   git clone https://github.com/Chex404/Dhund.git dhund
+   cd dhund
+   python3 scripts/prepare_build.py
+   cd infra
+   sam deploy --guided
+   ```
+
+4. Answer the questions:
+
+   | Question | Answer |
+   |---|---|
+   | Stack Name | `dhund` |
+   | AWS Region | `ap-southeast-2` |
+   | Parameter ModelProvider | `rules` (press Enter) |
+   | Parameter AnthropicApiKey | press Enter (empty) |
+   | Parameter BedrockModelId | press Enter (empty) |
+   | Parameter AllowedOrigin | `*` (press Enter) |
+   | Confirm changes before deploy | `y` |
+   | Allow SAM CLI IAM role creation | `y` |
+   | Disable rollback | `n` |
+   | AgentFunction / SpeakFunction has no authentication. Is this okay? | `y` (both) |
+   | Save arguments to configuration file | `y` |
+   | (anything else) | press Enter |
+
+5. When it asks **Deploy this changeset?**, type `y`. It takes 2 to 3 minutes.
+6. At the end, under **Outputs**, copy the **ApiUrl** value. It looks like
+   `https://abc123.execute-api.ap-southeast-2.amazonaws.com`.
+
+### Test it in CloudShell
+
+```
+API=https://PASTE-YOUR-ApiUrl-HERE
+curl -s -X POST $API/ask -H 'content-type: application/json' -d '{"question":"Nearest dhaba?","car_km":120}'
+curl -s -X POST $API/speak -H 'content-type: application/json' -d '{"text":"Slow to 20."}' | head -c 80
+```
+
+The first prints an answer about Magic Foodzone. The second prints the start of `{"audio": "SUQz...`
+(that's Kajal's voice as an MP3).
+
+## 2. Point the web app at the API
+
+On your laptop, in `web/config.js`, set `API_URL` to the ApiUrl (no slash at the end), then:
+
+```
+git add web/config.js
+git commit -m "Point web app at the API"
+git push
+```
+
+Reload http://localhost:8000/web/. Warnings now use Polly's Kajal voice.
+
+## 3. Host the web app on Amplify (about 5 minutes)
+
+1. In the console search bar, open **AWS Amplify** (region Sydney).
+2. **Deploy an app** → **GitHub** → **Next**. Allow access to the `Dhund` repo when GitHub asks.
+3. Pick the `Dhund` repository and the `main` branch → **Next**.
+4. Amplify finds `amplify.yml` in the repo. Leave the settings as they are → **Next** → **Save and deploy**.
+5. When it shows **Deployed**, open the link (like `https://main.d1abc.amplifyapp.com`). That's the public URL for the submission.
+
+Every push to `main` redeploys the site automatically.
+
+Optional: lock the API to the site. Run `sam deploy` again in CloudShell (from `dhund/infra`)
+with `--parameter-overrides AllowedOrigin=https://main.d1abc.amplifyapp.com`.
+
+## 4. Later: switch to Bedrock
+
+When Bedrock stops saying "Operation not allowed":
+
+1. In the Bedrock console, open Claude Haiku 5.5 and copy its **inference profile ID**.
+2. In CloudShell, the agent's Strands library has to be packaged with it. From `dhund`:
+
+   ```
+   git pull
+   pip install -r agent/requirements.txt -t agent/ --platform manylinux2014_aarch64 --only-binary=:all: --python-version 3.13
+   python3 scripts/prepare_build.py
+   cd infra
+   sam deploy --parameter-overrides ModelProvider=bedrock BedrockModelId=PASTE-PROFILE-ID
+   ```
+
+3. Ask a question in the app. If the model fails for any reason, Dhund still answers from the rules.
+
+## Clean up after the hackathon
+
+CloudShell: `sam delete --stack-name dhund`. In Amplify, delete the app.

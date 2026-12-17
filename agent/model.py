@@ -1,11 +1,13 @@
-"""One switch for the model host: MODEL_PROVIDER=bedrock | anthropic.
+"""One switch for the model host: MODEL_PROVIDER=bedrock | anthropic | rules.
+
+rules answers the common questions from route data with no model at all.
 
 Bedrock is the target host. Until the account's Bedrock access clears, the
 same agent runs on the Anthropic API. Nothing else in the code changes.
 """
 import os
 
-PROVIDER = os.environ.get("MODEL_PROVIDER", "anthropic").lower()
+PROVIDER = os.environ.get("MODEL_PROVIDER", "rules").lower()
 MAX_TOKENS = int(os.environ.get("MAX_TOKENS", "1024"))
 
 
@@ -32,4 +34,7 @@ def make_model():
             params={"output_config": {"effort": "low"}},
         )
 
-    raise ValueError(f"MODEL_PROVIDER must be 'bedrock' or 'anthropic', got {PROVIDER!r}")
+    if PROVIDER == "rules":
+        return None
+
+    raise ValueError(f"MODEL_PROVIDER must be 'bedrock', 'anthropic' or 'rules', got {PROVIDER!r}")

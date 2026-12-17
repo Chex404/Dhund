@@ -1,6 +1,7 @@
 import { routeFromGeoJSON, positionAt } from './geo.js';
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
 import { speak, listen, ask } from './voice.js';
+import { makeRules } from './rules.js';
 
 // Data sits in ../data when served from the repo root, ./data once deployed.
 const DATA = location.pathname.includes('/web/') ? '../data/' : './data/';
@@ -19,6 +20,7 @@ const [routeGJ, pois, manual, profile, table] = await Promise.all([
 const route = routeFromGeoJSON(routeGJ);
 const hazards = placeHazards(route, pois, manual);
 const engine = new HazardEngine({ hazards, profile, table });
+const localAnswer = makeRules({ route, hazards, profile, table });
 $('seek').max = Math.floor(route.totalKm);
 
 // ---- Map -------------------------------------------------------------------
@@ -122,7 +124,7 @@ async function handleQuestion(q) {
   $('talk').classList.add('thinking');
   $('talk').textContent = '… thinking';
   try {
-    const { answer, pins = [] } = await ask(q, state.km);
+    const { answer, pins = [] } = await ask(q, state.km, localAnswer);
     log('dhund', answer);
     speak(answer);
     if (answerPin) answerPin.remove();

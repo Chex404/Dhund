@@ -5,8 +5,9 @@ Description: Dhund - fog co-pilot. Two Lambdas behind one HTTP API, region ap-so
 Parameters:
   ModelProvider:
     Type: String
-    AllowedValues: [anthropic, bedrock]
-    Default: anthropic
+    AllowedValues: [rules, anthropic, bedrock]
+    Default: rules
+    Description: rules needs no model; switch to bedrock once Bedrock access is enabled.
   AnthropicApiKey:
     Type: String
     NoEcho: true

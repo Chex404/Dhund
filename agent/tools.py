@@ -5,7 +5,11 @@ import json
 import urllib.parse
 import urllib.request
 
-from strands import tool
+try:
+    from strands import tool
+except ImportError:  # rules-only mode runs without the Strands package
+    def tool(fn):
+        return fn
 
 import scenario as sc
 

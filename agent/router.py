@@ -1,0 +1,130 @@
+"""Rule-based answers for the common questions, no model needed (Plan C).
+
+Used when MODEL_PROVIDER=rules, when no model is configured, or when a model
+call fails. Answers come from the same tools the agent uses.
+"""
+from __future__ import annotations
+
+import re
+
+import scenario as sc
+import tools
+
+KM = lambda d: "less than a kilometre" if d < 1 else f"{round(d)} kilometre{'s' if round(d) != 1 else ''}"
+
+
+def _speed(vis):
+    return sc.safe_speed(vis)["speed_kmh"]
+
+
+def _fog_ahead(_q):
+    c = tools.get_conditions_ahead(km_ahead=40)
+    now = c["visibility_now_m"]
+    zones = c["fog_zones_ahead"]
+    if now <= 500:
+        z = next((z for z in zones if z["starts_in_km"] == 0), None)
+        where = f" near {z['place']}" if z else ""
+        return f"You are in fog{where} now, visibility about {now} metres. Keep to {_speed(now)}."
+    if zones:
+        z = zones[0]
+        return (f"Fog ahead near {z['place']} in {KM(z['starts_in_km'])}, visibility about "
+                f"{z['visibility_m']} metres. Slow to {_speed(z['visibility_m'])} there.")
+    return "The next 40 kilometres look clear. Normal speed, but stay alert."
+
+
+def _place(q):
+    for name in sorted(sc.PLACES, key=len, reverse=True):
+        if name in q:
+            return name
+    return None
+
+
+def _visibility_at(q):
+    name = _place(q)
+    v = tools.get_visibility(place=name)
+    if "error" in v:
+        return _fog_ahead(q)
+    parts = []
+    if "scenario_visibility_m" in v:
+        vis = v["scenario_visibility_m"]
+        d = v["route_km_from_car"]
+        if d < -1:
+            return f"You have already passed {v['place']}."
+        state = "it is clear" if vis >= 1000 else f"visibility is about {vis} metres"
+        parts.append(f"Near {v['place']}, {KM(d)} ahead, {state}.")
+        # The fog zone just before a place matters too (e.g. the Agra approach).
+        car = tools.CAR["km"]
+        zones = [z for z in sc.fog_profile()["zones"] if z["place"].lower() == name and z["to_km"] > car]
+        if zones and vis >= 1000:
+            z = zones[0]
+            parts.append(f"Expect fog of about {z['visibility_m']} metres on the approach. Slow to {_speed(z['visibility_m'])}.")
+        elif vis < 1000:
+            parts.append(f"Slow to {_speed(vis)} there.")
+    live = v.get("live_forecast")
+    if isinstance(live, dict):
+        worst = live["min_next_6h_m"]
+        parts.append("The live forecast there is clear for the next few hours." if worst >= 1000
+                     else f"The live forecast there drops to about {worst} metres.")
+    return " ".join(parts) or _fog_ahead(q)
+
+
+def _nearby(kind, label):
+    def f(_q):
+        r = tools.find_nearby(kind=kind)["results"]
+        if not r:
+            return f"I can't find a {label} ahead on this route."
+        p = r[0]
+        name = "" if p["name"] == "unnamed" else f", {p['name']},"
+        return f"The nearest {label}{name} is {KM(p['in_km'])} ahead."
+    return f
+
+
+def _next_hazard(kind, label):
+    def f(_q):
+        c = tools.get_conditions_ahead(km_ahead=100)
+        hz = [h for h in c["road_hazards_ahead"] if h["type"] == label]
+        if not hz:
+            return f"No more {label}s before Agra."
+        h = hz[0]
+        name = h["name"] or f"The next {label}"
+        vis = h["visibility_m"]
+        tail = f" Visibility there is about {vis} metres, so keep to {_speed(vis)}." if vis <= 500 else ""
+        return f"{name} is {KM(h['in_km'])} ahead.{tail}"
+    return f
+
+
+def _speed_now(_q):
+    vis = sc.visibility_at(tools.CAR["km"])
+    row = sc.safe_speed(vis)
+    if vis >= 1000:
+        return f"It's clear here. Up to {row['speed_kmh']} is fine, within the posted limit."
+    return f"Visibility is about {vis} metres here, so keep to {row['speed_kmh']}."
+
+
+def _distance_left(_q):
+    c = tools.get_conditions_ahead(km_ahead=1)
+    left = c["km_to_destination"]
+    return f"{KM(left)} to Agra." if left is not None else "I don't have the route loaded."
+
+
+INTENTS = [
+    (r"\b(dhaba|food|eat|hungry|restaurant|cafe|chai|tea|coffee|khana)\b", _nearby("food", "dhaba")),
+    (r"\b(fuel|petrol|diesel|cng|gas station|pump)\b", _nearby("fuel", "fuel station")),
+    (r"\b(toll)\b", _next_hazard("toll_plaza", "toll plaza")),
+    (r"\b(exit|interchange|junction|turn ?off)\b", _next_hazard("interchange", "interchange")),
+    (r"\b(how (far|long)|distance|reach|arrive|left to)\b", _distance_left),
+    (r"\b(speed|how fast|slow down)\b", _speed_now),
+]
+
+
+def answer(question: str) -> str:
+    q = question.lower()
+    for pattern, fn in INTENTS:
+        if re.search(pattern, q):
+            return fn(q)
+    if _place(q):
+        return _visibility_at(q)
+    if re.search(r"\b(fog|visib|see|ahead|road|bad|weather|clear|mist|dhund)\b", q):
+        return _fog_ahead(q)
+    return ("I can tell you about fog ahead, visibility near a town, the next toll plaza, "
+            "the nearest dhaba or fuel, and your safe speed.")

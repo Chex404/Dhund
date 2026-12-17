@@ -9,10 +9,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from strands import Agent  # noqa: E402
-
+import router  # noqa: E402
 import tools  # noqa: E402
-from model import make_model  # noqa: E402
+from model import PROVIDER, make_model  # noqa: E402
 
 SYSTEM = """You are Dhund, a calm voice co-pilot for a driver on the Delhi to Agra route (Yamuna Expressway) in winter fog.
 Your words are spoken aloud while the driver is driving.
@@ -27,14 +26,23 @@ _model = None
 
 
 def answer(question: str, car_km: float = 0.0) -> dict:
+    """Answer with the model when one is configured; otherwise, or if the model
+    call fails, answer from the rule-based router so the driver always hears something."""
     global _model
-    _model = _model or make_model()
     tools.CAR["km"] = float(car_km)
     tools.PINS.clear()
+    if PROVIDER != "rules":
+        try:
+            from strands import Agent
 
-    agent = Agent(model=_model, tools=tools.ALL_TOOLS, system_prompt=SYSTEM, callback_handler=None)
-    result = agent(question)
-    return {"answer": str(result).strip(), "pins": list(tools.PINS)}
+            _model = _model or make_model()
+            agent = Agent(model=_model, tools=tools.ALL_TOOLS, system_prompt=SYSTEM, callback_handler=None)
+            result = agent(question)
+            return {"answer": str(result).strip(), "pins": list(tools.PINS), "source": PROVIDER}
+        except Exception as e:
+            print("model failed, using rules:", repr(e))
+            tools.PINS.clear()
+    return {"answer": router.answer(question), "pins": list(tools.PINS), "source": "rules"}
 
 
 def lambda_handler(event, context):
