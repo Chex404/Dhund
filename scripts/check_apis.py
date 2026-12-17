@@ -11,6 +11,9 @@ import json, math, os, sys, time, urllib.parse, urllib.request
 OUT = os.path.join("data", "scenario")
 DELHI = (77.2090, 28.6139)   # lon, lat
 AGRA = (78.0081, 27.1767)
+# Waypoints on the Yamuna Expressway (Jewar and Mant toll plazas, from OSM).
+# Without them ORS picks NH-19 via Faridabad and Kosi, which skips the expressway.
+VIA = [(77.5747, 28.1147), (77.7330, 27.6603)]
 UA = {"User-Agent": "dhund-hackathon/0.1"}
 results = {}
 ONLY = sys.argv[1].lower() if len(sys.argv) > 1 else None  # e.g. "overpass"
@@ -57,9 +60,9 @@ elif not key:
     print("   SKIPPED: ORS_API_KEY is not set (see the steps in the thread)")
     results["ors"] = "skipped"
 else:
-    print("1. OpenRouteService directions, Delhi to Agra")
+    print("1. OpenRouteService directions, Delhi to Agra via the Yamuna Expressway")
     try:
-        body = json.dumps({"coordinates": [DELHI, AGRA]}).encode()
+        body = json.dumps({"coordinates": [DELHI, *VIA, AGRA]}).encode()
         route = fetch("https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson",
                       data=body, headers={"Authorization": key, "Content-Type": "application/json"})
         feat = route["features"][0]
