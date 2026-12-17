@@ -1,0 +1,7533 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 1803899815,
+   "lat": 28.3588678,
+   "lon": 77.5403161,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1933771937,
+   "lat": 27.3029754,
+   "lon": 78.0038695,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1933771949,
+   "lat": 27.3032903,
+   "lon": 78.0039287,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2044427139,
+   "lat": 27.6600736,
+   "lon": 77.7333927,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2044427145,
+   "lat": 27.6604745,
+   "lon": 77.7325791,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3758249702,
+   "lat": 28.1412236,
+   "lon": 77.5714407,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3758249703,
+   "lat": 28.1413695,
+   "lon": 77.5745511,
+   "tags": {
+    "barrier": "toll_booth",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3758265327,
+   "lat": 28.3194041,
+   "lon": 77.5526876,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5378919832,
+   "lat": 28.114229,
+   "lon": 77.575474,
+   "tags": {
+    "barrier": "toll_booth",
+    "currency:INR": "yes",
+    "name": "Jewar Toll Plaza",
+    "payment:contactless": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5378919833,
+   "lat": 28.1146977,
+   "lon": 77.5747163,
+   "tags": {
+    "barrier": "toll_booth",
+    "currency:INR": "yes",
+    "name": "Jewar Toll Plaza",
+    "payment:contactless": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9488641010,
+   "lat": 28.3211347,
+   "lon": 77.5513608,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11885764175,
+   "lat": 27.8814112,
+   "lon": 77.6649794,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11885764194,
+   "lat": 27.8832343,
+   "lon": 77.6660684,
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13963950334,
+   "lat": 28.3464509,
+   "lon": 77.5434765,
+   "tags": {
+    "barrier": "toll_booth",
+    "disused:barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13963950339,
+   "lat": 28.3867798,
+   "lon": 77.5306792,
+   "tags": {
+    "barrier": "toll_booth",
+    "disused:barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "way",
+   "id": 192884048,
+   "center": {
+    "lat": 27.3031206,
+    "lon": 78.0038921
+   },
+   "tags": {
+    "barrier": "toll_booth"
+   }
+  },
+  {
+   "type": "way",
+   "id": 192884050,
+   "center": {
+    "lat": 28.1141998,
+    "lon": 77.5754678
+   },
+   "tags": {
+    "barrier": "toll_booth",
+    "building": "roof",
+    "layer": "1",
+    "source": "Bing"
+   }
+  },
+  {
+   "type": "way",
+   "id": 378231995,
+   "center": {
+    "lat": 28.1146914,
+    "lon": 77.5746961
+   },
+   "tags": {
+    "barrier": "toll_booth",
+    "building": "roof",
+    "layer": "1",
+    "source": "Bing"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1531385415,
+   "center": {
+    "lat": 27.6600792,
+    "lon": 77.7334175
+   },
+   "tags": {
+    "barrier": "toll_booth",
+    "building": "roof",
+    "layer": "1"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1531385416,
+   "center": {
+    "lat": 27.6604806,
+    "lon": 77.7325829
+   },
+   "tags": {
+    "barrier": "toll_booth",
+    "building": "roof",
+    "layer": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1803899773,
+   "lat": 28.3227538,
+   "lon": 77.5513663,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1803899824,
+   "lat": 28.3622638,
+   "lon": 77.5390074,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1803900028,
+   "lat": 28.4496998,
+   "lon": 77.4914118,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1803900164,
+   "lat": 28.4543476,
+   "lon": 77.4977069,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1807923196,
+   "lat": 28.1712004,
+   "lon": 77.5677745,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2044426597,
+   "lat": 27.5292785,
+   "lon": 77.7638325,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2044426602,
+   "lat": 27.534249,
+   "lon": 77.7609831,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3758249714,
+   "lat": 28.1438735,
+   "lon": 77.5727828,
+   "tags": {
+    "highway": "motorway_junction",
+    "name": "Jewar"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3816367229,
+   "lat": 28.0317734,
+   "lon": 77.5935591,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4598137246,
+   "lat": 27.1400172,
+   "lon": 78.0987107,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4604340131,
+   "lat": 28.3028943,
+   "lon": 77.5573408,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5488041033,
+   "lat": 28.4555273,
+   "lon": 77.4988516,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 8129660339,
+   "lat": 28.4922525,
+   "lon": 77.4236468,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9969736010,
+   "lat": 28.4559201,
+   "lon": 77.4993004,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11885764178,
+   "lat": 27.8788474,
+   "lon": 77.6701517,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11885764191,
+   "lat": 27.8849373,
+   "lon": 77.6626817,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11916332303,
+   "lat": 28.4953497,
+   "lon": 77.4187152,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13138278575,
+   "lat": 28.1741116,
+   "lon": 77.5669269,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13138278628,
+   "lat": 28.171457,
+   "lon": 77.5674722,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13138278703,
+   "lat": 28.1674702,
+   "lon": 77.5683737,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13726967760,
+   "lat": 27.3150248,
+   "lon": 77.9113809,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13726967762,
+   "lat": 27.3150838,
+   "lon": 77.9087475,
+   "tags": {
+    "highway": "motorway_junction"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63575292,
+   "center": {
+    "lat": 28.4572188,
+    "lon": 77.501288
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "name:hi": "नोएडा-ग्रेटर नोएडा एक्सप्रेसवे",
+    "oneway": "yes",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63575381,
+   "center": {
+    "lat": 28.4573284,
+    "lon": 77.5011514
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63575401,
+   "center": {
+    "lat": 28.4607699,
+    "lon": 77.5057409
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "name:hi": "नोएडा-ग्रेटर नोएडा एक्सप्रेसवे",
+    "oneway": "yes",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63595367,
+   "center": {
+    "lat": 28.4479268,
+    "lon": 77.4895114
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "name:hi": "नोएडा-ग्रेटर नोएडा एक्सप्रेसवे",
+    "oneway": "yes",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 63595436,
+   "center": {
+    "lat": 28.4480419,
+    "lon": 77.4893608
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 65477943,
+   "center": {
+    "lat": 28.5003881,
+    "lon": 77.407051
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 65477950,
+   "center": {
+    "lat": 28.5002299,
+    "lon": 77.4069933
+   },
+   "tags": {
+    "alt_name": "Gautam Budh Expressway",
+    "bridge": "yes",
+    "dual_carriageway": "yes",
+    "expressway": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "80",
+    "name": "Noida-Greater Noida Expressway",
+    "name:hi": "नोएडा-ग्रेटर नोएडा एक्सप्रेसवे",
+    "oneway": "yes",
+    "surface": "asphalt"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169228546,
+   "center": {
+    "lat": 28.3384177,
+    "lon": 77.5464439
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169228547,
+   "center": {
+    "lat": 28.4224215,
+    "lon": 77.5133025
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169228548,
+   "center": {
+    "lat": 28.4223632,
+    "lon": 77.5130968
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169228550,
+   "center": {
+    "lat": 28.3383651,
+    "lon": 77.5462416
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623978,
+   "center": {
+    "lat": 28.1124541,
+    "lon": 77.5749807
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623979,
+   "center": {
+    "lat": 28.0967527,
+    "lon": 77.5719414
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623980,
+   "center": {
+    "lat": 27.3910781,
+    "lon": 77.8223333
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623981,
+   "center": {
+    "lat": 28.3633196,
+    "lon": 77.5386786
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623982,
+   "center": {
+    "lat": 28.1552055,
+    "lon": 77.5708896
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623984,
+   "center": {
+    "lat": 27.316243,
+    "lon": 77.9330769
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623985,
+   "center": {
+    "lat": 27.322681,
+    "lon": 77.8870245
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623988,
+   "center": {
+    "lat": 27.4718547,
+    "lon": 77.7805222
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623989,
+   "center": {
+    "lat": 28.09678,
+    "lon": 77.571709
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623990,
+   "center": {
+    "lat": 27.3337408,
+    "lon": 77.8746822
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623991,
+   "center": {
+    "lat": 27.3159659,
+    "lon": 77.9314423
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623992,
+   "center": {
+    "lat": 27.4167875,
+    "lon": 77.7905058
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623993,
+   "center": {
+    "lat": 28.2057733,
+    "lon": 77.5682537
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623994,
+   "center": {
+    "lat": 28.3894313,
+    "lon": 77.5296211
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623995,
+   "center": {
+    "lat": 28.1045883,
+    "lon": 77.5733968
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623997,
+   "center": {
+    "lat": 28.1269242,
+    "lon": 77.5752868
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169623998,
+   "center": {
+    "lat": 27.3803934,
+    "lon": 77.8317043
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624000,
+   "center": {
+    "lat": 27.3034281,
+    "lon": 78.0027502
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624001,
+   "center": {
+    "lat": 27.3965044,
+    "lon": 77.8095491
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624003,
+   "center": {
+    "lat": 28.104619,
+    "lon": 77.5731683
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624004,
+   "center": {
+    "lat": 28.3017483,
+    "lon": 77.5579142
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624005,
+   "center": {
+    "lat": 27.315072,
+    "lon": 77.9128597
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624006,
+   "center": {
+    "lat": 28.2255498,
+    "lon": 77.5682111
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624007,
+   "center": {
+    "lat": 28.124021,
+    "lon": 77.5755245
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624008,
+   "center": {
+    "lat": 28.3012894,
+    "lon": 77.5578331
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624009,
+   "center": {
+    "lat": 27.4891174,
+    "lon": 77.7820125
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624010,
+   "center": {
+    "lat": 27.3152704,
+    "lon": 77.9128521
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624011,
+   "center": {
+    "lat": 28.1742388,
+    "lon": 77.5666763
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624012,
+   "center": {
+    "lat": 27.3168133,
+    "lon": 77.9490589
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624013,
+   "center": {
+    "lat": 28.3969499,
+    "lon": 77.5258711
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624015,
+   "center": {
+    "lat": 27.4206843,
+    "lon": 77.7880955
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624016,
+   "center": {
+    "lat": 28.2929597,
+    "lon": 77.5606477
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624017,
+   "center": {
+    "lat": 28.1197583,
+    "lon": 77.5759713
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624018,
+   "center": {
+    "lat": 27.3150931,
+    "lon": 77.9047974
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624019,
+   "center": {
+    "lat": 28.1197764,
+    "lon": 77.5757378
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624020,
+   "center": {
+    "lat": 27.3152811,
+    "lon": 77.9017225
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624021,
+   "center": {
+    "lat": 28.1036336,
+    "lon": 77.5729823
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624022,
+   "center": {
+    "lat": 27.3191769,
+    "lon": 77.8912799
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624023,
+   "center": {
+    "lat": 27.3154011,
+    "lon": 77.902011
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624024,
+   "center": {
+    "lat": 27.3534609,
+    "lon": 77.8442585
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624025,
+   "center": {
+    "lat": 27.347307,
+    "lon": 77.8529317
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624026,
+   "center": {
+    "lat": 27.4606178,
+    "lon": 77.7792098
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624027,
+   "center": {
+    "lat": 27.4170588,
+    "lon": 77.7905886
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624028,
+   "center": {
+    "lat": 28.3895174,
+    "lon": 77.5298195
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624029,
+   "center": {
+    "lat": 28.3568254,
+    "lon": 77.5404746
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624030,
+   "center": {
+    "lat": 28.3848995,
+    "lon": 77.5318821
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624031,
+   "center": {
+    "lat": 27.4334209,
+    "lon": 77.7803476
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624032,
+   "center": {
+    "lat": 28.2000054,
+    "lon": 77.5680133
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624033,
+   "center": {
+    "lat": 28.4159753,
+    "lon": 77.5156499
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624034,
+   "center": {
+    "lat": 28.1848084,
+    "lon": 77.5667208
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624035,
+   "center": {
+    "lat": 27.3320736,
+    "lon": 77.8764719
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624036,
+   "center": {
+    "lat": 28.1788549,
+    "lon": 77.5661001
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624037,
+   "center": {
+    "lat": 27.3367785,
+    "lon": 77.870501
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624038,
+   "center": {
+    "lat": 27.4074504,
+    "lon": 77.7964842
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624039,
+   "center": {
+    "lat": 28.3758964,
+    "lon": 77.5345191
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624041,
+   "center": {
+    "lat": 27.3947156,
+    "lon": 77.8154161
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624042,
+   "center": {
+    "lat": 27.3534261,
+    "lon": 77.8446021
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624043,
+   "center": {
+    "lat": 27.3457251,
+    "lon": 77.8561089
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624044,
+   "center": {
+    "lat": 28.1125347,
+    "lon": 77.5744232
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624045,
+   "center": {
+    "lat": 28.1788543,
+    "lon": 77.565874
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624046,
+   "center": {
+    "lat": 27.4001779,
+    "lon": 77.8028664
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624047,
+   "center": {
+    "lat": 28.3248558,
+    "lon": 77.5507095
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624048,
+   "center": {
+    "lat": 27.3369361,
+    "lon": 77.8706229
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624049,
+   "center": {
+    "lat": 28.4323387,
+    "lon": 77.5079591
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624050,
+   "center": {
+    "lat": 27.3170192,
+    "lon": 77.9490452
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624051,
+   "center": {
+    "lat": 27.4073647,
+    "lon": 77.7962974
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624052,
+   "center": {
+    "lat": 27.3009837,
+    "lon": 78.0239031
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624053,
+   "center": {
+    "lat": 27.4452913,
+    "lon": 77.7777397
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624054,
+   "center": {
+    "lat": 28.1268871,
+    "lon": 77.5750682
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624055,
+   "center": {
+    "lat": 27.3966803,
+    "lon": 77.8096228
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624056,
+   "center": {
+    "lat": 27.303113,
+    "lon": 78.0027096
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624057,
+   "center": {
+    "lat": 28.1742775,
+    "lon": 77.5668766
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624058,
+   "center": {
+    "lat": 28.3535433,
+    "lon": 77.5415067
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624059,
+   "center": {
+    "lat": 28.1996918,
+    "lon": 77.5682517
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624060,
+   "center": {
+    "lat": 27.3649371,
+    "lon": 77.8375434
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624061,
+   "center": {
+    "lat": 27.4207555,
+    "lon": 77.7882893
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624062,
+   "center": {
+    "lat": 28.416034,
+    "lon": 77.5158297
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624065,
+   "center": {
+    "lat": 27.2493798,
+    "lon": 78.0900537
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624066,
+   "center": {
+    "lat": 28.1972206,
+    "lon": 77.5679763
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624067,
+   "center": {
+    "lat": 27.4609475,
+    "lon": 77.779451
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624068,
+   "center": {
+    "lat": 28.1632388,
+    "lon": 77.5694865
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624069,
+   "center": {
+    "lat": 28.3569976,
+    "lon": 77.5406435
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624070,
+   "center": {
+    "lat": 28.1632073,
+    "lon": 77.5692739
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624071,
+   "center": {
+    "lat": 27.3339756,
+    "lon": 77.8747134
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624072,
+   "center": {
+    "lat": 27.4491991,
+    "lon": 77.778083
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624073,
+   "center": {
+    "lat": 28.432423,
+    "lon": 77.5081233
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624078,
+   "center": {
+    "lat": 27.4131735,
+    "lon": 77.7927519
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624080,
+   "center": {
+    "lat": 28.3759498,
+    "lon": 77.5347219
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624084,
+   "center": {
+    "lat": 27.345311,
+    "lon": 77.8564249
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624090,
+   "center": {
+    "lat": 27.3805939,
+    "lon": 77.8318594
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624093,
+   "center": {
+    "lat": 27.3257898,
+    "lon": 77.8833479
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624096,
+   "center": {
+    "lat": 28.2808792,
+    "lon": 77.5642026
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624100,
+   "center": {
+    "lat": 28.3116756,
+    "lon": 77.5548316
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624103,
+   "center": {
+    "lat": 28.363257,
+    "lon": 77.5384555
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624105,
+   "center": {
+    "lat": 27.3225431,
+    "lon": 77.8868741
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624106,
+   "center": {
+    "lat": 28.280928,
+    "lon": 77.5644223
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624107,
+   "center": {
+    "lat": 27.4717248,
+    "lon": 77.7802983
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624108,
+   "center": {
+    "lat": 28.1382723,
+    "lon": 77.573292
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624109,
+   "center": {
+    "lat": 27.2861127,
+    "lon": 78.0481534
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624115,
+   "center": {
+    "lat": 27.3160539,
+    "lon": 77.9330896
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624116,
+   "center": {
+    "lat": 27.3318845,
+    "lon": 77.8770066
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624117,
+   "center": {
+    "lat": 27.2857188,
+    "lon": 78.0483016
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624118,
+   "center": {
+    "lat": 28.2057639,
+    "lon": 77.5680369
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624119,
+   "center": {
+    "lat": 28.2380929,
+    "lon": 77.5682428
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624120,
+   "center": {
+    "lat": 28.3535901,
+    "lon": 77.5417031
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624121,
+   "center": {
+    "lat": 27.3259162,
+    "lon": 77.8834966
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624122,
+   "center": {
+    "lat": 28.1382962,
+    "lon": 77.573548
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "no",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624123,
+   "center": {
+    "lat": 28.2381249,
+    "lon": 77.5680669
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624124,
+   "center": {
+    "lat": 27.3149109,
+    "lon": 77.9049288
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624125,
+   "center": {
+    "lat": 27.249527,
+    "lon": 78.0902297
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624126,
+   "center": {
+    "lat": 28.29291,
+    "lon": 77.5604413
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624127,
+   "center": {
+    "lat": 28.3968662,
+    "lon": 77.5256839
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624128,
+   "center": {
+    "lat": 28.1038211,
+    "lon": 77.5732541
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624130,
+   "center": {
+    "lat": 28.1972166,
+    "lon": 77.568196
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624131,
+   "center": {
+    "lat": 27.3908641,
+    "lon": 77.8223089
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624132,
+   "center": {
+    "lat": 28.3248027,
+    "lon": 77.5505011
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624133,
+   "center": {
+    "lat": 28.2255431,
+    "lon": 77.5680172
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624134,
+   "center": {
+    "lat": 27.3007579,
+    "lon": 78.0241387
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624135,
+   "center": {
+    "lat": 27.4003379,
+    "lon": 77.8030194
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624136,
+   "center": {
+    "lat": 27.394557,
+    "lon": 77.8152709
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624137,
+   "center": {
+    "lat": 27.4492015,
+    "lon": 77.7783034
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624138,
+   "center": {
+    "lat": 28.3848428,
+    "lon": 77.5316984
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624139,
+   "center": {
+    "lat": 27.4335076,
+    "lon": 77.7805542
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624140,
+   "center": {
+    "lat": 27.3650005,
+    "lon": 77.8377793
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624141,
+   "center": {
+    "lat": 27.4132642,
+    "lon": 77.7929284
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624142,
+   "center": {
+    "lat": 27.3193331,
+    "lon": 77.8913874
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624145,
+   "center": {
+    "lat": 27.4453251,
+    "lon": 77.7779657
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624146,
+   "center": {
+    "lat": 28.1848221,
+    "lon": 77.5664713
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624147,
+   "center": {
+    "lat": 28.1554097,
+    "lon": 77.5710634
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624148,
+   "center": {
+    "lat": 28.1240344,
+    "lon": 77.5757452
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624149,
+   "center": {
+    "lat": 27.3474619,
+    "lon": 77.8530418
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624150,
+   "center": {
+    "lat": 27.3161265,
+    "lon": 77.9308104
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624151,
+   "center": {
+    "lat": 27.4890973,
+    "lon": 77.7822513
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624152,
+   "center": {
+    "lat": 28.3114341,
+    "lon": 77.5547122
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624164,
+   "center": {
+    "lat": 27.2984517,
+    "lon": 78.0328066
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 169624172,
+   "center": {
+    "lat": 27.298637,
+    "lon": 78.0329122
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011454,
+   "center": {
+    "lat": 27.3065614,
+    "lon": 77.9910474
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011455,
+   "center": {
+    "lat": 27.3063929,
+    "lon": 77.9909516
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011456,
+   "center": {
+    "lat": 27.3158022,
+    "lon": 77.9722498
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011457,
+   "center": {
+    "lat": 27.310481,
+    "lon": 77.9836512
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011458,
+   "center": {
+    "lat": 27.3170989,
+    "lon": 77.9548702
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011459,
+   "center": {
+    "lat": 27.3103146,
+    "lon": 77.9835328
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011460,
+   "center": {
+    "lat": 27.3173101,
+    "lon": 77.9548566
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 183011461,
+   "center": {
+    "lat": 27.3159774,
+    "lon": 77.9723192
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932135,
+   "center": {
+    "lat": 28.0259662,
+    "lon": 77.5934832
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932161,
+   "center": {
+    "lat": 27.5024673,
+    "lon": 77.7804247
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932163,
+   "center": {
+    "lat": 27.9310992,
+    "lon": 77.6307378
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932166,
+   "center": {
+    "lat": 27.9396972,
+    "lon": 77.6260058
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932168,
+   "center": {
+    "lat": 27.9699351,
+    "lon": 77.6106989
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932170,
+   "center": {
+    "lat": 27.8867861,
+    "lon": 77.6608877
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932172,
+   "center": {
+    "lat": 27.9834543,
+    "lon": 77.6095819
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932175,
+   "center": {
+    "lat": 27.7004341,
+    "lon": 77.7348803
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932179,
+   "center": {
+    "lat": 27.552277,
+    "lon": 77.7525748
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932182,
+   "center": {
+    "lat": 27.5690686,
+    "lon": 77.7466337
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932184,
+   "center": {
+    "lat": 27.9394483,
+    "lon": 77.6259023
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932187,
+   "center": {
+    "lat": 27.8745805,
+    "lon": 77.6802328
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932188,
+   "center": {
+    "lat": 27.8766362,
+    "lon": 77.6755937
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932189,
+   "center": {
+    "lat": 27.9309741,
+    "lon": 77.6305689
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932192,
+   "center": {
+    "lat": 27.6467309,
+    "lon": 77.73322
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932196,
+   "center": {
+    "lat": 27.9834849,
+    "lon": 77.6097783
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932199,
+   "center": {
+    "lat": 27.6074177,
+    "lon": 77.7442514
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932202,
+   "center": {
+    "lat": 27.6889663,
+    "lon": 77.7350326
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932205,
+   "center": {
+    "lat": 27.9571236,
+    "lon": 77.6136476
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932207,
+   "center": {
+    "lat": 27.5690186,
+    "lon": 77.7468462
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932209,
+   "center": {
+    "lat": 27.6553837,
+    "lon": 77.7325408
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932212,
+   "center": {
+    "lat": 27.9931299,
+    "lon": 77.6067801
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932214,
+   "center": {
+    "lat": 27.8747596,
+    "lon": 77.6803065
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932217,
+   "center": {
+    "lat": 27.8763873,
+    "lon": 77.6756828
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932219,
+   "center": {
+    "lat": 27.5867905,
+    "lon": 77.7489734
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932221,
+   "center": {
+    "lat": 27.8737921,
+    "lon": 77.6822131
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932224,
+   "center": {
+    "lat": 27.6148334,
+    "lon": 77.7419743
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932226,
+   "center": {
+    "lat": 27.655375,
+    "lon": 77.7327529
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932228,
+   "center": {
+    "lat": 27.7150986,
+    "lon": 77.7297134
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932230,
+   "center": {
+    "lat": 27.9261542,
+    "lon": 77.6343245
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932235,
+   "center": {
+    "lat": 27.6074177,
+    "lon": 77.7439986
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932238,
+   "center": {
+    "lat": 27.9355631,
+    "lon": 77.6276662
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932240,
+   "center": {
+    "lat": 27.5867936,
+    "lon": 77.7491914
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932242,
+   "center": {
+    "lat": 27.8686632,
+    "lon": 77.6955196
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932244,
+   "center": {
+    "lat": 27.6889846,
+    "lon": 77.7348062
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932246,
+   "center": {
+    "lat": 27.88177,
+    "lon": 77.6657819
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932248,
+   "center": {
+    "lat": 27.7149059,
+    "lon": 77.7295474
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932250,
+   "center": {
+    "lat": 27.6718268,
+    "lon": 77.733621
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932255,
+   "center": {
+    "lat": 27.8716391,
+    "lon": 77.6876282
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932261,
+   "center": {
+    "lat": 27.7223529,
+    "lon": 77.7264802
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932263,
+   "center": {
+    "lat": 27.9356318,
+    "lon": 77.6278637
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932266,
+   "center": {
+    "lat": 27.9494162,
+    "lon": 77.6189515
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932271,
+   "center": {
+    "lat": 27.6215508,
+    "lon": 77.7401523
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932274,
+   "center": {
+    "lat": 27.8684708,
+    "lon": 77.695498
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932277,
+   "center": {
+    "lat": 27.9262526,
+    "lon": 77.6345036
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932280,
+   "center": {
+    "lat": 27.9930778,
+    "lon": 77.6066026
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932282,
+   "center": {
+    "lat": 27.6787227,
+    "lon": 77.7340982
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932284,
+   "center": {
+    "lat": 27.9571935,
+    "lon": 77.6138373
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932287,
+   "center": {
+    "lat": 27.8739226,
+    "lon": 77.6823993
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932290,
+   "center": {
+    "lat": 27.614748,
+    "lon": 77.7422346
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932295,
+   "center": {
+    "lat": 27.8962837,
+    "lon": 77.6540943
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932297,
+   "center": {
+    "lat": 27.6467758,
+    "lon": 77.7334561
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932299,
+   "center": {
+    "lat": 27.5779028,
+    "lon": 77.7479544
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932302,
+   "center": {
+    "lat": 27.6711889,
+    "lon": 77.7338424
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932304,
+   "center": {
+    "lat": 27.6215732,
+    "lon": 77.7403498
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932308,
+   "center": {
+    "lat": 27.6788448,
+    "lon": 77.7343255
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932310,
+   "center": {
+    "lat": 27.63882,
+    "lon": 77.7354226
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932312,
+   "center": {
+    "lat": 27.9496216,
+    "lon": 77.6190678
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932314,
+   "center": {
+    "lat": 27.9170226,
+    "lon": 77.6404837
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932316,
+   "center": {
+    "lat": 28.0094684,
+    "lon": 77.5966155
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932317,
+   "center": {
+    "lat": 27.6941971,
+    "lon": 77.7353813
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932319,
+   "center": {
+    "lat": 27.5627183,
+    "lon": 77.7471682
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932320,
+   "center": {
+    "lat": 27.5222618,
+    "lon": 77.7684624
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932321,
+   "center": {
+    "lat": 27.6717191,
+    "lon": 77.7338787
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932324,
+   "center": {
+    "lat": 27.8819602,
+    "lon": 77.6659036
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932326,
+   "center": {
+    "lat": 27.8718056,
+    "lon": 77.687719
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932328,
+   "center": {
+    "lat": 27.9781572,
+    "lon": 77.6099649
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932330,
+   "center": {
+    "lat": 27.9171073,
+    "lon": 77.6406588
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932331,
+   "center": {
+    "lat": 27.7224129,
+    "lon": 77.726685
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932333,
+   "center": {
+    "lat": 27.5778841,
+    "lon": 77.74817
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932335,
+   "center": {
+    "lat": 27.9054553,
+    "lon": 77.6482522
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932337,
+   "center": {
+    "lat": 27.5220641,
+    "lon": 77.768338
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932338,
+   "center": {
+    "lat": 27.6388414,
+    "lon": 77.7356547
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932340,
+   "center": {
+    "lat": 28.0161741,
+    "lon": 77.5945042
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932341,
+   "center": {
+    "lat": 27.6942807,
+    "lon": 77.7351353
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932343,
+   "center": {
+    "lat": 27.8961973,
+    "lon": 77.653914
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932345,
+   "center": {
+    "lat": 27.7004492,
+    "lon": 77.7351086
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932347,
+   "center": {
+    "lat": 27.5523813,
+    "lon": 77.7527657
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932348,
+   "center": {
+    "lat": 27.604843,
+    "lon": 77.7447141
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932352,
+   "center": {
+    "lat": 27.5456564,
+    "lon": 77.7559955
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932354,
+   "center": {
+    "lat": 28.0163653,
+    "lon": 77.5946663
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932355,
+   "center": {
+    "lat": 27.9784023,
+    "lon": 77.6101492
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932357,
+   "center": {
+    "lat": 27.704707,
+    "lon": 77.7337481
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932359,
+   "center": {
+    "lat": 27.9699242,
+    "lon": 77.6104874
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932362,
+   "center": {
+    "lat": 27.9053857,
+    "lon": 77.6485432
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932366,
+   "center": {
+    "lat": 27.6048825,
+    "lon": 77.7449459
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932371,
+   "center": {
+    "lat": 27.5458141,
+    "lon": 77.756189
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932374,
+   "center": {
+    "lat": 27.5627601,
+    "lon": 77.7473642
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932376,
+   "center": {
+    "lat": 27.6710844,
+    "lon": 77.7335704
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932377,
+   "center": {
+    "lat": 28.0095914,
+    "lon": 77.5967894
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932378,
+   "center": {
+    "lat": 27.7047144,
+    "lon": 77.7339803
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932380,
+   "center": {
+    "lat": 27.5022441,
+    "lon": 77.7802894
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932384,
+   "center": {
+    "lat": 27.8870941,
+    "lon": 77.6609262
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932451,
+   "center": {
+    "lat": 27.5345574,
+    "lon": 77.7606536
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 193932462,
+   "center": {
+    "lat": 27.5346475,
+    "lon": 77.7608334
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908934,
+   "center": {
+    "lat": 27.82618,
+    "lon": 77.7271975
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908935,
+   "center": {
+    "lat": 27.8506895,
+    "lon": 77.7164619
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908936,
+   "center": {
+    "lat": 27.8001711,
+    "lon": 77.7216361
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908938,
+   "center": {
+    "lat": 27.733971,
+    "lon": 77.7219228
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908939,
+   "center": {
+    "lat": 27.7868341,
+    "lon": 77.7180891
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908940,
+   "center": {
+    "lat": 27.8538561,
+    "lon": 77.7131878
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908941,
+   "center": {
+    "lat": 27.8201678,
+    "lon": 77.7265474
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908942,
+   "center": {
+    "lat": 27.7638153,
+    "lon": 77.7126497
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908943,
+   "center": {
+    "lat": 27.8264573,
+    "lon": 77.7274233
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908944,
+   "center": {
+    "lat": 27.756732,
+    "lon": 77.7130839
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908945,
+   "center": {
+    "lat": 27.7248614,
+    "lon": 77.7254654
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908946,
+   "center": {
+    "lat": 27.8308441,
+    "lon": 77.7270815
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908947,
+   "center": {
+    "lat": 27.8596194,
+    "lon": 77.707237
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908949,
+   "center": {
+    "lat": 27.7440198,
+    "lon": 77.717545
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908950,
+   "center": {
+    "lat": 27.8391758,
+    "lon": 77.7243491
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908951,
+   "center": {
+    "lat": 27.8582683,
+    "lon": 77.7083371
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908953,
+   "center": {
+    "lat": 27.7489041,
+    "lon": 77.7155317
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908954,
+   "center": {
+    "lat": 27.8084851,
+    "lon": 77.7234371
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908955,
+   "center": {
+    "lat": 27.8181425,
+    "lon": 77.7258185
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908956,
+   "center": {
+    "lat": 27.8451014,
+    "lon": 77.7210815
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908957,
+   "center": {
+    "lat": 27.8002034,
+    "lon": 77.7214218
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908958,
+   "center": {
+    "lat": 27.7766753,
+    "lon": 77.7158157
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908959,
+   "center": {
+    "lat": 27.756535,
+    "lon": 77.7129244
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908960,
+   "center": {
+    "lat": 27.8537146,
+    "lon": 77.7130299
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908961,
+   "center": {
+    "lat": 27.8584864,
+    "lon": 77.7084069
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908962,
+   "center": {
+    "lat": 27.7640908,
+    "lon": 77.7128874
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908964,
+   "center": {
+    "lat": 27.7489633,
+    "lon": 77.7157268
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908965,
+   "center": {
+    "lat": 27.8084588,
+    "lon": 77.723663
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908966,
+   "center": {
+    "lat": 27.8181077,
+    "lon": 77.726044
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908967,
+   "center": {
+    "lat": 27.845264,
+    "lon": 77.7212181
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908968,
+   "center": {
+    "lat": 27.850509,
+    "lon": 77.7163752
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908970,
+   "center": {
+    "lat": 27.776711,
+    "lon": 77.7156214
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908971,
+   "center": {
+    "lat": 27.733907,
+    "lon": 77.7217207
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908972,
+   "center": {
+    "lat": 27.7865753,
+    "lon": 77.7182488
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908973,
+   "center": {
+    "lat": 27.7246677,
+    "lon": 77.7257788
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908974,
+   "center": {
+    "lat": 27.830629,
+    "lon": 77.7268929
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908975,
+   "center": {
+    "lat": 27.8594948,
+    "lon": 77.7070758
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908976,
+   "center": {
+    "lat": 27.7442344,
+    "lon": 77.7176941
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908977,
+   "center": {
+    "lat": 27.839112,
+    "lon": 77.7241418
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 208908978,
+   "center": {
+    "lat": 27.8202313,
+    "lon": 77.7263219
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 223468501,
+   "center": {
+    "lat": 28.0391288,
+    "lon": 77.5926052
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 223468503,
+   "center": {
+    "lat": 28.0391679,
+    "lon": 77.5928694
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 305676873,
+   "center": {
+    "lat": 27.269183,
+    "lon": 78.065823
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 305676874,
+   "center": {
+    "lat": 27.2688675,
+    "lon": 78.0656207
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 378231984,
+   "center": {
+    "lat": 28.0259658,
+    "lon": 77.593688
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476558,
+   "center": {
+    "lat": 28.2734826,
+    "lon": 77.566592
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476559,
+   "center": {
+    "lat": 28.2737176,
+    "lon": 77.5667146
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476561,
+   "center": {
+    "lat": 28.2658584,
+    "lon": 77.5679151
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476563,
+   "center": {
+    "lat": 28.2658737,
+    "lon": 77.5681034
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476565,
+   "center": {
+    "lat": 28.2548811,
+    "lon": 77.5682541
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 465476567,
+   "center": {
+    "lat": 28.2548763,
+    "lon": 77.5680725
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 674527496,
+   "center": {
+    "lat": 28.0529589,
+    "lon": 77.5849262
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 674527497,
+   "center": {
+    "lat": 28.0527956,
+    "lon": 77.584729
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1080441587,
+   "center": {
+    "lat": 27.3053134,
+    "lon": 77.9940124
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1080441590,
+   "center": {
+    "lat": 27.3051367,
+    "lon": 77.9939111
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1181520214,
+   "center": {
+    "lat": 27.1361912,
+    "lon": 78.0931687
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "120",
+    "name": "Yamuna Expressway",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1181520215,
+   "center": {
+    "lat": 27.1360453,
+    "lon": 78.0933584
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "name": "Yamuna Expressway",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455942,
+   "center": {
+    "lat": 27.2769525,
+    "lon": 78.0595516
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455944,
+   "center": {
+    "lat": 27.2771501,
+    "lon": 78.0598534
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455947,
+   "center": {
+    "lat": 27.2833472,
+    "lon": 78.0516833
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455949,
+   "center": {
+    "lat": 27.2832752,
+    "lon": 78.0522082
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455954,
+   "center": {
+    "lat": 27.2637558,
+    "lon": 78.0748007
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "0",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455955,
+   "center": {
+    "lat": 27.2639037,
+    "lon": 78.0749262
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "level": "0",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455960,
+   "center": {
+    "lat": 27.2553163,
+    "lon": 78.0843236
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "level": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1280455962,
+   "center": {
+    "lat": 27.2554489,
+    "lon": 78.0844831
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "level": "0",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1287339131,
+   "center": {
+    "lat": 27.2928372,
+    "lon": 78.0412017
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1287339133,
+   "center": {
+    "lat": 27.292654,
+    "lon": 78.0408959
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289345724,
+   "center": {
+    "lat": 27.5129831,
+    "lon": 77.7740001
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1289345726,
+   "center": {
+    "lat": 27.513065,
+    "lon": 77.7741706
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "int_ref": "AH1",
+    "lanes": "3",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "Yamuna Expressway",
+    "name:ur": "جمنا ایکسپریس وے",
+    "oneway": "yes",
+    "surface": "concrete",
+    "toll": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247703,
+   "center": {
+    "lat": 28.1718854,
+    "lon": 77.5710626
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247704,
+   "center": {
+    "lat": 28.1720555,
+    "lon": 77.5709998
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247709,
+   "center": {
+    "lat": 28.1755221,
+    "lon": 77.5758741
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247710,
+   "center": {
+    "lat": 28.1754232,
+    "lon": 77.5759892
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247731,
+   "center": {
+    "lat": 28.1712567,
+    "lon": 77.567626
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1429247732,
+   "center": {
+    "lat": 28.1714348,
+    "lon": 77.5675769
+   },
+   "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "layer": "1",
+    "name": "Ghaziabad East-Greater Noida-Jewar Airport East Road",
+    "oneway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4030165594,
+   "lat": 28.0354633,
+   "lon": 77.5984586,
+   "tags": {
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4442522690,
+   "lat": 28.4627177,
+   "lon": 77.5065201,
+   "tags": {
+    "amenity": "fuel",
+    "name": "Bharat Petrolium",
+    "opening_hours": "24/7",
+    "phone": "1800224344",
+    "website": "https://www.bharatpetroleum.com/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4462891695,
+   "lat": 28.1478934,
+   "lon": 77.5732926,
+   "tags": {
+    "amenity": "fuel",
+    "check_date": "2025-02-22",
+    "name:en": "Gas Station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4913004323,
+   "lat": 28.1473004,
+   "lon": 77.5735018,
+   "tags": {
+    "amenity": "restaurant",
+    "name:en": "subway"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5167037325,
+   "lat": 28.1087168,
+   "lon": 77.5748703,
+   "tags": {
+    "amenity": "fast_food",
+    "check_date": "2025-02-22"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5169462144,
+   "lat": 28.119041,
+   "lon": 77.5746485,
+   "tags": {
+    "amenity": "fast_food"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6286948273,
+   "lat": 27.72217,
+   "lon": 77.7352828,
+   "tags": {
+    "amenity": "fuel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6286948274,
+   "lat": 27.7297438,
+   "lon": 77.7366668,
+   "tags": {
+    "amenity": "fuel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6297117528,
+   "lat": 27.3470355,
+   "lon": 77.8720057,
+   "tags": {
+    "amenity": "fuel"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9557071217,
+   "lat": 28.1473096,
+   "lon": 77.5728448,
+   "tags": {
+    "addr:floor": "G",
+    "addr:postcode": "203135",
+    "addr:street": "35 KM Stone Yamuna Expressway, Sabota Mustafabad, Noida, Uttar Pradesh",
+    "amenity": "fuel",
+    "check_date": "2025-02-22",
+    "fuel:cng": "yes",
+    "fuel:diesel": "yes",
+    "fuel:petrol": "yes",
+    "level": "0",
+    "name": "इंडीयन आयल",
+    "name:en": "Indian Oil",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "self_service": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10718947851,
+   "lat": 28.4973861,
+   "lon": 77.3942487,
+   "tags": {
+    "addr:city": "Noida",
+    "addr:housenumber": "HL 04",
+    "addr:postcode": "201304",
+    "addr:street": "Near Wazidpur Barat Ghar, Sector 135",
+    "amenity": "cafe",
+    "cuisine": "indian;sandwich;kebab;ice_cream;dessert;chicken;regional;coffee_shop",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Cafe High Octane",
+    "outdoor_seating": "yes",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10763387175,
+   "lat": 28.5007264,
+   "lon": 77.4093833,
+   "tags": {
+    "addr:place": "sector 142",
+    "amenity": "cafe",
+    "name": "Alma cafe & bakery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11752969063,
+   "lat": 27.2231623,
+   "lon": 78.1101533,
+   "tags": {
+    "amenity": "fuel",
+    "brand": "Reliance",
+    "name": "Reliance Petrol Pump",
+    "operator": "Reliance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11880505412,
+   "lat": 27.6543207,
+   "lon": 77.7332309,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Magic Foodzone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11880641874,
+   "lat": 27.1438933,
+   "lon": 78.0833007,
+   "tags": {
+    "amenity": "fuel",
+    "brand": "HP"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11880758910,
+   "lat": 27.3036373,
+   "lon": 77.9972047,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Magic Food zone"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11880927010,
+   "lat": 28.3187281,
+   "lon": 77.5517357,
+   "tags": {
+    "amenity": "fuel",
+    "brand": "indian Oil",
+    "compressed_air": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12608574360,
+   "lat": 28.1084381,
+   "lon": 77.5747853,
+   "tags": {
+    "addr:floor": "G",
+    "amenity": "restaurant",
+    "check_date": "2025-02-22",
+    "cuisine": "indian",
+    "level": "0",
+    "name": "Shiva Dhaba"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12697358622,
+   "lat": 28.4971108,
+   "lon": 77.4263968,
+   "tags": {
+    "addr:city": "Noida",
+    "addr:district": "Gautam Buddh Nagar",
+    "addr:housenumber": "JH-40",
+    "addr:postcode": "201304",
+    "addr:street": "Sector-143 B",
+    "air_conditioning": "yes",
+    "amenity": "cafe",
+    "capacity": "70",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Cafe Nifraam",
+    "opening_hours": "Mo-Su 12:00-23:00",
+    "outdoor_seating": "yes",
+    "toilets": "yes",
+    "website": "https://www.instagram.com/cafenifraam/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13076227271,
+   "lat": 28.462179,
+   "lon": 77.4900551,
+   "tags": {
+    "amenity": "fast_food",
+    "name": "Mother Dairy"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13627162393,
+   "lat": 28.5066488,
+   "lon": 77.4096556,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "South Indian",
+    "delivery": "yes",
+    "fixme": "Freeform tag `cuisine` used, to be doublechecked",
+    "highchair": "no",
+    "indoor_seating": "yes",
+    "name": "Simply South",
+    "outdoor_seating": "no",
+    "phone": "+91 99900 68426",
+    "reservation": "no",
+    "smoking": "no",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13654103184,
+   "lat": 28.4568353,
+   "lon": 77.4993846,
+   "tags": {
+    "addr:city": "Greater Noida",
+    "addr:district": "Gautam Buddha Nagar district",
+    "addr:full": "Expo Plaza, Plot No C/03/04, near India Expo Mart Circle, Block A, Knowledge Park II",
+    "addr:postcode": "201310",
+    "amenity": "fast_food",
+    "brand": "Burger King",
+    "brand:wikidata": "Q177054",
+    "check_date": "2026-09-02",
+    "cuisine": "burger",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "drive_through": "yes",
+    "location": "Chroma - Noida Expo Plaza",
+    "name": "Burger King",
+    "opening_hours": "Mo-Su 11:00-23:00",
+    "parking": "yes",
+    "phone": "09717049095",
+    "takeaway": "yes",
+    "website": "https://stores.burgerking.in/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13664263044,
+   "lat": 28.5114673,
+   "lon": 77.4036053,
+   "tags": {
+    "amenity": "restaurant",
+    "name": "The Coach"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13699288826,
+   "lat": 28.4310143,
+   "lon": 77.5036466,
+   "tags": {
+    "amenity": "restaurant",
+    "cuisine": "indian;north_indian",
+    "diet:non-vegetarian": "yes",
+    "diet:vegetarian": "yes",
+    "name": "Kake Da Hotel Greater Noida"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14108393901,
+   "lat": 28.473058,
+   "lon": 77.515568,
+   "tags": {
+    "addr:street": "Shree Krishan Estates Greater Noida & Yamuna Expressway",
+    "amenity": "restaurant",
+    "name": "Domino's Pizza",
+    "opening_hours": "24/7",
+    "self_service": "only",
+    "website": "https://www.dominos.co.in/"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14495496530,
+   "lat": 28.4584003,
+   "lon": 77.4993965,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Blue Tokai Coffee Roasters",
+    "cuisine": "coffee_shop",
+    "delivery": "yes",
+    "name": "Blue Tokai Coffee Roasters",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14495496611,
+   "lat": 28.4584386,
+   "lon": 77.4993152,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Third Wave Coffee Roasters",
+    "cuisine": "coffee_shop",
+    "delivery": "yes",
+    "name": "Third Wave Coffee Roasters",
+    "takeaway": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14495496726,
+   "lat": 28.4591819,
+   "lon": 77.499912,
+   "tags": {
+    "amenity": "restaurant",
+    "bar": "yes",
+    "name": "Delulu"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14495496869,
+   "lat": 28.4584194,
+   "lon": 77.4993573,
+   "tags": {
+    "amenity": "cafe",
+    "brand": "Chaayos",
+    "cuisine": "tea",
+    "name": "Chaayos",
+    "takeaway": "yes"
+   }
+  }
+ ]
+}
