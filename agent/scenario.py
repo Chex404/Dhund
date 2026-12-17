@@ -123,7 +123,10 @@ def _classify(tags):
     return None
 
 
-def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km=2.0, merge_km=0.5):
+MERGE_KM = {"toll_plaza": 1.0, "interchange": 2.0, "bridge": 0.3}
+
+
+def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km=2.0):
     raw = []
     for e in (overpass or {}).get("elements", []):
         tags = e.get("tags", {})
@@ -133,8 +136,17 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
         if kind and lat is not None:
             raw.append({"id": f"{e['type']}/{e['id']}", "type": kind,
                         "name": tags.get("name:en") or tags.get("name") or tags.get("ref"), "lat": lat, "lon": lon})
+    labels = []
     for i, h in enumerate((manual or {}).get("hazards", [])):
-        raw.append({"id": f"manual/{i}", **h})
+        (labels if h.get("label_only") else raw).append({"id": f"manual/{i}", **h})
+
+    # Keep only names that read well when spoken: "Jewar Toll Plaza", "Jewar interchange".
+    for h in raw:
+        n = h.get("name")
+        if n and h["type"] == "toll_plaza" and "toll" not in n.lower():
+            h["name"] = None
+        elif n and h["type"] == "interchange" and not any(w in n.lower() for w in ("interchange", "junction")):
+            h["name"] = f"{n} interchange"
 
     placed = []
     for h in raw:
@@ -146,10 +158,16 @@ def place_hazards(rt: Route, overpass, manual, max_offset_km=0.5, food_offset_km
     out = []
     for h in placed:
         prev = next((o for o in reversed(out) if o["type"] == h["type"]), None)
-        if h["type"] in ROAD_HAZARDS and prev and h["km"] - prev["km"] < merge_km:
+        if h["type"] in ROAD_HAZARDS and prev and h["km"] - prev["km"] < MERGE_KM.get(h["type"], 0.5):
             prev["name"] = prev["name"] or h["name"]
             continue
         out.append(h)
+    for lab in labels:
+        km, _ = rt.project((lab["lon"], lab["lat"]))
+        near = sorted((o for o in out if o["type"] == lab["type"] and abs(o["km"] - km) < 1.5),
+                      key=lambda o: abs(o["km"] - km))
+        if near:
+            near[0]["name"] = lab["name"]
     return out
 
 

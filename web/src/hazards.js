@@ -39,7 +39,7 @@ function classify(tags) {
 // Turn Overpass output plus hand-added hazards into a sorted list placed on the route.
 // Features further than maxOffsetKm from the route are dropped; road hazards of the
 // same type closer than mergeKm are merged (a toll plaza is many booth nodes).
-export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodOffsetKm = 2, mergeKm = 0.5 } = {}) {
+export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodOffsetKm = 2, mergeKm = { toll_plaza: 1, interchange: 2, bridge: 0.3 } } = {}) {
   const raw = [];
   for (const e of overpass?.elements ?? []) {
     const tags = e.tags ?? {};
@@ -48,7 +48,15 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
     if (!type || lat == null) continue;
     raw.push({ id: `${e.type}/${e.id}`, type, name: tags.name || tags['name:en'] || tags.ref || null, lat, lon });
   }
-  for (const [i, h] of (manual?.hazards ?? []).entries()) raw.push({ id: `manual/${i}`, ...h });
+  const labels = [];
+  for (const [i, h] of (manual?.hazards ?? []).entries()) (h.label_only ? labels : raw).push({ id: `manual/${i}`, ...h });
+
+  // Keep only names that read well when spoken: "Jewar Toll Plaza", "Jewar interchange".
+  for (const h of raw) {
+    if (!h.name) continue;
+    if (h.type === 'toll_plaza' && !/toll/i.test(h.name)) h.name = null;
+    else if (h.type === 'interchange' && !/interchange|junction/i.test(h.name)) h.name = `${h.name} interchange`;
+  }
 
   const placed = [];
   for (const h of raw) {
@@ -61,11 +69,17 @@ export function placeHazards(route, overpass, manual, { maxOffsetKm = 0.5, foodO
   const out = [];
   for (const h of placed) {
     const prev = out.findLast((o) => o.type === h.type);
-    if (ROAD_HAZARDS.has(h.type) && prev && h.km - prev.km < mergeKm) {
+    if (ROAD_HAZARDS.has(h.type) && prev && h.km - prev.km < (mergeKm[h.type] ?? 0.5)) {
       if (!prev.name && h.name) prev.name = h.name;
       continue;
     }
     out.push(h);
+  }
+  for (const l of labels) {
+    const { km } = projectToRoute(route, [l.lon, l.lat]);
+    const near = out.filter((o) => o.type === l.type && Math.abs(o.km - km) < 1.5)
+      .sort((a, b) => Math.abs(a.km - km) - Math.abs(b.km - km))[0];
+    if (near) near.name = l.name;
   }
   return out;
 }
@@ -74,13 +88,18 @@ const roundKm = (d) => (d < 1 ? `${Math.round(d * 10) * 100} metres` : `${Math.r
 
 // Stateful engine: call tick(carKm) on every scenario step; it returns new
 // warnings once each, as { id, text, speedKmh, level }.
+// Only toll plazas and interchanges are spoken (the expressway has a bridge
+// every few hundred metres). Road-hazard warnings keep minGapKm apart so the
+// driver is not talked at constantly; fog-zone warnings always go through.
 export class HazardEngine {
-  constructor({ hazards, profile, table, lookaheadKm = 3, fogLeadKm = 5, warnBelowM = 500 }) {
-    Object.assign(this, { hazards, profile, table, lookaheadKm, fogLeadKm, warnBelowM });
-    this.warned = new Set();
+  constructor({ hazards, profile, table, lookaheadKm = 3, fogLeadKm = 5, warnBelowM = 500,
+                minGapKm = 2, spokenTypes = ['toll_plaza', 'interchange'] }) {
+    Object.assign(this, { hazards, profile, table, lookaheadKm, fogLeadKm, warnBelowM, minGapKm });
+    this.spoken = new Set(spokenTypes);
+    this.reset();
   }
 
-  reset() { this.warned.clear(); }
+  reset() { this.warned = new Set(); this.lastKm = -Infinity; }
 
   tick(carKm) {
     const parts = [];
@@ -101,8 +120,10 @@ export class HazardEngine {
       }
     }
 
+    const fogSpoken = parts.length > 0;
     for (const h of this.hazards) {
-      if (!ROAD_HAZARDS.has(h.type) || this.warned.has(h.id)) continue;
+      if (!this.spoken.has(h.type) || this.warned.has(h.id)) continue;
+      if (!fogSpoken && carKm - this.lastKm < this.minGapKm) break;
       const d = h.km - carKm;
       if (d <= 0 || d > this.lookaheadKm) continue;
       const vis = visibilityAt(h.km, this.profile);
@@ -110,10 +131,12 @@ export class HazardEngine {
       this.warned.add(h.id);
       const row = safeSpeed(vis, this.table);
       note(row);
-      parts.push(`${LABEL[h.type]} in ${roundKm(d)}, visibility ${vis} metres. Keep to ${row.speed_kmh}.`);
+      parts.push(`${h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : LABEL[h.type]} in ${roundKm(d)}, visibility ${vis} metres. Keep to ${row.speed_kmh}.`);
+      break; // one road hazard per warning
     }
 
     if (!parts.length) return [];
+    this.lastKm = carKm;
     return [{ id: `w/${carKm.toFixed(1)}`, text: parts.join(' '), speedKmh: speed, level }];
   }
 }

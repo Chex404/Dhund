@@ -1,35 +1,35 @@
 {
- "_note": "Scripted fog for the Delhi to Agra demo, by km along the route from Delhi. Visibility in metres. Gaps between zones use clear_visibility_m. Zones ramp linearly over ramp_km at each edge.",
+ "_note": "Scripted fog for the Delhi to Agra demo, by km along the route from Delhi on data/scenario/route.geojson (213 km via the Yamuna Expressway). Mant toll plaza is at km 135, Mathura interchange at km 150, Agra toll plaza at km 190. Visibility in metres. Gaps between zones use clear_visibility_m. Zones ramp linearly over ramp_km at each edge.",
  "clear_visibility_m": 2000,
  "ramp_km": 3,
  "zones": [
   {
    "name": "Greater Noida patches",
-   "from_km": 35,
-   "to_km": 55,
-   "visibility_m": 400,
-   "place": "Greater Noida"
+   "place": "Greater Noida",
+   "from_km": 40,
+   "to_km": 56,
+   "visibility_m": 400
   },
   {
    "name": "Jewar",
-   "from_km": 80,
-   "to_km": 95,
-   "visibility_m": 180,
-   "place": "Jewar"
+   "place": "Jewar",
+   "from_km": 72,
+   "to_km": 82,
+   "visibility_m": 180
   },
   {
    "name": "Mathura dense fog",
-   "from_km": 150,
-   "to_km": 185,
-   "visibility_m": 50,
-   "place": "Mathura"
+   "place": "Mathura",
+   "from_km": 128,
+   "to_km": 155,
+   "visibility_m": 50
   },
   {
    "name": "Agra approach",
-   "from_km": 200,
-   "to_km": 215,
-   "visibility_m": 250,
-   "place": "Agra"
+   "place": "Agra",
+   "from_km": 185,
+   "to_km": 200,
+   "visibility_m": 250
   }
  ]
 }

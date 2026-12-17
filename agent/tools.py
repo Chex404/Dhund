@@ -51,7 +51,7 @@ def get_conditions_ahead(km_ahead: float = 30) -> dict:
              for z in sc.fog_profile()["zones"] if z["to_km"] > car and z["from_km"] < car + km_ahead]
     road = [{"type": sc.LABEL[h["type"]], "name": h.get("name"), "in_km": round(h["km"] - car, 1),
              "visibility_m": sc.visibility_at(h["km"])}
-            for h in sc.hazards() if h["type"] in sc.ROAD_HAZARDS and 0 < h["km"] - car <= km_ahead]
+            for h in sc.hazards() if h["type"] in ("toll_plaza", "interchange") and 0 < h["km"] - car <= km_ahead]
     return {"car_km_from_delhi": round(car, 1), "km_to_destination": round(total - car, 1) if total else None,
             "visibility_now_m": sc.visibility_at(car), "worst_ahead": worst,
             "fog_zones_ahead": zones, "road_hazards_ahead": road[:8]}

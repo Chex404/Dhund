@@ -33,8 +33,8 @@ test('safe speed table', () => {
 
 test('fog profile visibility with ramps', () => {
   assert.equal(visibilityAt(10, profile), 2000);
-  assert.equal(visibilityAt(160, profile), 50);
-  const mid = visibilityAt(148.5, profile);
+  assert.equal(visibilityAt(140, profile), 50);
+  const mid = visibilityAt(126.5, profile);
   assert.ok(mid > 50 && mid < 2000, `ramp ${mid}`);
 });
 
@@ -54,7 +54,7 @@ test('placeHazards merges booths, drops far ones, keeps food wider', () => {
 
 test('engine: fog zone warned once, toll in fog warned with speed', () => {
   const hazards = [
-    { id: 't1', type: 'toll_plaza', km: 162 },
+    { id: "t1", type: "toll_plaza", km: 140 },
     { id: 't2', type: 'toll_plaza', km: 20 },   // clear, no warning
   ];
   const eng = new HazardEngine({ hazards, profile, table });
