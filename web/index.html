@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dhund · fog co-pilot</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header class="brand">
+    <span class="logo">Dhund</span>
+    <span class="tag">hands-free fog co-pilot · Delhi → Agra, Yamuna Expressway (replay)</span>
+  </header>
+
+  <section class="hud" aria-live="polite">
+    <div class="speed"><span id="speed">--</span><small>km/h advised</small></div>
+    <div class="stat"><small>Visibility</small><span id="vis">--</span></div>
+    <div class="stat"><small>From Delhi</small><span id="km">0</span></div>
+    <div class="stat"><small>To Agra</small><span id="left">--</span></div>
+    <div class="level" id="level">clear</div>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <button id="play" class="btn">▶ Start drive</button>
+      <label>Speed
+        <select id="rate">
+          <option value="60" selected>60×</option>
+          <option value="120">120×</option>
+          <option value="240">240×</option>
+        </select>
+      </label>
+      <label class="grow">Jump to km <input id="seek" type="range" min="0" max="213" step="1" value="0"></label>
+    </div>
+
+    <div class="ask">
+      <button id="talk" class="talk" title="Hold Space or tap to talk">🎙 Ask Dhund</button>
+      <form id="typed"><input id="q" placeholder="or type: How bad is it near Agra?" autocomplete="off"><button class="btn">Ask</button></form>
+    </div>
+
+    <ol id="log" class="log"></ol>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./config.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
