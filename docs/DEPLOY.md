@@ -4,7 +4,35 @@ Region: **Asia Pacific (Sydney) ap-southeast-2**. Everything here is on the AWS 
 You need no tools on your laptop: CloudShell, a terminal inside the AWS console,
 already has the AWS and SAM command-line tools and your login.
 
-## 1. Lambdas and API (about 10 minutes)
+## 1a. From a Windows laptop (use this while CloudShell says "account verification is in progress")
+
+One-time setup, in PowerShell:
+
+1. Install the AWS CLI: `winget install -e --id Amazon.AWSCLI`
+2. Install the SAM CLI: `winget install -e --id Amazon.SAM-CLI`
+3. Close PowerShell, open a new one, and check: `aws --version` (needs 2.32 or newer) and `sam --version`.
+4. Sign in with your console login, no access keys: `aws login --region ap-southeast-2`
+   A browser tab opens; pick your AWS account and approve. The sign-in lasts up to 12 hours; run it again when it expires.
+5. Check it worked: `aws sts get-caller-identity` prints your account number.
+
+Deploy, from the `dhund` folder:
+
+```
+git pull
+python scripts/prepare_build.py
+cd infra
+sam deploy --guided --region ap-southeast-2
+```
+
+Answer the questions as in the table below, then continue from step 5 of section 1.
+
+If `sam deploy` says it can't find credentials, run this once in the same window and try again:
+
+```
+aws configure export-credentials --format powershell | Invoke-Expression
+```
+
+## 1. Lambdas and API from CloudShell (about 10 minutes)
 
 1. Sign in to the AWS console. In the top-right region menu, pick **Asia Pacific (Sydney)**.
 2. Click the CloudShell icon (a `>_` box) in the top bar. Wait for the prompt.
