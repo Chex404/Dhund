@@ -180,6 +180,7 @@ function step() {
   state.speedKmh = kmh;
   state.km = Math.min(route.totalKm, state.km + (kmh / 3600) * state.rate * (TICK_MS / 1000));
   state.simSec += state.rate * (TICK_MS / 1000);
+  if (state.driver === 'obey') state.speedKmh = Math.min(CRUISE_KMH, advisedKmh());   // already slowing for the new spot
   onMoved(state.rate * (TICK_MS / 1000));
 }
 
