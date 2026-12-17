@@ -193,7 +193,11 @@ const OVER_KMH = 5, SETTLE_MS = 800, REPEAT_MS = 45000;
 const over = { saidAt: -Infinity, saidAdv: Infinity, adv: null, since: 0 };
 function checkOverspeed() {
   const adv = advisedKmh();
-  if (state.speedKmh <= adv + OVER_KMH) { over.saidAdv = Infinity; over.adv = null; return; }
+  if (state.speedKmh <= adv + OVER_KMH) {
+    over.adv = null;
+    if (Date.now() - over.saidAt > REPEAT_MS) over.saidAdv = Infinity;   // a new episode later starts fresh
+    return;
+  }
   if (adv !== over.adv) { over.adv = adv; over.since = Date.now(); }     // advice changed: let it settle
   if (Date.now() - over.since < SETTLE_MS) return;
   const dropped = adv < over.saidAdv;
@@ -212,8 +216,17 @@ function onMoved(simSeconds) {
     // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
     if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
     recent.set(w.text, Date.now());
-    log('warn', w.text); showSay(w.text);
-    speak(w.text, { priority: 'warning', stale: () => state.km >= w.untilKm }); lastSpokeAt = Date.now();
+    let text = w.text;
+    // Too fast for this advice? Say so in the same line, and count it as the overspeed warning.
+    // (A replay driver who obeys Dhund is about to slow down, so not for them.)
+    if (w.speedKmh != null && (state.gps || state.driver !== 'obey') && state.speedKmh > w.speedKmh + OVER_KMH
+        && (w.speedKmh < over.saidAdv || Date.now() - over.saidAt > REPEAT_MS)) {
+      text += ` ${line('youAre', { you: Math.round(state.speedKmh) })}`;
+      over.saidAt = Date.now(); over.saidAdv = w.speedKmh;
+    }
+    log('warn', text); showSay(text);
+    // Dropped if the car is already well past it by the time its turn comes.
+    speak(text, { priority: 'warning', stale: () => state.km >= w.untilKm + 1 }); lastSpokeAt = Date.now();
   }
   checkOverspeed();
   if (isSpeaking()) lastSpokeAt = Date.now();
