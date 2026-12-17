@@ -33,7 +33,7 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
     card.hidden = true;
     active = null;
     log('dhund', text);
-    speak(text, { urgent: true });
+    speak(text, { priority: 'info' });
     onDone?.(kind);
   };
 
@@ -53,7 +53,7 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
 
   const q = `${lead ? `${lead} ` : ''}${line('checkQ')}`;
   log('warn', q);
-  speak(q, { urgent: true });
+  speak(q, { priority: 'critical' });
   // Keep listening until answered or the countdown ends. Wait for the question to be spoken first.
   await new Promise((r) => setTimeout(r, 2500 + lead.length * 60));
   while (!resolved) {
@@ -85,6 +85,6 @@ export async function alertFamily(reason, where, log) {
   }
   const text = line(ok ? 'alerted' : API() ? 'alertFailed' : 'alertDemo');
   log('warn', text);
-  speak(text, { urgent: true });
+  speak(text, { priority: 'critical' });
   return ok;
 }

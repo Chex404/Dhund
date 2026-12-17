@@ -173,7 +173,8 @@ function step() {
     // Dragging the slider re-arms warnings; never say the same line twice within 30 s.
     if (Date.now() - (recent.get(w.text) ?? -Infinity) < 30000) continue;
     recent.set(w.text, Date.now());
-    log('warn', w.text); showSay(w.text); speak(w.text, { urgent: true }); lastSpokeAt = Date.now();
+    log('warn', w.text); showSay(w.text);
+    speak(w.text, { priority: 'warning', stale: () => state.km >= w.untilKm }); lastSpokeAt = Date.now();
   }
   if (isSpeaking()) lastSpokeAt = Date.now();
   maybeCheckIn(state.rate * (TICK_MS / 1000));
@@ -276,7 +277,8 @@ async function pollStopped() {
     if (d > 0 && d <= STOP_WARN_KM && !warnedStops.has(o.id)) {
       warnedStops.add(o.id);
       const text = line('stoppedAhead', { d: dist(d), speed: STOP_KMH });
-      log('warn', text); showSay(text); speak(text, { urgent: true }); lastSpokeAt = Date.now();
+      log('warn', text); showSay(text);
+      speak(text, { priority: 'critical', stale: () => state.km >= o.car_km }); lastSpokeAt = Date.now();
     }
   }
   render();

@@ -4,42 +4,70 @@
 import { getLang, speechLang } from './i18n.js';
 
 const API = () => (window.DHUND_CONFIG?.API_URL || '').replace(/\/$/, '');
+// Spoken lines wait in a priority queue:
+//   critical: a stopped vehicle ahead, the check-in, family alerts. Cuts off a lower line.
+//   warning:  fog and road warnings.
+//   info:     answers and confirmations.
+// Same priority plays first-come first-served. A line is dropped if it goes
+// stale before its turn: stale() says so (e.g. the car passed the toll), or it
+// waited longer than maxAgeMs.
+const RANK = { critical: 0, warning: 1, info: 2 };
 const queue = [];
-let playing = false;
+let current = null;          // { item, stop }
+let seq = 0;
 
-export const isSpeaking = () => playing || queue.length > 0;
+export const isSpeaking = () => !!current || queue.length > 0;
 
-export function speak(text, { urgent = false, lang = speechLang() } = {}) {
-  const item = { text, lang };
-  if (urgent) queue.unshift(item); else queue.push(item);
-  if (!playing) next();
+export function speak(text, { priority, urgent = false, stale = null, maxAgeMs, lang = speechLang() } = {}) {
+  priority = priority ?? (urgent ? 'warning' : 'info');
+  const item = { text, lang, priority, rank: RANK[priority] ?? 2, stale, seq: seq++, at: Date.now(),
+                 maxAgeMs: maxAgeMs ?? (priority === 'info' ? 60000 : 20000) };
+  queue.push(item);
+  queue.sort((a, b) => a.rank - b.rank || a.seq - b.seq);
+  if (current && item.rank === 0 && current.item.rank > 0) {
+    queue.unshift(current.item);         // say it again afterwards, if it's still worth saying
+    queue.sort((a, b) => a.rank - b.rank || a.seq - b.seq);
+    current.stop();
+  } else if (!current) next();
 }
+
+const isStale = (it) => Date.now() - it.at > it.maxAgeMs || (it.stale && it.stale());
 
 async function next() {
-  const item = queue.shift();
-  if (!item) { playing = false; return; }
-  playing = true;
+  let item;
+  while ((item = queue.shift()) && isStale(item)) console.info('dropped stale line:', item.text);
+  if (!item) { current = null; return; }
+  const me = { item };
+  me.stop = () => { me.stopped = true; current = null; next(); };   // replaced once audio starts
+  current = me;
   try {
-    if (API()) await playPolly(item); else await playBrowser(item);
+    if (API()) await playPolly(item, me); else await playBrowser(item, me);
   } catch (e) {
-    console.warn('speak failed, using browser voice', e);
-    try { await playBrowser(item); } catch {}
+    if (current === me && !me.stopped) {
+      console.warn('speak failed, using browser voice', e);
+      try { await playBrowser(item, me); } catch {}
+    }
   }
-  next();
+  if (current === me) { current = null; next(); }
 }
 
-async function playPolly({ text, lang }) {
+async function playPolly({ text, lang }, me) {
   const r = await fetch(`${API()}/speak`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
   });
   if (!r.ok) throw new Error(`speak ${r.status}`);
   const { audio } = await r.json();
+  if (me.stopped) return;
   const el = new Audio(`data:audio/mpeg;base64,${audio}`);
-  await new Promise((res, rej) => { el.onended = res; el.onerror = rej; el.play().catch(rej); });
+  await new Promise((res, rej) => {
+    me.stop = () => { me.stopped = true; el.pause(); res(); current = null; next(); };
+    el.onended = res; el.onerror = rej; el.play().catch(rej);
+  });
 }
 
-function playBrowser({ text, lang }) {
+function playBrowser({ text, lang }, me) {
   return new Promise((res) => {
+    me.stop = () => { me.stopped = true; speechSynthesis.cancel(); res(); current = null; next(); };
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     const v = speechSynthesis.getVoices().find((v) => v.lang === lang);

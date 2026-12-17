@@ -108,7 +108,7 @@ export class HazardEngine {
 
   tick(carKm) {
     const parts = [];
-    let speed = null, level = 'clear';
+    let speed = null, level = 'clear', untilKm = Infinity;
     const note = (row) => {
       if (speed === null || row.speed_kmh < speed) { speed = row.speed_kmh; level = row.level; }
     };
@@ -118,6 +118,7 @@ export class HazardEngine {
       if (this.warned.has(id) || z.visibility_m > this.warnBelowM) continue;
       if (carKm >= z.from_km - this.fogLeadKm && carKm < z.to_km) {
         this.warned.add(id);
+        untilKm = Math.min(untilKm, z.to_km);
         const row = safeSpeed(z.visibility_m, this.table);
         note(row);
         const custom = getLang() === 'hi' ? z.warning_hi ?? z.warning : z.warning;
@@ -136,6 +137,7 @@ export class HazardEngine {
       if (vis > this.warnBelowM) continue;
       if (h.type === 'interchange' && vis > this.interchangeBelowM) continue;   // only worth a word in thick fog
       this.warned.add(h.id);
+      untilKm = Math.min(untilKm, h.km);
       const row = safeSpeed(vis, this.table);
       note(row);
       const name = h.name && h.type !== 'bridge' ? h.name.replace(/^./, (c) => c.toUpperCase()) : line(h.type);
@@ -147,6 +149,6 @@ export class HazardEngine {
 
     if (!parts.length) return [];
     this.lastKm = carKm;
-    return [{ id: `w/${carKm.toFixed(1)}`, text: parts.join(' '), speedKmh: speed, level }];
+    return [{ id: `w/${carKm.toFixed(1)}`, text: parts.join(' '), speedKmh: speed, level, untilKm }];
   }
 }
