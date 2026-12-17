@@ -90,16 +90,17 @@ function render() {
   // A stopped car just ahead caps the speed too.
   const row = stopCap() < fogRow.speed_kmh ? { ...fogRow, speed_kmh: stopCap(), level: 'severe' } : fogRow;
   $('speed').textContent = row.speed_kmh;
-  const over = state.speedKmh > row.speed_kmh + OVER_KMH;
+  const isOver = state.speedKmh > row.speed_kmh + OVER_KMH;
   for (const id of ['you', 'd-you']) {
-    $(id).textContent = state.playing || state.gps ? `${Math.round(state.speedKmh)} km/h` : '--';
-    $(id).classList.toggle('over', over && (state.playing || !!state.gps));
+    $(id).textContent = state.speedKmh > 0 ? `${Math.round(state.speedKmh)} km/h` : '--';
+    $(id).classList.toggle('over', isOver);
   }
   $('vis').textContent = vis >= 2000 ? '2 km+' : `${vis} m`;
-  $('km').textContent = `${state.km.toFixed(1)} km`;
+  const offRoute = state.gps && !(state.gps.offKm <= OFF_ROUTE_KM);
+  $('km').textContent = offRoute ? '--' : `${state.km.toFixed(1)} km`;
   $('clock').textContent = clock();
   renderDrive(vis, row);
-  $('left').textContent = `${(route.totalKm - state.km).toFixed(0)} km`;
+  $('left').textContent = offRoute ? '--' : `${(route.totalKm - state.km).toFixed(0)} km`;
   $('level').textContent = levelLabel(row.label);
   $('level').dataset.level = row.level;
   $('seek').value = state.km;
@@ -185,17 +186,23 @@ function step() {
 }
 
 // "You're at 70. Slow to 30." when the car is well over the advised speed.
-const OVER_KMH = 5, OVER_EVERY_MS = 20000;
-let lastOverAt = -Infinity, lastOverAdv = Infinity;
+// Said when the car first goes over, or when the advice drops further, once the
+// advice has held for SETTLE_MS (so a fog ramp of 80, 60, 40 gives one line, not three).
+// While still over, it repeats only every REPEAT_MS. Only the latest advice is ever spoken.
+const OVER_KMH = 5, SETTLE_MS = 800, REPEAT_MS = 45000;
+const over = { saidAt: -Infinity, saidAdv: Infinity, adv: null, since: 0 };
 function checkOverspeed() {
   const adv = advisedKmh();
-  if (state.speedKmh <= adv + OVER_KMH) { lastOverAdv = Infinity; return; }
-  // Repeat every 20 s while still too fast, or at once when the advice drops further.
-  if (Date.now() - lastOverAt < OVER_EVERY_MS && adv >= lastOverAdv) return;
-  lastOverAt = Date.now(); lastOverAdv = adv;
+  if (state.speedKmh <= adv + OVER_KMH) { over.saidAdv = Infinity; over.adv = null; return; }
+  if (adv !== over.adv) { over.adv = adv; over.since = Date.now(); }     // advice changed: let it settle
+  if (Date.now() - over.since < SETTLE_MS) return;
+  const dropped = adv < over.saidAdv;
+  if (!dropped && Date.now() - over.saidAt < REPEAT_MS) return;
+  over.saidAt = Date.now(); over.saidAdv = adv;
   const text = line('overspeed', { you: Math.round(state.speedKmh), speed: adv });
   log('warn', text); showSay(text);
-  speak(text, { priority: 'warning', maxAgeMs: 8000, stale: () => state.speedKmh <= advisedKmh() + OVER_KMH });
+  speak(text, { priority: 'warning', key: 'overspeed', maxAgeMs: 8000,
+                stale: () => advisedKmh() !== adv || state.speedKmh <= adv + OVER_KMH });
   lastSpokeAt = Date.now();
 }
 
@@ -234,7 +241,12 @@ function stop() {
 
 $('play').onclick = () => (state.playing ? stop() : play());
 $('rate').onchange = (e) => { state.rate = +e.target.value; };
-$('driver').onchange = (e) => { state.driver = e.target.value; lastOverAt = -Infinity; };
+$('driver').onchange = (e) => {
+  state.driver = e.target.value;
+  over.saidAt = -Infinity; over.saidAdv = Infinity;
+  if (state.driver !== 'obey') state.speedKmh = +state.driver;
+  render();
+};
 
 // ---- Use my GPS: a real drive instead of the replay ---------------------------
 // The phone's position is snapped onto the route to get km from Delhi; its speed
@@ -285,6 +297,7 @@ function toggleGps() {
   if (!('geolocation' in navigator)) { log('dhund', line('gpsNone')); return; }
   if (state.playing) stop();
   state.gps = { first: true };
+  state.speedKmh = 0;
   document.body.classList.add('gps');
   $('gps').textContent = ui('gpsStop');
   log('dhund', line('gpsWait'));

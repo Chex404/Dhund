@@ -18,10 +18,12 @@ let seq = 0;
 
 export const isSpeaking = () => !!current || queue.length > 0;
 
-export function speak(text, { priority, urgent = false, stale = null, maxAgeMs, lang = speechLang() } = {}) {
+// key: a newer line with the same key replaces one still waiting (e.g. the latest speed advice).
+export function speak(text, { priority, urgent = false, stale = null, maxAgeMs, key = null, lang = speechLang() } = {}) {
   priority = priority ?? (urgent ? 'warning' : 'info');
-  const item = { text, lang, priority, rank: RANK[priority] ?? 2, stale, seq: seq++, at: Date.now(),
+  const item = { text, lang, priority, rank: RANK[priority] ?? 2, stale, key, seq: seq++, at: Date.now(),
                  maxAgeMs: maxAgeMs ?? (priority === 'info' ? 60000 : 20000) };
+  if (key) for (let i = queue.length - 1; i >= 0; i--) if (queue[i].key === key) queue.splice(i, 1);
   queue.push(item);
   queue.sort((a, b) => a.rank - b.rank || a.seq - b.seq);
   if (current && item.rank === 0 && current.item.rank > 0) {
