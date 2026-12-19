@@ -21,7 +21,7 @@ const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0,
   driver: 'obey',     // replay: 'obey' Dhund's advice, or a fixed km/h
   gps: null };        // { watch, lat, lon, offKm, at } while Use my GPS is on
 
-// Which road, and which fog: ?route=<id>&fog=live|replay, else the last choice, else the default.
+// Which road, and which fog: ?route=<id>&fog=live|replay, else the default.
 const routes = await load('routes.json');
 const params = new URLSearchParams(location.search);
 // Only the address remembers the choice: the plain address always opens Delhi to Agra, replay night.
