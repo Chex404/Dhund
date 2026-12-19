@@ -1,18 +1,25 @@
 // "Are you okay?" check-in. If the driver doesn't answer in time, alert the
 // family through the /alert Lambda (Amazon SNS email).
-import { speak, listen } from './voice.js';
+import { speak, listen, isSpeaking } from './voice.js';
 import { line } from './i18n.js';
 
 const API = () => (window.DHUND_CONFIG?.API_URL || '').replace(/\/$/, '');
-const YES = /\b(yes|yeah|yep|ok|okay|fine|good|i'?m (ok|okay|fine|good)|haan|ha|han|theek|thik|all good)\b|हाँ|हां|ठीक|बढ़िया|सब ठीक/i;
+const YES = /\b(yes|yeah|yep|ok|okay|fine|i'?m (ok|okay|fine|good)|haan|theek|thik|all good)\b|हाँ|हां|ठीक|बढ़िया|सब ठीक/i;
 const NEED_HELP = /\b(help|no|not ok|not okay|emergency|sos|bachao|madad|nahi|nahin)\b|मदद|बचाओ|नहीं|नही|ठीक नहीं|इमरजेंसी/i;
 
 // "Not okay" contains "okay": check it first.
 const NOT_OK = /\bnot (ok|okay|fine)\b|\b(theek|thik) nahi|ठीक नहीं|ठीक नही/i;
 
+// The microphone also hears Dhund's own voice ("Say yes if you are fine"): never
+// listen while Dhund is speaking, and ignore anything that sounds like the question.
+const ECHO = /say yes|are you (ok|okay)|if you are fine|ठीक हैं तो|हाँ बोलिए|क्या आप ठीक/i;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 let active = null;
 
 export function checkInActive() { return !!active; }
+// SOS pressed during a check-in: the SOS alert replaces it.
+export function cancelCheckIn() { active?.stop(); }
 
 // ctx(): returns { car_km, lat, lon, visibility_m, place } at alert time.
 export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
@@ -22,7 +29,7 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
   const okBtn = document.getElementById('checkin-ok');
   let left = seconds;
   let resolved = false;
-  active = { stop: () => { resolved = true; } };
+  active = { stop: () => { resolved = true; clearInterval(timer); card.hidden = true; active = null; } };
   card.hidden = false;
   count.textContent = left;
 
@@ -55,11 +62,14 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
   log('warn', q);
   speak(q, { priority: 'critical' });
   // Keep listening until answered or the countdown ends. Wait for the question to be spoken first.
-  await new Promise((r) => setTimeout(r, 2500 + lead.length * 60));
+  await sleep(1500);
   while (!resolved) {
+    while (isSpeaking() && !resolved) await sleep(200);
+    if (resolved) break;
     let said = '';
     try { said = await listen(); } catch { break; }      // no mic or no permission: the button still works
     if (resolved) break;
+    if (said && ECHO.test(said)) { said = ''; continue; }
     if (said && (NOT_OK.test(said) || (NEED_HELP.test(said) && !YES.test(said)))) {
       resolved = true; clearInterval(timer); card.hidden = true; active = null;
       log('you', said);
@@ -71,8 +81,11 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
   }
 }
 
+let sending = false;
 export async function alertFamily(reason, where, log) {
-  let ok = false;
+  if (sending) return false;          // one alert at a time
+  sending = true;
+  let ok = false, recent = false;
   if (API()) {
     try {
       const r = await fetch(`${API()}/alert`, {
@@ -80,10 +93,12 @@ export async function alertFamily(reason, where, log) {
         body: JSON.stringify({ reason, ...where }),
       });
       ok = r.ok;
+      recent = r.status === 429;     // the family got an alert in the last two minutes
       if (!ok) console.warn('alert failed', r.status, await r.text());
     } catch (e) { console.warn('alert failed', e); }
   }
-  const text = line(ok ? 'alerted' : API() ? 'alertFailed' : 'alertDemo');
+  sending = false;
+  const text = line(ok ? 'alerted' : recent ? 'alertRecent' : API() ? 'alertFailed' : 'alertDemo');
   log('warn', text);
   speak(text, { priority: 'critical' });
   return ok;

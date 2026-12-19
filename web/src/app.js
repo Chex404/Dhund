@@ -2,7 +2,7 @@ import { routeFromGeoJSON, positionAt, projectToRoute, haversineKm } from './geo
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
 import { speak, listen, ask, isSpeaking } from './voice.js';
 import { makeRules } from './rules.js';
-import { startCheckIn, alertFamily } from './checkin.js';
+import { startCheckIn, alertFamily, cancelCheckIn } from './checkin.js';
 import { getLang, setLang, setRoute, applyUI, ui, line, levelLabel, dist } from './i18n.js';
 import { liveProfile } from './livefog.js';
 import { reportStop, clearStop, listStopped } from './stopped.js';
@@ -407,7 +407,11 @@ async function talk() {
 }
 
 $('talk').onclick = talk;
-$('sos').onclick = () => alertFamily('sos', whereNow(), log);
+$('sos').onclick = async () => {
+  cancelCheckIn();                         // the SOS replaces an open check-in
+  $('sos').disabled = true;
+  try { await alertFamily('sos', whereNow(), log); } finally { $('sos').disabled = false; }
+};
 
 // ---- Stopped vehicles ahead (shared through DynamoDB) -------------------------
 const STOP_WARN_KM = 2, STOP_CAP_KM = 1, STOP_KMH = 20;
