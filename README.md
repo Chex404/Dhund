@@ -58,6 +58,24 @@ In the replay at 60× to 240×, a kilometre passes in a second or two, so warnin
 arrive faster than they can be spoken, and some are skipped. At real driving speed, and
 above all at the speed Dhund advises, hazards are minutes apart and every line is heard.
 
+### How visibility becomes a warning
+
+Open-Meteo gives visibility in metres, not "fog". Dhund does the rest, in the browser
+(`web/src/livefog.js`, `web/src/hazards.js`):
+
+1. **Sample** the route every 10 km and fetch visibility for all points in one call
+   (live mode refreshes every 20 minutes).
+2. **Fog zones:** each point under 1,000 m covers the 10 km around it; neighbouring
+   points that need the same speed merge into one zone, named after the nearest town
+   (within 20 km) or toll plaza.
+3. **Advisory speed** from `data/safe_speed.json`: under 50 m → 20 km/h, under 100 m → 30,
+   under 200 m → 40, under 500 m → 60, under 1 km → 80. This is Dhund's own cautious
+   rule of thumb, guidance only, not a legal limit.
+4. **When to speak:** 5 km before a fog zone under 500 m; 3 km before a toll plaza
+   inside fog; interchanges only under 200 m; road warnings at least 2 km apart; an
+   overspeed reminder when the car is more than 5 km/h over the advice; a stopped car
+   within 2 km ahead.
+
 ## Data sources
 
 - Weather and visibility: [Open-Meteo](https://open-meteo.com/)
