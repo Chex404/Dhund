@@ -30,8 +30,9 @@ run("git", "pull", "--ff-only")
 run(sys.executable, "scripts/prepare_build.py")
 out = run("aws", "cloudformation", "describe-stacks", "--stack-name", STACK, "--region", REGION,
           "--query", "Stacks[0].Parameters", "--output", "json", capture=True)
-params = [f"{p['ParameterKey']}={p.get('ParameterValue') or ''}"
-          for p in json.loads(out) if p["ParameterKey"] != "AnthropicApiKey"]
+# sam can't pass an empty value; leaving it out uses the template default, which is fine.
+params = [f"{p['ParameterKey']}={p['ParameterValue']}" for p in json.loads(out)
+          if p["ParameterKey"] != "AnthropicApiKey" and p.get("ParameterValue")]
 print("Keeping the live settings for:", ", ".join(p.split("=")[0] for p in params))
 run("sam", "deploy", "--stack-name", STACK, "--region", REGION, "--capabilities", "CAPABILITY_IAM",
     "--parameter-overrides", *params, "--save-params", cwd=ROOT / "infra")
