@@ -13,3 +13,4 @@ samconfig.toml
 agent/data/
 web/data/
 dist/
+infra/packaged.yaml
