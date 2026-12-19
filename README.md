@@ -41,6 +41,17 @@ GPS** that is a real drive on real fog.
   (`fog_profile.json`). The live fog mode needs none of the replay files.
 - **docs/**: write-up and architecture diagram.
 
+### How Dhund decides what to say
+
+Spoken lines go through a priority queue: a stopped car ahead or a check-in cuts in,
+fog and toll warnings come next, everything else waits. A line that is out of date by
+its turn (a toll plaza already passed, advice that has changed) is dropped instead of
+spoken late, and newer speed advice replaces older advice that is still waiting.
+
+In the replay at 60× to 240×, a kilometre passes in a second or two, so warnings can
+arrive faster than they can be spoken, and some are skipped. At real driving speed, and
+above all at the speed Dhund advises, hazards are minutes apart and every line is heard.
+
 ## Data sources
 
 - Weather and visibility: [Open-Meteo](https://open-meteo.com/)
