@@ -1,8 +1,9 @@
 """Lambda: shared "stopped vehicle" reports, so cars behind can be warned.
 
-POST /stopped  {"id": "car-ab12", "car_km": 160.4, "lat": 27.4, "lon": 77.8}  -> report a stop
-POST /stopped  {"id": "car-ab12", "cleared": true}                            -> moving again
-GET  /stopped                                                                -> {"stopped": [...]}
+POST /stopped  {"id": "car-ab12", "route": "delhi-agra", "car_km": 160.4, "lat": 27.4, "lon": 77.8}  -> report a stop
+POST /stopped  {"id": "car-ab12", "cleared": true}                                                -> moving again
+GET  /stopped?route=delhi-agra                                                                    -> {"stopped": [...]}
+Each report belongs to one route, so a stop on one expressway never warns cars on another.
 
 Items live in DynamoDB and expire on their own (TTL) after TTL_S, in case a
 page closes without clearing its stop.
@@ -18,6 +19,8 @@ import boto3
 TABLE = os.environ.get("TABLE_NAME", "dhund-stopped")
 TTL_S = int(os.environ.get("TTL_S", "900"))
 ID = re.compile(r"^[A-Za-z0-9_-]{4,40}$")
+ROUTE = re.compile(r"^[a-z0-9-]{2,40}$")
+DEFAULT_ROUTE = "delhi-agra"   # reports from before routes existed
 _table = None
 
 
@@ -33,9 +36,11 @@ def lambda_handler(event, context):
     try:
         if method == "GET":
             now = int(time.time())
+            want = (event.get("queryStringParameters") or {}).get("route") or DEFAULT_ROUTE
             items = table().scan(Limit=200).get("Items", [])
-            live = [{"id": i["id"], "car_km": float(i["car_km"]), "lat": float(i["lat"]), "lon": float(i["lon"]),
-                     "since": int(i["ts"])} for i in items if int(i.get("ttl", 0)) > now]
+            live = [{"id": i["id"], "route": i.get("route", DEFAULT_ROUTE), "car_km": float(i["car_km"]),
+                     "lat": float(i["lat"]), "lon": float(i["lon"]), "since": int(i["ts"])}
+                    for i in items if int(i.get("ttl", 0)) > now and i.get("route", DEFAULT_ROUTE) == want]
             return _resp(200, {"stopped": sorted(live, key=lambda i: i["car_km"])})
 
         b = json.loads(event.get("body") or "{}")
@@ -45,11 +50,14 @@ def lambda_handler(event, context):
         if b.get("cleared"):
             table().delete_item(Key={"id": car_id})
             return _resp(200, {"cleared": True})
+        route = str(b.get("route") or DEFAULT_ROUTE)
+        if not ROUTE.match(route):
+            return _resp(400, {"error": "route must be a route id such as delhi-agra"})
         km, lat, lon = float(b["car_km"]), float(b["lat"]), float(b["lon"])
-        if not (0 <= km <= 300 and 26 <= lat <= 30 and 76 <= lon <= 80):
-            return _resp(400, {"error": "position is not on the Delhi to Agra route"})
+        if not (0 <= km <= 2000 and 6 <= lat <= 38 and 68 <= lon <= 98):   # anywhere in India
+            return _resp(400, {"error": "position is not on a route Dhund knows"})
         now = int(time.time())
-        table().put_item(Item={"id": car_id, "car_km": Decimal(str(round(km, 2))), "lat": Decimal(str(round(lat, 5))),
+        table().put_item(Item={"id": car_id, "route": route, "car_km": Decimal(str(round(km, 2))), "lat": Decimal(str(round(lat, 5))),
                                "lon": Decimal(str(round(lon, 5))), "ts": now, "ttl": now + TTL_S})
         return _resp(200, {"stopped": True})
     except (KeyError, ValueError, TypeError):

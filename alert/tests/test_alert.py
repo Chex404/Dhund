@@ -35,6 +35,31 @@ class AlertTest(unittest.TestCase):
         self.assertIn("about 50 metres", msg)
         self.assertIn("openstreetmap.org/?mlat=27.66000&mlon=77.73300", msg)
 
+    def test_route_names_and_junk(self):
+        call({"car_km": 250, "lat": 26.9, "lon": 80.2, "from": "Agra", "road": "Agra–Lucknow Expressway", "place": "<b>x</b>"})
+        msg = sent[0]["Message"]
+        self.assertIn("250 km from Agra on the Agra–Lucknow Expressway.", msg)
+        self.assertNotIn("<b>", msg)
+
+    def test_shared_cooldown(self):
+        class Failed(Exception):
+            pass
+        Failed.__name__ = "ConditionalCheckFailedException"
+        class Table:
+            def __init__(self): self.n = 0
+            def put_item(self, **kw):
+                self.n += 1
+                if self.n > 1:
+                    raise Failed()
+        handler.TABLE, handler._table = "dhund-stopped", Table()
+        try:
+            self.assertEqual(call({"car_km": 1, "lat": 28, "lon": 77})[0], 200)
+            handler._last["t"] = 0          # another copy of the Lambda: memory is empty
+            self.assertEqual(call({"car_km": 1, "lat": 28, "lon": 77})[0], 429)
+            self.assertEqual(len(sent), 1)
+        finally:
+            handler.TABLE, handler._table = None, None
+
     def test_cooldown(self):
         call({"car_km": 1, "lat": 28, "lon": 77})
         code, _ = call({"car_km": 2, "lat": 28, "lon": 77})

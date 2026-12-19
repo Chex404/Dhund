@@ -28,9 +28,9 @@ async function post(body) {
   } catch (e) { console.warn('stopped report failed', e); }
 }
 
-// where: { car_km, lat, lon }
+// where: { route, car_km, lat, lon }
 export async function reportStop(where) {
-  mine = { id: myId, car_km: where.car_km, lat: where.lat, lon: where.lon, since: Math.floor(Date.now() / 1000) };
+  mine = { id: myId, route: where.route, car_km: where.car_km, lat: where.lat, lon: where.lon, since: Math.floor(Date.now() / 1000) };
   chan?.postMessage({ type: 'stop', item: mine });
   if (API()) await post({ id: myId, ...where });
 }
@@ -41,14 +41,14 @@ export async function clearStop() {
   if (API()) await post({ id: myId, cleared: true });
 }
 
-// Other cars' stops, nearest km first.
-export async function listStopped() {
-  let items = [...local.values()];
+// Other cars' stops on this route, nearest km first.
+export async function listStopped(route = 'delhi-agra') {
+  let items = [...local.values()].filter((i) => (i.route ?? 'delhi-agra') === route);
   if (API()) {
     try {
-      const r = await fetch(`${API()}/stopped`);
+      const r = await fetch(`${API()}/stopped?route=${encodeURIComponent(route)}`);
       if (r.ok) {
-        const shared = (await r.json()).stopped;
+        const shared = (await r.json()).stopped.filter((i) => (i.route ?? 'delhi-agra') === route);
         items = [...shared, ...items.filter((i) => !shared.some((j) => j.id === i.id))];
       }
     } catch { /* keep the local list */ }

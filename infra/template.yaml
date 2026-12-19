@@ -44,6 +44,10 @@ Resources:
   Api:
     Type: AWS::Serverless::HttpApi
     Properties:
+      # A public API: cap the requests per second, so nobody can run up the bill.
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
       CorsConfiguration:
         AllowOrigins: [!Ref AllowedOrigin]
         AllowMethods: [GET, POST, OPTIONS]
@@ -123,9 +127,12 @@ Resources:
       Environment:
         Variables:
           TOPIC_ARN: !Ref FamilyAlerts
+          TABLE_NAME: !Ref StoppedTable   # holds the alert cooldown
       Policies:
         - SNSPublishMessagePolicy:
             TopicName: !GetAtt FamilyAlerts.TopicName
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StoppedTable
       Events:
         Alert:
           Type: HttpApi

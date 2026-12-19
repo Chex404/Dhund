@@ -75,13 +75,15 @@ const sliceRoute = (a, b) => {
   pts.push(positionAt(route, b));
   return pts.map(ll);
 };
+// Leaflet tooltips are HTML: names from map data or the API are escaped first.
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const fogLayer = L.layerGroup().addTo(map);
 function drawFog() {
   fogLayer.clearLayers();
   for (const z of profile.zones) {
     const op = z.visibility_m <= 100 ? .75 : z.visibility_m <= 250 ? .55 : .35;
     L.polyline(sliceRoute(z.from_km, z.to_km), { color: '#cbd5e1', weight: 26, opacity: op, lineCap: 'butt' })
-      .bindTooltip(`Fog near ${z.place}: ~${z.visibility_m} m`).addTo(fogLayer);
+      .bindTooltip(`Fog near ${esc(z.place)}: ~${z.visibility_m} m`).addTo(fogLayer);
   }
 }
 drawFog();
@@ -91,7 +93,7 @@ const pin = (emoji) => L.divIcon({ className: 'pin', html: emoji, iconSize: [22,
 for (const h of hazards) {
   if (!ICON[h.type]) continue;
   L.marker([h.lat, h.lon], { icon: pin(ICON[h.type]), opacity: h.type === 'food' || h.type === 'fuel' ? .7 : 1 })
-    .bindTooltip(`${h.name || h.type.replace('_', ' ')} · km ${Math.round(h.km)}`).addTo(map);
+    .bindTooltip(`${esc(h.name || h.type.replace('_', ' '))} · km ${Math.round(h.km)}`).addTo(map);
 }
 
 const car = L.marker(ll(route.coords[0]), {
@@ -173,7 +175,8 @@ $('view').onclick = () => setView(!driveView());
 function whereNow() {
   const [lon, lat] = state.gps?.lat != null ? [state.gps.lon, state.gps.lat] : positionAt(route, state.km);
   const z = profile.zones.find((z) => state.km >= z.from_km - 5 && state.km <= z.to_km + 5);
-  return { car_km: +state.km.toFixed(1), lat, lon, visibility_m: visibilityAt(state.km, profile), place: z?.place ?? '' };
+  return { car_km: +state.km.toFixed(1), lat, lon, visibility_m: visibilityAt(state.km, profile), place: z?.place ?? '',
+           route: routeId, from: meta.from.en, road: meta.road.en };
 }
 
 // Check in once per zone of very dense fog (<= 100 m), after the driver has been
@@ -376,7 +379,7 @@ async function handleQuestion(q) {
     if (pins[0]) {
       const p = pins[0];
       answerPin = L.marker([p.lat, p.lon], { icon: pin('📍'), zIndexOffset: 900 })
-        .bindTooltip(`${p.name} · ${p.in_km} km ahead`, { permanent: true }).addTo(map);
+        .bindTooltip(`${esc(p.name)} · ${esc(p.in_km)} km ahead`, { permanent: true }).addTo(map);
     }
   } catch (e) {
     log('dhund', line('sorry', { msg: e.message }));
@@ -416,7 +419,7 @@ function stopCap() {
   return others.some((o) => o.car_km - state.km > -0.05 && o.car_km - state.km <= STOP_CAP_KM) ? STOP_KMH : Infinity;
 }
 async function pollStopped() {
-  try { others = await listStopped(); } catch (e) { console.warn('stopped list failed', e); return; }
+  try { others = await listStopped(routeId); } catch (e) { console.warn('stopped list failed', e); return; }
   const ids = new Set(others.map((o) => o.id));
   for (const [id, m] of stopPins) if (!ids.has(id)) { m.remove(); stopPins.delete(id); warnedStops.delete(id); }
   for (const o of others) {
@@ -442,7 +445,7 @@ $('stop').onclick = async () => {
     if (!iStopped) {
       if (state.playing) stop();
       const w = whereNow();
-      await reportStop({ car_km: w.car_km, lat: w.lat, lon: w.lon });
+      await reportStop({ route: routeId, car_km: w.car_km, lat: w.lat, lon: w.lon });
       iStopped = true;
       log('dhund', line('stopReported')); speak(line('stopReported'));
     } else {
