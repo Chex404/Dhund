@@ -1,6 +1,6 @@
 import { routeFromGeoJSON, positionAt, projectToRoute, haversineKm } from './geo.js';
 import { placeHazards, HazardEngine, visibilityAt, safeSpeed } from './hazards.js';
-import { speak, listen, ask, isSpeaking } from './voice.js';
+import { speak, listen, ask, isSpeaking, warmUp } from './voice.js';
 import { makeRules } from './rules.js';
 import { startCheckIn, alertFamily, cancelCheckIn } from './checkin.js';
 import { getLang, setLang, setRoute, applyUI, ui, line, levelLabel, dist } from './i18n.js';
@@ -475,6 +475,7 @@ $('typed').onsubmit = (e) => {
 };
 
 render();
+warmUp();
 // ---- Language ----------------------------------------------------------------
 function showLang() {
   applyUI();

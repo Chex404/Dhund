@@ -24,6 +24,7 @@ export function speak(text, { priority, urgent = false, stale = null, maxAgeMs, 
   const item = { text, lang, priority, rank: RANK[priority] ?? 2, stale, key, seq: seq++, at: Date.now(),
                  maxAgeMs: maxAgeMs ?? (priority === 'info' ? 60000 : 20000) };
   if (key) for (let i = queue.length - 1; i >= 0; i--) if (queue[i].key === key) queue.splice(i, 1);
+  if (API()) fetchAudio(text, lang).catch(() => {});   // start fetching the audio now
   queue.push(item);
   queue.sort((a, b) => a.rank - b.rank || a.seq - b.seq);
   if (current && item.rank === 0 && current.item.rank > 0) {
@@ -53,12 +54,32 @@ async function next() {
   if (current === me) { current = null; next(); }
 }
 
+// Polly audio is fetched as soon as a line is queued (not when its turn comes), and
+// kept for lines that repeat, so there's no gap between lines. If it hasn't arrived
+// after POLLY_WAIT_MS (slow network, cold Lambda), that line uses the browser voice.
+const POLLY_WAIT_MS = 2500;
+const audioCache = new Map();
+function fetchAudio(text, lang) {
+  const k = `${lang}|${text}`;
+  if (!audioCache.has(k)) {
+    const p = fetch(`${API()}/speak`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
+    }).then(async (r) => {
+      if (!r.ok) throw new Error(`speak ${r.status}`);
+      return (await r.json()).audio;
+    });
+    p.catch(() => audioCache.delete(k));
+    audioCache.set(k, p);
+    if (audioCache.size > 60) audioCache.delete(audioCache.keys().next().value);
+  }
+  return audioCache.get(k);
+}
+// Wake the speak Lambda on page load, so the first warning isn't slowed by a cold start.
+export function warmUp() { if (API()) fetchAudio('.', speechLang()).catch(() => {}); }
+
 async function playPolly({ text, lang }, me) {
-  const r = await fetch(`${API()}/speak`, {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
-  });
-  if (!r.ok) throw new Error(`speak ${r.status}`);
-  const { audio } = await r.json();
+  const audio = await Promise.race([fetchAudio(text, lang),
+    new Promise((_, rej) => setTimeout(() => rej(new Error('Polly slow')), POLLY_WAIT_MS))]);
   if (me.stopped) return;
   const el = new Audio(`data:audio/mpeg;base64,${audio}`);
   await new Promise((res, rej) => {
