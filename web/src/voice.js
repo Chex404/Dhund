@@ -55,19 +55,25 @@ async function next() {
 }
 
 // Polly audio is fetched as soon as a line is queued (not when its turn comes), and
-// kept for lines that repeat, so there's no gap between lines. If it hasn't arrived
-// after POLLY_WAIT_MS (slow network, cold Lambda), that line uses the browser voice.
-const POLLY_WAIT_MS = 2500;
+// kept for lines that repeat, so there's no gap between lines. A failed fetch is
+// retried twice; only then does that line fall back to the browser voice.
 const audioCache = new Map();
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function fetchOnce(text, lang) {
+  const r = await fetch(`${API()}/speak`, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
+  });
+  if (!r.ok) throw new Error(`speak ${r.status}`);
+  return (await r.json()).audio;
+}
 function fetchAudio(text, lang) {
   const k = `${lang}|${text}`;
   if (!audioCache.has(k)) {
-    const p = fetch(`${API()}/speak`, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, lang }),
-    }).then(async (r) => {
-      if (!r.ok) throw new Error(`speak ${r.status}`);
-      return (await r.json()).audio;
-    });
+    const p = (async () => {
+      for (let i = 0; ; i++) {
+        try { return await fetchOnce(text, lang); } catch (e) { if (i >= 2) throw e; await sleep(400 * (i + 1)); }
+      }
+    })();
     p.catch(() => audioCache.delete(k));
     audioCache.set(k, p);
     if (audioCache.size > 60) audioCache.delete(audioCache.keys().next().value);
@@ -78,8 +84,7 @@ function fetchAudio(text, lang) {
 export function warmUp() { if (API()) fetchAudio('.', speechLang()).catch(() => {}); }
 
 async function playPolly({ text, lang }, me) {
-  const audio = await Promise.race([fetchAudio(text, lang),
-    new Promise((_, rej) => setTimeout(() => rej(new Error('Polly slow')), POLLY_WAIT_MS))]);
+  const audio = await fetchAudio(text, lang);
   if (me.stopped) return;
   const el = new Audio(`data:audio/mpeg;base64,${audio}`);
   await new Promise((res, rej) => {
