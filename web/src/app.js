@@ -24,7 +24,8 @@ const state = { km: 0, playing: false, rate: 60, timer: null, simSec: 0,
 // Which road, and which fog: ?route=<id>&fog=live|replay, else the last choice, else the default.
 const routes = await load('routes.json');
 const params = new URLSearchParams(location.search);
-const pick = (k, ok, dflt) => [params.get(k), localStorage.getItem(`dhund-${k}`)].find(ok) ?? dflt;
+// Only the address remembers the choice: the plain address always opens Delhi to Agra, replay night.
+const pick = (k, ok, dflt) => [params.get(k)].find(ok) ?? dflt;
 const routeId = pick('route', (v) => routes.routes.some((r) => r.id === v), routes.default);
 const meta = routes.routes.find((r) => r.id === routeId);
 let fogMode = pick('fog', (v) => v === 'live' || v === 'replay', 'replay');
@@ -480,7 +481,7 @@ function showLang() {
 // ---- Route and fog pickers: reload with the choice, so everything starts clean ----
 for (const r of routes.routes) $('route').add(new Option(r.name[getLang()] ?? r.name.en, r.id, false, r.id === routeId));
 $('fog').value = fogMode;
-const reloadWith = (k, v) => { localStorage.setItem(`dhund-${k}`, v); params.set(k, v); location.search = params.toString(); };
+const reloadWith = (k, v) => { params.set(k, v); location.search = params.toString(); };
 $('route').onchange = (e) => reloadWith('route', e.target.value);
 $('fog').onchange = (e) => reloadWith('fog', e.target.value);
 
