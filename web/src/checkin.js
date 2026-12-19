@@ -77,7 +77,8 @@ export async function startCheckIn({ seconds, ctx, log, onDone, lead = '' }) {
       onDone?.('alerted');
       break;
     }
-    if (said && YES.test(said)) { log('you', said); finish(line('checkOk'), 'ok'); }
+    // Only a short answer counts as yes ("yes", "I'm fine"), not a yes-word inside other talk.
+    if (said && YES.test(said) && said.trim().split(/\s+/).length <= 5) { log('you', said); finish(line('checkOk'), 'ok'); }
   }
 }
 
