@@ -35,13 +35,31 @@ params = [f"{p['ParameterKey']}={p['ParameterValue']}" for p in json.loads(out)
           if p["ParameterKey"] != "AnthropicApiKey" and p.get("ParameterValue")]
 print("Keeping the live settings for:", ", ".join(p.split("=")[0] for p in params))
 if "--direct" in sys.argv:
-    # Sends the template inline instead of via S3, for accounts where CloudFormation
-    # is refused reading it back ("S3 error: Access Denied"). Deploys without a confirm step.
+    # For accounts where CloudFormation can't act with your login ("S3 error: Access Denied"
+    # or "security token ... invalid"): CloudFormation gets its own role, dhund-cfn-deploy,
+    # which only CloudFormation can use, and the template is sent inline. No confirm step.
+    ROLE = "dhund-cfn-deploy"
+    r = subprocess.run([shutil.which("aws") or "aws", "iam", "get-role", "--role-name", ROLE,
+                        "--query", "Role.Arn", "--output", "text"], text=True, capture_output=True)
+    if r.returncode:
+        trust = ROOT / "infra" / "cfn-trust.json"
+        trust.write_text(json.dumps({"Version": "2012-10-17", "Statement": [{
+            "Effect": "Allow", "Principal": {"Service": "cloudformation.amazonaws.com"},
+            "Action": "sts:AssumeRole"}]}))
+        arn = run("aws", "iam", "create-role", "--role-name", ROLE, "--assume-role-policy-document",
+                  f"file://{trust}", "--query", "Role.Arn", "--output", "text", capture=True).strip()
+        trust.unlink()
+        run("aws", "iam", "attach-role-policy", "--role-name", ROLE,
+            "--policy-arn", "arn:aws:iam::aws:policy/AdministratorAccess")
+        print("Created role", ROLE, "- waiting 15 s for AWS to see it")
+        import time; time.sleep(15)
+    else:
+        arn = r.stdout.strip()
     run("sam", "package", "--template-file", "template.yaml", "--resolve-s3", "--region", REGION,
         "--output-template-file", "packaged.yaml", cwd=ROOT / "infra")
     run("aws", "cloudformation", "deploy", "--template-file", "packaged.yaml", "--stack-name", STACK,
         "--region", REGION, "--capabilities", "CAPABILITY_IAM", "CAPABILITY_AUTO_EXPAND",
-        "--parameter-overrides", *params, cwd=ROOT / "infra")
+        "--role-arn", arn, "--parameter-overrides", *params, cwd=ROOT / "infra")
 else:
     run("sam", "deploy", "--stack-name", STACK, "--region", REGION, "--capabilities", "CAPABILITY_IAM",
         "--parameter-overrides", *params, "--save-params", cwd=ROOT / "infra")

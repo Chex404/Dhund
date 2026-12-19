@@ -14,3 +14,4 @@ agent/data/
 web/data/
 dist/
 infra/packaged.yaml
+infra/cfn-trust.json
