@@ -17,8 +17,8 @@ cars behind a car that has stopped on the road.
 
 **Why not just Google Maps?** Google Maps in India shows fog that drivers have
 reported ([Google, Oct 2024](https://blog.google/intl/en-in/products/explore-communicate/google-maps-in-india-keeping-you-informed-with-new-safety-disruption-alerts/)).
-Dhund reads measured visibility, so it works on an empty road at 4 am with no one
-reporting, turns it into a safe speed, warns cars behind one that has stopped, and
+Dhund reads visibility from live weather data (Open-Meteo), so it works on an empty
+road at 4 am with no one reporting, turns it into a safe speed, warns cars behind one that has stopped, and
 checks on the driver in thick fog.
 
 **Any route, real fog.** Nothing in the engine is tied to one road. Each route is
