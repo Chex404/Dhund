@@ -15,6 +15,12 @@ near Mathura killed 13 people at about 4:30 am. Dhund speaks English or Hindi
 (Hinglish), has a glanceable Drive view for a phone on the dashboard, and warns
 cars behind a car that has stopped on the road.
 
+**Why not just Google Maps?** Google Maps in India shows fog that drivers have
+reported ([Google, Oct 2024](https://blog.google/intl/en-in/products/explore-communicate/google-maps-in-india-keeping-you-informed-with-new-safety-disruption-alerts/)).
+Dhund reads measured visibility, so it works on an empty road at 4 am with no one
+reporting, turns it into a safe speed, warns cars behind one that has stopped, and
+checks on the driver in thick fog.
+
 **Any route, real fog.** Nothing in the engine is tied to one road. Each route is
 an entry in `data/routes.json` (names in English and Hindi, places drivers ask
 about) plus its data in `data/routes/<id>/`. Two routes ship today: Delhi → Agra
